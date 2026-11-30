@@ -35,6 +35,8 @@ public class MainForm : Form
     private readonly string _engineMods64Dir;
     private readonly string _whInstallDir;
     private readonly string _whDataDir;
+    private readonly string _appConfigPath;
+    private string _updateMode = "silent";
     private JsonNode? _catalog;
     private JsonNode? _settingsHe;
 
@@ -55,6 +57,11 @@ public class MainForm : Form
         _engineMods64Dir = Path.Combine(_whDataDir, "Engine", "Mods", "64");
         Directory.CreateDirectory(_modsSourceDir);
         Directory.CreateDirectory(_engineMods64Dir);
+
+        var cfgDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WindhawkHebrewHub");
+        Directory.CreateDirectory(cfgDir);
+        _appConfigPath = Path.Combine(cfgDir, "config.json");
+        LoadAppConfig();
 
         _webView.Dock = DockStyle.Fill;
         Controls.Add(_webView);
@@ -88,6 +95,25 @@ public class MainForm : Form
         _ = RefreshRemoteDataAsync();
     }
 
+    private void LoadAppConfig()
+    {
+        try
+        {
+            if (File.Exists(_appConfigPath))
+            {
+                var cfg = JsonNode.Parse(File.ReadAllText(_appConfigPath, Encoding.UTF8));
+                _updateMode = cfg?["updateMode"]?.GetValue<string>() ?? "silent";
+            }
+        }
+        catch { }
+    }
+
+    private void SaveAppConfig()
+    {
+        var cfg = new JsonObject { ["updateMode"] = _updateMode };
+        File.WriteAllText(_appConfigPath, cfg.ToJsonString(), Encoding.UTF8);
+    }
+
     private async Task RefreshRemoteDataAsync()
     {
         try
@@ -107,6 +133,29 @@ public class MainForm : Form
         catch { }
 
         SendState();
+
+        var updatesCount = CountAvailableUpdates();
+        if (updatesCount > 0)
+        {
+            if (_updateMode == "auto") await UpdateAllAsync();
+            else if (_updateMode == "notify") SendToast($"נמצאו {updatesCount} עדכונים למודים מותקנים!");
+        }
+    }
+
+    private int CountAvailableUpdates()
+    {
+        var installed = GetInstalledMods();
+        var mods = _catalog?["mods"]?.AsArray();
+        if (mods == null) return 0;
+        int count = 0;
+        foreach (var m in mods)
+        {
+            var id = m?["id"]?.GetValue<string>();
+            var ver = m?["version"]?.GetValue<string>();
+            if (id != null && ver != null && installed.TryGetValue(id, out var info) && info["version"]?.ToString() != ver)
+                count++;
+        }
+        return count;
     }
 
     private Dictionary<string, JsonObject> GetInstalledMods()
@@ -164,6 +213,7 @@ public class MainForm : Form
         {
             ["type"] = "state",
             ["appVersion"] = AppVersion,
+            ["updateMode"] = _updateMode,
             ["mods"] = mods.DeepClone(),
             ["installed"] = instObj,
             ["modsDir"] = _modsSourceDir,
@@ -202,6 +252,15 @@ public class MainForm : Form
             case "getModDetails": if (!string.IsNullOrEmpty(id)) await SendModDetailsAsync(id); break;
             case "saveModSettings": if (!string.IsNullOrEmpty(id)) SaveModSettings(id, msg?["settings"]?.AsObject()); break;
             case "updateAll": await UpdateAllAsync(); break;
+            case "setUpdateMode":
+                _updateMode = msg?["mode"]?.GetValue<string>() ?? "silent";
+                SaveAppConfig();
+                SendState();
+                SendToast("הגדרת העדכונים נשמרה.");
+                break;
+            case "exportModZip":
+                if (!string.IsNullOrEmpty(id)) await ExportModZipAsync(id);
+                break;
             case "installHebrewUi": InstallHebrewUi(); break;
             case "restoreHebrewUi": RestoreHebrewUi(); break;
             case "installWindhawk": await InstallWindhawkAsync(); break;
@@ -545,6 +604,40 @@ public class MainForm : Form
 
         modKey.SetValue("SettingsChangeTime", (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds(), RegistryValueKind.DWord);
         SendToast("ההגדרות נשמרו והוחלו מיד ב-Windhawk!");
+    }
+
+    private async Task ExportModZipAsync(string id)
+    {
+        using var sfd = new SaveFileDialog { Filter = "Offline Mod ZIP (*.zip)|*.zip", FileName = $"{id}-offline.zip" };
+        if (sfd.ShowDialog() != DialogResult.OK) return;
+
+        try
+        {
+            SendToast($"מכין חבילת ZIP עבור {id}...");
+            var localSrc = Path.Combine(_modsSourceDir, $"{id}.wh.cpp");
+            var code = File.Exists(localSrc)
+                ? await File.ReadAllTextAsync(localSrc, Encoding.UTF8)
+                : await _http.GetStringAsync($"https://mods.windhawk.net/mods/{id}.wh.cpp");
+
+            if (File.Exists(sfd.FileName)) File.Delete(sfd.FileName);
+            using var zip = ZipFile.Open(sfd.FileName, ZipArchiveMode.Create);
+            var entry = zip.CreateEntry($"ModsSource/{id}.wh.cpp");
+            using (var w = new StreamWriter(entry.Open(), new UTF8Encoding(false)))
+                await w.WriteAsync(code);
+
+            using var mk = Registry.LocalMachine.OpenSubKey($@"{RegModsRoot}\{id}");
+            var lib = mk?.GetValue("LibraryFileName")?.ToString();
+            if (!string.IsNullOrEmpty(lib))
+            {
+                var dllPath = Path.Combine(_engineMods64Dir, lib);
+                if (File.Exists(dllPath)) zip.CreateEntryFromFile(dllPath, $"Engine64/{lib}");
+            }
+            SendToast($"המוד {id} יוצא ל-ZIP בהצלחה!");
+        }
+        catch
+        {
+            SendToast($"שגיאה בייצוא {id} ל-ZIP.");
+        }
     }
 
     private async Task UpdateAllAsync()

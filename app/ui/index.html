@@ -365,8 +365,16 @@
             <button class="btn-secondary" onclick="post('setupNetfreeCert')">הגדר תעודת נטפרי</button>
           </div>
           <div class="setting-row">
-            <div><div class="setting-title">התקנה אופליין (ללא אינטרנט)</div><div class="setting-sub">התקן קובץ מוד מקומי (.wh.cpp / .zip) או ייצא חבילה למחשב מנותק</div></div>
-            <div style="display:flex;gap:8px;"><button class="btn-secondary" onclick="post('installLocalMod')">התקן מקובץ</button><button class="btn-secondary" onclick="post('exportOfflinePack')">ייצא חבילת אופליין</button></div>
+            <div><div class="setting-title">התנהגות עדכוני מודים</div><div class="setting-sub">בחר מה יקרה כשיוצא עדכון למוד מותקן</div></div>
+            <select class="field-select" id="sel-update-mode" onchange="post('setUpdateMode',{mode:this.value})">
+              <option value="silent" ${state.updateMode === 'silent' ? 'selected' : ''}>ללא התראה (סימון שקט ברשימה בלבד)</option>
+              <option value="notify" ${state.updateMode === 'notify' ? 'selected' : ''}>התראה כשיש עדכון זמין</option>
+              <option value="auto" ${state.updateMode === 'auto' ? 'selected' : ''}>התקנה ועדכון אוטומטיים בפתיחה</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">התקנה אופליין (ללא אינטרנט)</div><div class="setting-sub">התקן קובץ מוד מקומי (.wh.cpp / .zip) או ייצא את כל המותקנים</div></div>
+            <div style="display:flex;gap:8px;"><button class="btn-secondary" onclick="post('installLocalMod')">התקן מקובץ</button><button class="btn-secondary" onclick="post('exportOfflinePack')">ייצא הכל</button></div>
           </div>
           <div class="setting-row">
             <div><div class="setting-title">גיבוי ושחזור מלא</div><div class="setting-sub">שמור או שחזר את כל ההגדרות והמודים שלך בקובץ אחד</div></div>
@@ -428,6 +436,7 @@
             ${mainBtn}
             <button class="btn-ghost" onclick="openModModal('${m.id}','previews')">תצוגה</button>
             <button class="btn-ghost" onclick="openModModal('${m.id}','settings')">הגדרות</button>
+            <button class="btn-ghost" onclick="post('exportModZip',{id:'${m.id}'})" title="ייצא מוד זה ל-ZIP להתקנה אופליין">ZIP</button>
           </div>
         </div>`;
     }).join("")}</div>`;
