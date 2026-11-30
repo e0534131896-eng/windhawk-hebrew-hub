@@ -20,7 +20,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="ui\index.html" LogicalName="index.html" />
-    <EmbeddedResource Include="Assets\mods-he.json" LogicalName="mods-he.json" />
+    <EmbeddedResource Include="Assets\all-mods-he.json" LogicalName="all-mods-he.json" />
+    <EmbeddedResource Include="Assets\settings-he.json" LogicalName="settings-he.json" />
     <EmbeddedResource Include="Assets\translation.json" LogicalName="translation.json" />
   </ItemGroup>
 </Project>

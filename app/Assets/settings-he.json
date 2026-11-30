@@ -1,0 +1,145 @@
+{
+  "explorer-details-better-file-sizes": {
+    "fields": {
+      "calculateFolderSizes": {
+        "name": "הצגת גדלי תיקיות",
+        "desc": "מומלץ להשתמש בשילוב Everything למהירות מרבית.",
+        "options": {
+          "disabled": "כבוי",
+          "everything": "מופעל דרך שילוב Everything (מומלץ)",
+          "always": "מופעל, חישוב ידני (עלול להאט)",
+          "withShiftKey": "מופעל בהחזקת מקש Shift"
+        }
+      },
+      "sortSizesMixFolders": {
+        "name": "ערבוב קבצים ותיקיות במיון לפי גודל",
+        "desc": "מבטל את ההפרדה בין תיקיות לקבצים בעת מיון לפי גודל."
+      },
+      "disableKbOnlySizes": {
+        "name": "יחידות גודל קבצים",
+        "options": {
+          "0": "ברירת מחדל של Windows",
+          "1": "MB/GB לקבצים גדולים",
+          "alwaysKb": "תמיד KB"
+        }
+      },
+      "useIecTerms": {
+        "name": "השתמש במונחי IEC (כגון KiB / MiB)",
+        "desc": "מציג KiB במקום KB."
+      }
+    }
+  },
+  "windows-11-taskbar-styler": {
+    "fields": {
+      "theme": {
+        "name": "ערכת נושא (Theme)",
+        "desc": "בחירת עיצוב מוכן לשורת המשימות. בעברית מומלצות ערכות Full-Length."
+      },
+      "clickThroughTaskbar": {
+        "name": "לחיצה עוברת בשטח ריק",
+        "desc": "מאפשר ללחוץ דרכם של אזורים שקופים בשורת המשימות."
+      }
+    },
+    "presets": [
+      {
+        "label": "זכוכית ברוחב מלא (מומלץ לעברית)",
+        "settings": { "theme": "WindowGlass_variant_FullLength" }
+      },
+      {
+        "label": "שורת משימות שקופה (Translucent)",
+        "settings": { "theme": "TranslucentTaskbar" }
+      },
+      {
+        "label": "איפוס לברירת המחדל של Windows",
+        "settings": { "theme": "" }
+      }
+    ]
+  },
+  "windows-11-start-menu-styler": {
+    "fields": {
+      "theme": {
+        "name": "ערכת נושא (Theme)",
+        "desc": "עיצוב מוכן לתפריט ההתחלה."
+      },
+      "disableNewStartMenuLayout": {
+        "name": "פריסת תפריט ההתחלה",
+        "options": {
+          "": "ברירת מחדל של ערכת הנושא",
+          "default": "ברירת מחדל של Windows",
+          "forceNewLayout": "הפעל פריסה חדשה (אם זמינה)",
+          "newLayoutSideBySide": "פריסה חדשה + זה לצד זה"
+        }
+      }
+    },
+    "presets": [
+      {
+        "label": "זכוכית נוזלית (LiquidGlass)",
+        "settings": { "theme": "LiquidGlass2" }
+      },
+      {
+        "label": "העלם אזור מומלצים (נקי)",
+        "settings": { "theme": "NoRecommendedSection" }
+      },
+      {
+        "label": "שקוף מט (Translucent)",
+        "settings": { "theme": "TranslucentStartMenu" }
+      },
+      {
+        "label": "איפוס לברירת המחדל",
+        "settings": { "theme": "" }
+      }
+    ]
+  },
+  "taskbar-tray-system-icon-tweaks": {
+    "fields": {
+      "hideVolumeIcon": { "name": "הסתר סמל עוצמת שמע (ווליום)" },
+      "hideNetworkIcon": { "name": "הסתר סמל רשת (Wi-Fi / כבל)" },
+      "hideBatteryIcon": { "name": "הסתר סמל סוללה" },
+      "grayscaleBatteryIcon": { "name": "סמל סוללה בגווני אפור" },
+      "hideMicrophoneIcon": { "name": "הסתר סמל מיקרופון" },
+      "hideGeolocationIcon": { "name": "הסתר סמל מיקום (GPS)" },
+      "hideStudioEffectsIcon": { "name": "הסתר סמל Studio Effects" },
+      "hideRecallIcon": { "name": "הסתר סמל Recall" },
+      "hideLanguageBar": { "name": "הסתר סרגל שפה (עבר/ENG)" },
+      "hideBellIcon": {
+        "name": "הסתר פעמון התראות",
+        "options": {
+          "never": "לעולם לא",
+          "whenNoNotifications": "כשאין התראות חדשות",
+          "always": "תמיד"
+        }
+      },
+      "showDesktopButtonWidth": { "name": "רוחב כפתור 'הצג שולחן עבודה' (פיקסלים)" }
+    }
+  },
+  "taskbar-icon-size": {
+    "fields": {
+      "TaskbarHeight": { "name": "גובה שורת המשימות (ברירת מחדל: 48)" },
+      "IconSize": { "name": "גודל הסמלים (ברירת מחדל: 24)" },
+      "TaskbarButtonWidth": { "name": "רוחב כפתור בשורת המשימות (ברירת מחדל: 44)" }
+    }
+  },
+  "taskbar-volume-control": {
+    "fields": {
+      "scrollArea": { "name": "אזור גלילה לשליטה בווליום" },
+      "volumeChangeStep": { "name": "קפיצת ווליום בכל גלילה (%)" }
+    }
+  },
+  "taskbar-auto-hide-when-maximized": {
+    "fields": {
+      "showOnDesktop": { "name": "הצג תמיד על שולחן העבודה" }
+    }
+  },
+  "translucent-windows": {
+    "fields": {
+      "type": {
+        "name": "סוג אפקט השקיפות",
+        "options": {
+          "acrylicblur": "Acrylic Blur",
+          "mica": "Mica",
+          "mica_alt": "Mica Alt"
+        }
+      }
+    }
+  }
+}
