@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>מנהל המודים בעברית ל-Windhawk</title>
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #1a1d24;
+    --surface-hover: #222630;
+    --card: #1f232c;
+    --border: rgba(255,255,255,0.08);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --radius: 12px;
+  }
+  body.light {
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --surface-hover: #f1f5f9;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --text: #111827;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 16px;
+  }
+  .brand-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+
+  .nav-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; border-radius: 10px; border: none; background: transparent;
+    color: var(--text); font-size: 14px; cursor: pointer; text-align: right; transition: 0.15s;
+  }
+  .nav-btn:hover { background: var(--surface-hover); }
+  .nav-btn.active { background: rgba(59,130,246,0.16); color: #60a5fa; font-weight: 600; }
+  .pill-count {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: var(--muted);
+  }
+  body.light .pill-count { background: rgba(0,0,0,0.06); }
+
+  .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+  .btn-secondary {
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13px; cursor: pointer; transition: 0.15s;
+  }
+  .btn-secondary:hover { background: var(--surface-hover); }
+
+  /* Main */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px; background: var(--surface);
+  }
+  .search {
+    flex: 1; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 14px; outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+  .btn-primary {
+    padding: 10px 16px; border-radius: 10px; border: none;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .chips {
+    padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .chip {
+    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s;
+  }
+  .card:hover { border-color: rgba(59,130,246,0.45); transform: translateY(-1px); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; direction: ltr; text-align: right; }
+  .badge {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; font-weight: 600;
+  }
+  .badge.installed { background: rgba(16,185,129,0.15); color: var(--success); }
+  .badge.update { background: rgba(245,158,11,0.18); color: var(--warn); }
+  .badge.new { background: rgba(255,255,255,0.07); color: var(--muted); }
+  body.light .badge.new { background: rgba(0,0,0,0.06); }
+
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; }
+  .card-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .card-actions button { flex: 1; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-install { background: var(--accent); color: #fff; }
+  .btn-install:hover { background: var(--accent-hover); }
+  .btn-update { background: var(--warn); color: #111; }
+  .btn-remove { background: rgba(239,68,68,0.14); color: var(--danger); }
+
+  /* Settings */
+  .settings-box {
+    max-width: 680px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .setting-row {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .setting-title { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .setting-sub { font-size: 12.5px; color: var(--muted); }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 18px; background: #1e293b; color: #fff;
+    padding: 11px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+    font-size: 13px; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">W</div>
+      <div>
+        <div class="brand-title">Windhawk בעברית</div>
+        <div class="brand-sub">מרכז המודים המומלצים</div>
+      </div>
+    </div>
+    <button class="nav-btn active" data-tab="explore"><span>סייר מודים</span><span class="pill-count" id="cnt-all">0</span></button>
+    <button class="nav-btn" data-tab="installed"><span>מודים מותקנים</span><span class="pill-count" id="cnt-inst">0</span></button>
+    <button class="nav-btn" data-tab="settings"><span>הגדרות</span></button>
+
+    <div class="sidebar-footer">
+      <button class="btn-secondary" id="btn-update-all">עדכן הכל</button>
+      <button class="btn-secondary" id="btn-open-wh">פתח את Windhawk</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar" id="topbar">
+      <input class="search" id="search" type="text" placeholder="חפש מוד לפי שם או תיאור בעברית..." />
+      <button class="btn-primary" id="btn-refresh">רענן קטלוג</button>
+    </header>
+    <div class="chips" id="chips"></div>
+    <section class="content" id="content"></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const isHost = !!(window.chrome && window.chrome.webview);
+  let state = { mods: [], installed: {}, modsDir: "", theme: "dark" };
+  let activeTab = "explore";
+  let activeCat = "הכל";
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  function post(action, payload = {}) {
+    if (isHost) {
+      window.chrome.webview.postMessage(JSON.stringify({ action, ...payload }));
+    } else {
+      showToast("מצב תצוגה בדפדפן: הפעל מתוך ה-EXE להתקנה בפועל");
+    }
+  }
+
+  if (isHost) {
+    window.chrome.webview.addEventListener("message", (ev) => {
+      const msg = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data;
+      if (msg.type === "state") {
+        state.mods = msg.mods || [];
+        state.installed = msg.installed || {};
+        state.modsDir = msg.modsDir || "";
+        render();
+      } else if (msg.type === "toast") {
+        showToast(msg.message);
+      }
+    });
+  }
+
+  function renderChips() {
+    const chips = document.getElementById("chips");
+    if (activeTab === "settings") { chips.style.display = "none"; return; }
+    chips.style.display = "flex";
+    const cats = ["הכל", ...new Set(state.mods.map(m => m.category))];
+    chips.innerHTML = cats.map(c =>
+      `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+    ).join("");
+    chips.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderContent(); renderChips(); });
+  }
+
+  function renderContent() {
+    const el = document.getElementById("content");
+    const topbar = document.getElementById("topbar");
+    if (activeTab === "settings") {
+      topbar.style.display = "none";
+      el.innerHTML = `
+        <div class="settings-box">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">ערכת נושא של התוכנה</div>
+              <div class="setting-sub">החלף בין מצב כהה למצב בהיר</div>
+            </div>
+            <button class="btn-secondary" id="toggle-theme">${document.body.classList.contains("light") ? "עבור למצב כהה" : "עבור למצב בהיר"}</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">תרגום ממשק Windhawk v1.7.3 לעברית</div>
+              <div class="setting-sub">מתקין את קובץ השפה העברי לתוך Windhawk (עם גיבוי אוטומטי)</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-primary" id="btn-he-ui">התקן עברית</button>
+              <button class="btn-secondary" id="btn-he-restore">שחזר מקור</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">תיקיית המודים</div>
+              <div class="setting-sub" style="direction:ltr;text-align:right;">${state.modsDir || "C:\\ProgramData\\Windhawk\\ModsSource"}</div>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("toggle-theme").onclick = () => {
+        document.body.classList.toggle("light");
+        renderContent();
+      };
+      document.getElementById("btn-he-ui").onclick = () => post("installHebrewUi");
+      document.getElementById("btn-he-restore").onclick = () => post("restoreHebrewUi");
+      return;
+    }
+
+    topbar.style.display = "flex";
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const filtered = state.mods.filter(m => {
+      if (activeTab === "installed" && !state.installed[m.id]) return false;
+      if (activeCat !== "הכל" && m.category !== activeCat) return false;
+      if (q && !(m.name.toLowerCase().includes(q) || m.description_he.toLowerCase().includes(q) || m.id.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      el.innerHTML = `<div style="color:var(--muted);padding:30px;text-align:center;">לא נמצאו מודים תואמים.</div>`;
+      return;
+    }
+
+    el.innerHTML = `<div class="grid">${filtered.map(m => {
+      const iv = state.installed[m.id];
+      const hasUpd = iv && iv !== m.version;
+      const badge = !iv
+        ? `<span class="badge new">v${m.version}</span>`
+        : hasUpd
+          ? `<span class="badge update">עדכון: ${iv} → ${m.version}</span>`
+          : `<span class="badge installed">מותקן (v${iv})</span>`;
+      const actionBtn = !iv
+        ? `<button class="btn-install" onclick="post('installMod',{id:'${m.id}'})">התקן מוד</button>`
+        : hasUpd
+          ? `<button class="btn-update" onclick="post('installMod',{id:'${m.id}'})">עדכן לגרסה ${m.version}</button>`
+          : `<button class="btn-remove" onclick="post('removeMod',{id:'${m.id}'})">הסר</button>`;
+      return `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">${m.name}</div>
+            ${badge}
+          </div>
+          <div class="card-desc">${m.description_he}</div>
+          <div class="card-meta"><span>${m.category}</span><span>${(m.users || 0).toLocaleString()} משתמשים</span></div>
+          <div class="card-actions">${actionBtn}</div>
+        </div>`;
+    }).join("")}</div>`;
+  }
+
+  function render() {
+    document.getElementById("cnt-all").textContent = state.mods.length;
+    document.getElementById("cnt-inst").textContent = Object.keys(state.installed).filter(id => state.mods.some(m => m.id === id)).length;
+    renderChips();
+    renderContent();
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    activeTab = b.dataset.tab;
+    render();
+  });
+  document.getElementById("search").oninput = renderContent;
+  document.getElementById("btn-refresh").onclick = () => post("syncCatalog");
+  document.getElementById("btn-update-all").onclick = () => post("updateAll");
+  document.getElementById("btn-open-wh").onclick = () => post("openWindhawk");
+
+  // Browser preview fallback
+  if (!isHost) {
+    fetch("../mods-he.json").then(r => r.json()).then(d => {
+      state.mods = d.mods || [];
+      render();
+    }).catch(() => render());
+  } else {
+    post("getState");
+  }
+</script>
+</body>
+</html>

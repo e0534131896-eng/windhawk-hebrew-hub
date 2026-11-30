@@ -1,0 +1,358 @@
+{
+    "general":  {
+                    "loading":  "טוען...",
+                    "loadingFailed":  "הטעינה נכשלה, בדקו את חיבור האינטרנט",
+                    "loadingFailedTitle":  "הטעינה נכשלה",
+                    "loadingFailedSubtitle":  "אנא בדקו את חיבור האינטרנט שלכם ונסו שנית",
+                    "tryAgain":  "נסה שוב",
+                    "updating":  "מעדכן...",
+                    "installing":  "מתקין...",
+                    "compiling":  "מקמפל...",
+                    "cut":  "חתוך",
+                    "copy":  "העתק",
+                    "paste":  "הדבק",
+                    "selectAll":  "בחר הכל",
+                    "loggingEnabled":  "רישום דיבאג מופעל"
+                },
+    "appHeader":  {
+                      "home":  "בית",
+                      "explore":  "עיון",
+                      "settings":  "הגדרות",
+                      "about":  "אודות"
+                  },
+    "mod":  {
+                "updateAvailable":  "עדכון זמין",
+                "installed":  "מותקן",
+                "details":  "פרטים",
+                "update":  "עדכון",
+                "downgrade":  "שנמוך",
+                "install":  "התקנה",
+                "compile":  "מבצע קימפול",
+                "disable":  "השבתה",
+                "enable":  "הפעלה",
+                "edit":  "עריכה",
+                "fork":  "Fork",
+                "remove":  "הסרה",
+                "removeConfirm":  "האם את/ה בטוח/ה שברצונך להסיר את המוד?",
+                "removeConfirmOk":  "הסרת המוד",
+                "removeConfirmCancel":  "ביטול",
+                "donate":  "תרומה",
+                "notCompiled":  "המוד צריך לעבור קימפול",
+                "editedLocally":  "המוד נערך באופן מקומי",
+                "noDescription":  "(אין תיאור)",
+                "users_one":  "{{formattedCount}} משתמש",
+                "users_other":  "{{formattedCount}} משתמשים",
+                "notRated":  "המוד הזה עדיין לא דורג",
+                "loggingEnabledInAdvancedTab":  "רישום דיבאג מופעל בכרטיסיית האפשרויות המתקדמות של המוד"
+            },
+    "modDetails":  {
+                       "header":  {
+                                      "installedVersion":  "גרסה מותקנת",
+                                      "latestVersion":  "גרסה עדכנית ביותר",
+                                      "loading":  "טוען...",
+                                      "loadingFailed":  "הטעינה נכשלה",
+                                      "otherVersions":  "גרסאות אחרות",
+                                      "selectedVersion":  "נבחר: {{version}}",
+                                      "modId":  "מזהה המוד",
+                                      "modVersion":  "גרסת המוד",
+                                      "lastUpdated":  "עודכן לאחרונה",
+                                      "modAuthor":  {
+                                                        "title":  "יוצר המוד",
+                                                        "homepage":  "דף הבית",
+                                                        "github":  "גיטהאב",
+                                                        "twitter":  "X (טוויטר)"
+                                                    },
+                                      "processes":  {
+                                                        "all":  "כל התהליכים",
+                                                        "allBut":  "כולם מלבד {{list}}",
+                                                        "except":  "{{included}} מלבד {{excluded}}",
+                                                        "tooltip":  {
+                                                                        "targets":  "תהליכים ממוקדים",
+                                                                        "excluded":  "מוחרג",
+                                                                        "customListsNote":  "רשימות הכללה/החרגה מותאמות אישית של תהליכים הוגדרו עבור מוד זה בכרטיסיית האפשרויות המתקדמות",
+                                                                        "patternsMatchCriticalSystemProcessesNote":  "דפוסי רשימת ההכללה נחשבים מיועדים לתהליכי מערכת קריטיים למוד זה (מוגדר בכרטיסיית האפשרויות המתקדמות)"
+                                                                    }
+                                                    },
+                                      "updateNotNeeded":  "הגרסה המותקנת זהה לגרסה שנבחרה"
+                                  },
+                       "version":  {
+                                       "preRelease":  "pre-release",
+                                       "select":  "בחירה",
+                                       "cancel":  "ביטול",
+                                       "chooseVersion":  "בחר גרסה..."
+                                   },
+                       "details":  {
+                                       "title":  "פרטים",
+                                       "noData":  "פרטי המוד חסרים."
+                                   },
+                       "settings":  {
+                                        "title":  "הגדרות",
+                                        "noData":  "אין הגדרות זמינות למוד זה.",
+                                        "saveButton":  "שמירת ההגדרות",
+                                        "sampleValue":  "ערך דוגמה",
+                                        "arrayItemAdd":  "הוספת פריט חדש",
+                                        "arrayItemRemove":  "הסרת הפריט",
+                                        "yamlMode":  "מצב טקסט",
+                                        "uiMode":  "מצב תצוגה",
+                                        "yamlInvalid":  "פורמט YAML לא תקין",
+                                        "yamlParseError":  "שגיאה בניתוח YAML: {{error}}",
+                                        "yamlInvalidKey":  "מפתח לא חוקי בקוד YAML: \u0027{{key}}\u0027 אינו הגדרה תקינה",
+                                        "yamlTypeMismatch":  "אי-התאמה בטיפוס הנתונים עבור \u0027{{key}}\u0027: expected {{expected}}, but got {{actual}}",
+                                        "unsavedChangesTitle":  "הגדרות לא שמורות",
+                                        "unsavedChangesMessage":  "יש לך שינויי הגדרות לא שמורים. האם את/ה בטוח/ה שברצונך לבטל את השינויים?",
+                                        "unsavedChangesLeave":  "ביטול השינויים",
+                                        "unsavedChangesStay":  "המשך לערוך"
+                                    },
+                       "code":  {
+                                    "title":  "קוד מקור",
+                                    "noData":  "מקור המוד חסר.",
+                                    "collapseExtra":  "הקטנת README והגדרות"
+                                },
+                       "changelog":  {
+                                         "title":  "הסטוריית העדכונים",
+                                         "loadingFailed":  "טעינת ההסטוריה נכשלה. \u003c0\u003eלחצו כאן\u003c/0\u003e ע למנת לצפות בגיטהאב."
+                                     },
+                       "advanced":  {
+                                        "title":  "מתקדם",
+                                        "debugLogging":  {
+                                                             "title":  "רישום דיבאג",
+                                                             "description":  "עשוי להיות מועיל לניפוי בעיות עם המוד.",
+                                                             "none":  "ללא",
+                                                             "modLogs":  "רישומי המוד",
+                                                             "detailedLogs":  "רישומי דיבאג מפורטים",
+                                                             "showLogButton":  "הצגת פלט הרישום"
+                                                         },
+                                        "modSettings":  {
+                                                            "title":  "הגדרות המוד",
+                                                            "description":  "יצא או שתף את המוד שלך בקלות",
+                                                            "loadButton":  "טען",
+                                                            "loadFormattedButton":  "טען מעוצב",
+                                                            "saveButton":  "שמירה",
+                                                            "invalidData":  "תוכן JSON לא תקין"
+                                                        },
+                                        "customList":  {
+                                                           "titleInclusion":  "רשימת תהליכים כלולים מותאמת אישית",
+                                                           "descriptionInclusion":  "רשימה מותאמת אישית של שמות/כתובות של קבצי הרצה נוספים, שבתהליכים שלהם המוד ייטען. הרשימה הזו תתווסף לרשימת התהליכים הכלולים שהוגדרה בידי יוצר המוד על מנת לקבוע באילו תהליכים להתמקד. עבור כל תהליך, המוד נטען אם כתובת קובץ ההרצה מתאימה לאחד ממקרי ההכללה ולא מתאימה לאף מקרה החרגה",
+                                                           "titleExclusion":  "רשימת תהליכים מוחרגים מותאמת אישית",
+                                                           "descriptionExclusion":  "רשימה מותאמת אישית של שמות/כתובות של קבצי הרצה נוספים, שבתהליכים שלהם המוד לא ייטען. הרשימה הזו תתווסף לרשימת התהליכים המוחרגים שהוגדרה בידי יוצר המוד על מנת לקבוע באילו תהליכים להתמקד. עבור כל תהליך, המוד נטען אם כתובת קובץ ההרצה מתאימה לאחד ממקרי ההכללה ולא מתאימה לאף מקרה החרגה",
+                                                           "processListPlaceholder":  "שמות/כתובות של תהליכים, אחד לשורה, לדוגמה:",
+                                                           "invalidCharactersWarning":  "רשימת התהליכים מכילה תווים לא חוקיים שיוסרו בשמירה: {{invalidCharacters}}",
+                                                           "saveButton":  "שמירה"
+                                                       },
+                                        "includeExcludeCustomOnly":  {
+                                                                         "title":  "התעלם מרשימות הכללה/החרגה של המוד",
+                                                                         "description":  "התעלמות מרשימת התהליכים הכלולים והתהליכים המוחרגים של המוד, ושימוש רק ברשימות המותאמות אישית שהוגדרו מעלה."
+                                                                     },
+                                        "patternsMatchCriticalSystemProcesses":  {
+                                                                                     "title":  "התחשב בדפוסים של רשימת הכללה עבור תהליכי מערכת קריטיים",
+                                                                                     "description":  "כברירת מחדל, Windhawk מפעיל מודים בתהליכי מערכת קריטיים רק אם התהליך מוגדר ברשימת הכלולים ולא כדפוס, למשל \u003c0\u003ecritical.exe\u003c/0\u003e, ולא \u003c0\u003e*\u003c/0\u003e או \u003c0\u003e*.exe\u003c/0\u003e. למידע נוסף אודות תהליכי מערכת קריטיים, פנה \u003c1\u003eלתיעוד\u003c/1\u003e בנושא."
+                                                                                 }
+                                    },
+                       "changes":  {
+                                       "title":  "שינויים בקוד המקור",
+                                       "noData":  "הגרסה המותקנת זהה לגרסה הנבחרת.",
+                                       "splitView":  "תצוגה חצויה",
+                                       "expandLines_one":  "הרחב שורה מוסתרת",
+                                       "expandLines_other":  "הרחב {{count}} שורות מוסתרות"
+                                   }
+                   },
+    "modSearch":  {
+                      "placeholder":  "חפש מודים...",
+                      "noResults":  "לא קיימים מודים שתואמים למסננים הנבחרים"
+                  },
+    "home":  {
+                 "browse":  "עיון אחר מודים",
+                 "filter":  {
+                                "enabled":  "מודים פעילים",
+                                "disabled":  "מודים מושבתים",
+                                "updateAvailable":  "מודים עם עדכון זמין",
+                                "clearFilters":  "נקה מסננים"
+                            },
+                 "installedMods":  {
+                                       "title":  "מודים מותקנים",
+                                       "noMods":  "אין מודים מותקנים",
+                                       "grid":  {
+                                                    "name":  "שם",
+                                                    "description":  "תיאור",
+                                                    "author":  "יוצר",
+                                                    "version":  "גרסה",
+                                                    "status":  "סטטוס"
+                                                }
+                                   },
+                 "featuredMods":  {
+                                      "title":  "מודים מומלצים",
+                                      "noMods":  "אין מודים מומלצים שטרם הותקנו",
+                                      "explore":  "גלה מודים אחרים"
+                                  }
+             },
+    "explore":  {
+                    "search":  {
+                                   "popularAndTopRated":  "פופולריים ומובילים בדירוג",
+                                   "popular":  "פופולריים",
+                                   "topRated":  "מובילים בדירוג",
+                                   "newest":  "חדשים ביותר",
+                                   "lastUpdated":  "עודכן לאחרונה",
+                                   "alphabeticalOrder":  "סדר אלפבתי"
+                               },
+                    "filter":  {
+                                   "installationStatus":  "ססטוס התקנה",
+                                   "installed":  "מותקן",
+                                   "notInstalled":  "לא מותקן",
+                                   "author":  "יוצר המוד",
+                                   "process":  "תהליך יעד",
+                                   "showMore":  "הצג עוד...",
+                                   "clearFilters":  "נקה מסננים"
+                               }
+                },
+    "settings":  {
+                     "language":  {
+                                      "title":  "שפה",
+                                      "description":  "בחר/י את שפת התצוגה המועדפת ל-Windhawk.",
+                                      "contribute":  "\u003c0\u003eתרום תרגום חדש\u003c/0\u003e.",
+                                      "credits":  "תורגם לעברית ע\"י \u003c0\u003eיובל משיח\u003c/0\u003e.",
+                                      "creditsLink":  "https://github.com/Mashiah555"
+                                  },
+                     "updates":  {
+                                     "title":  "חפש עדכונים",
+                                     "description":  "חפש באופן אוטומטי והודע על גרסאות חדשות של Windhawk ומודים מותקנים."
+                                 },
+                     "devMode":  {
+                                     "title":  "מצב מפתחים",
+                                     "description":  "הצגת פעולות למפתחים, כגון יצירה ועריכה של מודים."
+                                 },
+                     "advancedSettings":  "הגדרות מתקדמות",
+                     "hideTrayIcon":  {
+                                          "title":  "הסתרת הסמל במגש של שורת המשימות",
+                                          "description":  "יש להשבית את האפשרות הזו בכדי לצאת מ-Windhawk."
+                                      },
+                     "alwaysCompileModsLocally":  {
+                                                      "title":  "תמיד תקמפל מודים באופן מקומי",
+                                                      "description":  "כברירת מחדל, Windhawk מוריד קבצי מודים בינאריים מקומפלים מראש משרת Windhawk כאשר ניתן. הפעלת אפשרות זו תגרום לכך שמודים תמיד יקומפלו באופן מקומי במקום זאת."
+                                                  },
+                     "requireElevation":  {
+                                              "title":  "דרוש הרשאות מנהל (UAC) בעת הפעלת Windhawk",
+                                              "description":  "Windhawk דורש זכויות של מנהל מערכת, אך עבור מחשב בעל משתמש יחיד, קבלת חלונית ה-UAC בכל פעם יכולה להיות מעצבנת, ולכן Windhawk עוקף זאת. הפעל אפשרות זו כדי לדרוש אישור בחלונית UAC בעת הפעלת Windhawk."
+                                          },
+                     "dontAutoShowToolkit":  {
+                                                 "title":  "אל תציג אוטומטית את דיאלוג ערכת הכלים",
+                                                 "description":  "כברירת מחדל, Windhawk מציג אוטומטית את דיאלוג ערכת הכלים כאשר הוא מזהה ששורת המשימות אינה נגישה, בין אם עקב חוסר יציבות במערכת או מסיבה אחרת. דיאלוג ערכת הכלים מאפשרת לך לצאת מ-Windhawk, לעבור למצב בטוח ולבצע פעולות אחרות. ניתן להציג את הדיאלוג גם באמצעות קיצור המקשים Ctrl+Win+W."
+                                             },
+                     "modInitDialogDelay":  {
+                                                "title":  "זמן עיכוב בהצגת הדיאלוג של הפעלת מודים",
+                                                "description":  "מספר אלפיות השנייה שיש להמתין לפני הצגת דיאלוג ההתקדמות של הפעלת מוד."
+                                            },
+                     "moreAdvancedSettings":  {
+                                                  "title":  "הגדרות מתקדמות נוספות",
+                                                  "restartNotice":  "Windhawk יופעל מחדש בכדי להחיל את ההגדרות.",
+                                                  "saveButton":  "שמירה והפעלה מחדש של Windhawk",
+                                                  "cancelButton":  "ביטול"
+                                              },
+                     "loggingVerbosity":  {
+                                              "appLoggingTitle":  "רמת פירוט רישום של Windhawk",
+                                              "engineLoggingTitle":  "רמת פירוט רישום של מנוע Windhawk",
+                                              "description":  "ניתן לצפות ברישומים בעזרת כלים כגון DebugView.",
+                                              "none":  "ללא",
+                                              "error":  "שגיאה",
+                                              "verbose":  "מפורט"
+                                          },
+                     "processList":  {
+                                         "titleExclusion":  "רשימת החרגת תהליכים",
+                                         "descriptionExclusion":  "רשימה של שמות/נתיבים של תהליכים ש-Windhawk לא יזריק אליהם. יכולה להיות שימושי במקרים שבהם Windhawk אינו תואם לתוכנית מסוימת. שים לב שהוספת תהליך לרשימה זו לא רק תמנע מ-Windhawk להתאים אותו אישית, אלא גם תמנע מ-Windhawk ליירט תהליכי בת שתהליך זה יוצר. הדבר יגרום לכך ש-Windhawk יטען מודים בעיכוב קל במקרים כאלה.",
+                                         "descriptionExclusionWiki":  "לפרטים נוספים על החרגת תהליכים ועל רשימות החרגת התהליכים המובנות, אנא עיין ב\u003c0\u003eתיעוד\u003c/0\u003e.",
+                                         "excludeCriticalProcesses":  "החרג תהליכי מערכת קריטיים",
+                                         "excludeIncompatiblePrograms":  "החרג תוכניות ידועות כלא תואמות",
+                                         "excludeGames":  "החרג משחקים מוכרים",
+                                         "titleInclusion":  "רשימת הכללת תהליכים",
+                                         "descriptionInclusion":  "רשימה של שמות/נתיבים של תהליכים ש-Windhawk יזריק אליהם, גם אם הם נמצאים ברשימת ההחרגה.",
+                                         "inclusionWithoutExclusionNotice":  "לרשימת הכללת התהליכים אין השפעה כאשר רשימת החרגת התהליכים ריקה.",
+                                         "inclusionWithoutTotalExclusionNotice":  "אם התכוונת להחריג את כל התהליכים מלבד אלו, ניתן להגדיר \"*\" ברשימת התהליכים המוחרגים.",
+                                         "processListPlaceholder":  "שמות/נתיבים של תהליכים, אחד בכל שורה, לדוגמה:",
+                                         "invalidCharactersWarning":  "רשימת התהליכים מכילה תווים לא חוקיים אשר יוסרו: {{invalidCharacters}}"
+                                     }
+                 },
+    "about":  {
+                  "title":  "Windhawk v{{version}}",
+                  "beta":  "בטא",
+                  "subtitle":  "חנות ההתאמות האישיות עבור Windows ותוכנות",
+                  "credit":  "מאת \u003c0\u003e{{author}}\u003c/0\u003e",
+                  "update":  {
+                                 "title":  "עדכון זמין",
+                                 "subtitle":  "מומלץ לעדכן את Windhawk על מנת לקבל את התכונות החדשות ותיקוני הבאגים",
+                                 "changelogButton":  "הסטוריית הגרסאות",
+                                 "updateButton":  "עדכון",
+                                 "modal":  {
+                                               "title":  "מעדכן את Windhawk",
+                                               "downloading":  "מוריד את העדכון...",
+                                               "installing":  "מתקין את העדכון...",
+                                               "installingNote":  "Windhawk יופעל מחדש אוטומטית כאשר ההתקנה תושלם",
+                                               "failed":  "עדכון נכשל",
+                                               "cancel":  "ביטול"
+                                           }
+                             },
+                  "changelog":  {
+                                    "title":  "מה חדש ב-Windhawk",
+                                    "close":  "סגירה"
+                                },
+                  "links":  {
+                                "title":  "קישורים",
+                                "homepage":  "דף הבית",
+                                "documentation":  "תיעוד"
+                            },
+                  "builtWith":  {
+                                    "title":  "נבנה באמצעות",
+                                    "vscodium":  "הפצה של עורך VSCode של Microsoft המפותחת בידי הקהילה",
+                                    "llvmMingw":  "שרשרת כלי פיתוח של mingw-w64 המבוססת על LLVM/Clang/LLD",
+                                    "minHook":  "ספרייה מינימליסטית ליירוט קריאות API ב-Windows",
+                                    "others":  "כלים וספריות נוספים, וקצת קוד"
+                                }
+              },
+    "installModal":  {
+                         "title":  "התקנת {{mod}}",
+                         "warningTitle":  "המשך בזהירות",
+                         "warningDescription":  "מודים זדוניים עלולים לגרום נזק למחשב שלך או לפגוע בפרטיותך. התקן מודים אך ורק מאת מחברים שאתה סומך עליהם.",
+                         "modAuthor":  "יוצר המוד",
+                         "homepage":  "דף הבית",
+                         "github":  "גיטהאב",
+                         "twitter":  "X (טוויטר)",
+                         "verified":  "מאומת",
+                         "verifiedTooltip":  "אימתנו שפרופיל זה שייך ליוצר המוד, אך שים לב ש\u003c0\u003eמאומת\u003c/0\u003e אינו זהה ל\u003c0\u003eמהימן\u003c/0\u003e. ודא שאתה סומך על יוצר המוד, או בדוק היטב את קוד המקור לפני ההתקנה.",
+                         "acceptButton":  "קבל סיכונים והתקן",
+                         "cancelButton":  "ביטול"
+                     },
+    "createNewModButton":  {
+                               "title":  "יצירת מוד חדש"
+                           },
+    "devModeAction":  {
+                          "message":  "יצירה ושינוי של מודים דורשים ידע מסוים בפיתוח C/C++ עבור Windows. אם אינך בטוח מה המשמעות של זה, אולי אפשרויות אלו אינן בשבילך.",
+                          "hideOptionsCheckbox":  "הסתרת כל האפשרויות הקשורות לפיתוח",
+                          "hideOptionsButton":  "הסתרת אפשרויות",
+                          "beginCodingButton":  "התחל לתכנת",
+                          "cancelButton":  "ביטול"
+                      },
+    "safeMode":  {
+                     "alert":  "Windhawk פועל במצב בטוח, כל פונקציונליות הזרקת הקוד כבויות.",
+                     "offButton":  "כיבוי מצב בטוח",
+                     "offConfirm":  "Windhawk יופעל מחדש כדי להחיל את ההגדרות",
+                     "offConfirmOk":  "הפעל מחדש את Windhawk",
+                     "offConfirmCancel":  "ביטול"
+                 },
+    "modPreview":  {
+                       "actionUnavailable":  "הפעולה אינה זמינה במצב תצוגה מקדימה",
+                       "notCompiled":  "יש לקמפל את המוד לפני שניתן לצפות בו בתצוגה מקדימה"
+                   },
+    "sidebar":  {
+                    "modId":  "מזהה המוד",
+                    "enableMod":  "הפעלת המוד",
+                    "enableLogging":  "הפעלת רישום אבחון",
+                    "notCompiled":  "המוד צריך לעבור קימפול",
+                    "compile":  "קימפול המוד",
+                    "compilationFailed":  "הקימפול נכשל",
+                    "stopCompilation":  "עצירת הקימפול",
+                    "preview":  "תצוגה מקדימה למוד",
+                    "showLogOutput":  "הצגת פלט הרישום",
+                    "exit":  "יציאה ממצב עריכה",
+                    "exitConfirmation":  "שינויים שבוצעו מאז הקימפול המוצלח האחרון יאבדו",
+                    "exitButtonOk":  "צא",
+                    "exitButtonCancel":  "הישאר"
+                }
+}
