@@ -1,0 +1,27 @@
+name: Sync Windhawk Mods
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync mods from Windhawk catalog
+        shell: pwsh
+        run: ./scripts/sync-mods.ps1
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mods-he.json mods/
+          git diff --cached --quiet || (git commit -m "chore: sync Windhawk mod versions" && git push)
