@@ -1,636 +1,636 @@
 {
-    "updatedAt":  "2026-11-30T16:22:00Z",
-    "totalMods":  70,
-    "mods":  [
-                 {
-                     "id":  "windows-11-taskbar-styler",
-                     "name":  "Windows 11 Taskbar Styler",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "עיצוב מלא של שורת המשימות עם ערכות נושא מוכנות או התאמה אישית",
-                     "version":  "1.11.2",
-                     "users":  1166455,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/windows-11-taskbar-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-icon-size",
-                     "name":  "Taskbar height and icon size",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "שליטה בגובה שורת המשימות, בגודל הסמלים ובחדות שלהם (Windows 11)",
-                     "version":  "1.3.11",
-                     "users":  334302,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-icon-size.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-dock-animation-plus",
-                     "name":  "Taskbar Dock Animation Plus",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "אנימציית הגדלה לסמלים בשורת המשימות במעבר עכבר בסגנון macOS Dock",
-                     "version":  "2.0.1",
-                     "users":  50657,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-dock-animation-plus.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-clock-customization",
-                     "name":  "Taskbar Clock Customization",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "התאמה אישית של השעון: תאריך, מזג אוויר, מדדי CPU/RAM/רשת, פרטי מדיה ועוד",
-                     "version":  "1.8.1",
-                     "users":  126141,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-clock-customization.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-labels",
-                     "name":  "Taskbar Labels for Windows 11",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "הצגה והתאמה של תוויות טקסט וקיבוץ חלונות לתוכנות בשורת המשימות",
-                     "version":  "1.6.1",
-                     "users":  38027,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-labels.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-on-top",
-                     "name":  "Taskbar on top for Windows 11",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "מעביר את שורת המשימות של Windows 11 לחלק העליון של המסך",
-                     "version":  "1.3.1",
-                     "users":  22492,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-on-top.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-vertical",
-                     "name":  "Vertical Taskbar for Windows 11",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "מאפשר למקם את שורת המשימות בצד שמאל או ימין של המסך ב-Windows 11",
-                     "version":  "1.5.1",
-                     "users":  16916,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-vertical.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-multirow",
-                     "name":  "Multirow taskbar for Windows 11",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "פורס את סמלי שורת המשימות על פני מספר שורות",
-                     "version":  "1.2.1",
-                     "users":  6979,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-multirow.wh.cpp"
-                 },
-                 {
-                     "id":  "dynamic-taskbar-transparency",
-                     "name":  "Dynamic Taskbar Transparency",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "משנה דינמית את שקיפות שורת המשימות במצבים שונים (שולחן עבודה, חלון מוגדל וכו\u0027)",
-                     "version":  "0.3.9",
-                     "users":  16275,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/dynamic-taskbar-transparency.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-background-helper",
-                     "name":  "Taskbar Background Helper",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "מוסיף רקע לחלקים השקופים של שורת המשימות לשימוש עם Taskbar Styler",
-                     "version":  "1.2",
-                     "users":  19958,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-background-helper.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-start-button-colorizer",
-                     "name":  "Start button colorizer",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "צובע ומשנה את הגודל והשקיפות של כפתור התחל בשורת המשימות",
-                     "version":  "1.1.1",
-                     "users":  24092,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-start-button-colorizer.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-start-button-position",
-                     "name":  "Start button always on the left",
-                     "category":  "שורת המשימות - עיצוב",
-                     "description_he":  "מצמיד את כפתור התחל לצד שמאל/התחלה גם כשהסמלים ממורכזים",
-                     "version":  "1.3.4",
-                     "users":  19013,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-start-button-position.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-volume-control",
-                     "name":  "Taskbar Volume Control",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "שינוי עוצמת השמע הכללית בגלילת העכבר מעל שורת המשימות",
-                     "version":  "1.3.1",
-                     "users":  182756,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-volume-control.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-volume-control-per-app",
-                     "name":  "Taskbar Volume Control Per-App",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "שינוי עוצמת השמע של תוכנה ספציפית בגלילה מעל הכפתור שלה",
-                     "version":  "1.2",
-                     "users":  51176,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-volume-control-per-app.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-button-click",
-                     "name":  "Middle click to close on the taskbar",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "סגירת תוכנה בלחיצה אמצעית בעכבר על הסמל שלה בשורת המשימות",
-                     "version":  "1.0.9",
-                     "users":  64322,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-button-click.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-auto-hide-when-maximized",
-                     "name":  "Taskbar auto-hide when maximized",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מסתיר את שורת המשימות אוטומטית רק כשחלון מוגדל או נוגע בה",
-                     "version":  "1.2.6",
-                     "users":  124447,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-auto-hide-when-maximized.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-autohide-instant-show",
-                     "name":  "Taskbar Auto-Hide Instant Show",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מבטל את ההשהיה בהופעת שורת המשימות המוסתרת עם אנימציות מותאמות",
-                     "version":  "2.2",
-                     "users":  35624,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-autohide-instant-show.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-auto-hide-speed",
-                     "name":  "Taskbar auto-hide speed",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "שולט במהירות וקצב הפריימים של אנימציית ההסתרה של שורת המשימות",
-                     "version":  "1.2",
-                     "users":  42958,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-auto-hide-speed.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-tray-system-icon-tweaks",
-                     "name":  "Taskbar tray system icon tweaks",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "הסתרת סמלי מערכת במגש (ווליום, רשת, סוללה, מיקרופון, שפה, Recall וכו\u0027)",
-                     "version":  "1.3.2",
-                     "users":  87923,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-tray-system-icon-tweaks.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-notification-icons-show-all",
-                     "name":  "Always show all taskbar tray icons",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מחזיר את האפשרות להציג תמיד את כל סמלי המגש בשורת המשימות",
-                     "version":  "1.1",
-                     "users":  9344,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-notification-icons-show-all.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-notification-icon-spacing",
-                     "name":  "Taskbar tray icon spacing and grid",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "שינוי המרווח בין סמלי המגש ואפשרות לסידורם ברשת (Grid)",
-                     "version":  "1.5",
-                     "users":  49463,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-notification-icon-spacing.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-tray-show-on-hover",
-                     "name":  "Taskbar tray auto-hide (show on hover)",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מסתיר את אזור סמלי המגש ומציג אותו רק במעבר עכבר",
-                     "version":  "1.0.1",
-                     "users":  6744,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-tray-show-on-hover.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-grouping",
-                     "name":  "Disable grouping on the taskbar",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מבטל קיבוץ חלונות ויוצר כפתור נפרד לכל חלון פתוח",
-                     "version":  "1.3.12",
-                     "users":  31374,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-grouping.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-thumbnail-reorder",
-                     "name":  "Taskbar Thumbnail Reorder",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מאפשר לשנות את הסדר של התצוגות המקדימות בגרירה עם העכבר",
-                     "version":  "1.1.5",
-                     "users":  26927,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-thumbnail-reorder.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-thumbnail-size",
-                     "name":  "Taskbar Thumbnail Size",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "משנה את הגודל של חלוניות התצוגה המקדימה בשורת המשימות",
-                     "version":  "1.2.1",
-                     "users":  8405,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-thumbnail-size.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-empty-space-clicks",
-                     "name":  "Click on empty taskbar space",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מגדיר פעולות מותאמות אישית ללחיצה על שטח ריק בשורת המשימות",
-                     "version":  "2.6",
-                     "users":  9764,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-empty-space-clicks.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-restart-explorer",
-                     "name":  "Taskbar Restart Explorer",
-                     "category":  "שורת המשימות - שליטה",
-                     "description_he":  "מוסיף קיצור ל-Restart Explorer בתפריט הקליק הימני על שורת המשימות",
-                     "version":  "1.0",
-                     "users":  6889,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-restart-explorer.wh.cpp"
-                 },
-                 {
-                     "id":  "windows-11-start-menu-styler",
-                     "name":  "Windows 11 Start Menu Styler",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "עיצוב מחדש של תפריט ההתחלה עם ערכות נושא או התאמה אישית",
-                     "version":  "1.8",
-                     "users":  1044264,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/windows-11-start-menu-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "start-menu-size",
-                     "name":  "Start Menu Size",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "קביעת רוחב וגובה מותאמים אישית לתפריט ההתחלה ולחיפוש",
-                     "version":  "1.1",
-                     "users":  35867,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/start-menu-size.wh.cpp"
-                 },
-                 {
-                     "id":  "win11-power-buttons",
-                     "name":  "Windows 11 Start Menu Power Buttons",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "מוסיף כפתורי כיבוי, הפעלה מחדש, שינה ונעילה בלחיצה לתפריט ההתחלה",
-                     "version":  "1.0.2",
-                     "users":  22580,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/win11-power-buttons.wh.cpp"
-                 },
-                 {
-                     "id":  "hide-start-button",
-                     "name":  "Hide Start Button",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "מסתיר את כפתור ההתחל משורת המשימות",
-                     "version":  "1.0",
-                     "users":  7225,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/hide-start-button.wh.cpp"
-                 },
-                 {
-                     "id":  "windows-11-notification-center-styler",
-                     "name":  "Windows 11 Notification Center Styler",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "עיצוב מרכז ההתראות ומרכז הפעולות עם ערכות נושא",
-                     "version":  "1.8",
-                     "users":  644895,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/windows-11-notification-center-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "notifications-placement",
-                     "name":  "Customize Windows notifications placement",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "מעביר את חלונות ההתראות לפינה אחרת במסך או למסך משני",
-                     "version":  "1.2.4",
-                     "users":  18017,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/notifications-placement.wh.cpp"
-                 },
-                 {
-                     "id":  "lock-screen-clock-styler",
-                     "name":  "Lock Screen Clock Styler",
-                     "category":  "תפריט התחלה והתראות",
-                     "description_he":  "עיצוב השעון, התאריך והווידג\u0027טים במסך הנעילה",
-                     "version":  "3.0.0",
-                     "users":  14831,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/lock-screen-clock-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "windows-11-file-explorer-styler",
-                     "name":  "Windows 11 File Explorer Styler",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "עיצוב מראה סייר הקבצים עם ערכות נושא והתאמות",
-                     "version":  "1.7.2",
-                     "users":  378838,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/windows-11-file-explorer-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "explorer-details-better-file-sizes",
-                     "name":  "Better file sizes in Explorer details",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מציג גדלי תיקיות בתצוגת פרטים וממיר גדלים ליחידות MB/GB/KiB",
-                     "version":  "1.6",
-                     "users":  245101,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/explorer-details-better-file-sizes.wh.cpp"
-                 },
-                 {
-                     "id":  "explorer-context-menu-classic",
-                     "name":  "Classic context menu on Windows 11",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מציג תמיד את תפריט הקליק הימני הקלאסי והמלא ב-Windows 11",
-                     "version":  "1.0.2",
-                     "users":  55131,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/explorer-context-menu-classic.wh.cpp"
-                 },
-                 {
-                     "id":  "explorer-frame-classic",
-                     "name":  "Classic Explorer navigation bar",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מחזיר את סרגל הניווט הקלאסי של סייר הקבצים",
-                     "version":  "1.0.9",
-                     "users":  7124,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/explorer-frame-classic.wh.cpp"
-                 },
-                 {
-                     "id":  "fix-explorer-white-flash",
-                     "name":  "Fix white flashes in explorer",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מתקן את ההבזק הלבן בעת פתיחת לשוניות חדשות בסייר הקבצים",
-                     "version":  "1.4",
-                     "users":  9970,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/fix-explorer-white-flash.wh.cpp"
-                 },
-                 {
-                     "id":  "file-explorer-content-animation",
-                     "name":  "File Explorer WinUI-Like Content Animation",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מוסיף אנימציות מעבר חלקות בסייר הקבצים",
-                     "version":  "1.0.3",
-                     "users":  30910,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/file-explorer-content-animation.wh.cpp"
-                 },
-                 {
-                     "id":  "file-operation-styler",
-                     "name":  "File Operation Styler",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מעצב ומשדרג את חלון העתקת/העברת הקבצים",
-                     "version":  "1.4.0",
-                     "users":  20706,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/file-operation-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "modernize-folder-picker-dialog",
-                     "name":  "Modernize Folder Picker Dialog",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מחליף את חלון בחירת התיקייה הישן בחלון מודרני",
-                     "version":  "1.0.0",
-                     "users":  38152,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/modernize-folder-picker-dialog.wh.cpp"
-                 },
-                 {
-                     "id":  "extension-change-no-warning",
-                     "name":  "Turn off change file extension warning",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מבטל את הודעת האישור כשמשנים סיומת של קובץ",
-                     "version":  "1.0.1",
-                     "users":  16005,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/extension-change-no-warning.wh.cpp"
-                 },
-                 {
-                     "id":  "remove-ms-store-open-with",
-                     "name":  "Open With - Remove Microsoft Store Menu Item",
-                     "category":  "סייר הקבצים",
-                     "description_he":  "מסיר את האפשרות \u0027חפש ב-Microsoft Store\u0027 מתפריט \u0027פתח באמצעות\u0027",
-                     "version":  "1.0.0",
-                     "users":  13182,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/remove-ms-store-open-with.wh.cpp"
-                 },
-                 {
-                     "id":  "translucent-windows",
-                     "name":  "Translucent Windows",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "מפעיל אפקטי שקיפות מובנים (Mica/Acrylic) על חלונות במערכת",
-                     "version":  "1.8.2",
-                     "users":  183748,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/translucent-windows.wh.cpp"
-                 },
-                 {
-                     "id":  "windows-animations",
-                     "name":  "Windows Animations",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "אנימציות חלקות למזעור, שחזור, סגירה ומעבר בין חלונות",
-                     "version":  "1.3.7",
-                     "users":  156675,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/windows-animations.wh.cpp"
-                 },
-                 {
-                     "id":  "macos-minimize-animation",
-                     "name":  "MacOS Minimize Animation",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "אנימציית מזעור ופתיחה בסגנון Genie של macOS",
-                     "version":  "3.2.2",
-                     "users":  105415,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/macos-minimize-animation.wh.cpp"
-                 },
-                 {
-                     "id":  "slick-window-arrangement",
-                     "name":  "Slick Window Arrangement",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "אנימציות החלקה חלקות בעת הצמדת וסידור חלונות",
-                     "version":  "1.0.2",
-                     "users":  76722,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/slick-window-arrangement.wh.cpp"
-                 },
-                 {
-                     "id":  "invisible-borders",
-                     "name":  "Invisible Window Borders",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "הופך את גבולות החלונות לבלתי נראים תוך שמירה על פינות מעוגלות",
-                     "version":  "1.0.0",
-                     "users":  110522,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/invisible-borders.wh.cpp"
-                 },
-                 {
-                     "id":  "custom-corner-radius",
-                     "name":  "Custom Window Corner Radius",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "משנה את רדיוס העיגול של פינות החלונות ב-Windows 11",
-                     "version":  "1.4",
-                     "users":  24387,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/custom-corner-radius.wh.cpp"
-                 },
-                 {
-                     "id":  "disable-rounded-corners",
-                     "name":  "Disable rounded corners in Windows 11",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "מבטל פינות מעוגלות ומחזיר פינות חדות לחלונות",
-                     "version":  "1.0.1",
-                     "users":  9600,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/disable-rounded-corners.wh.cpp"
-                 },
-                 {
-                     "id":  "win11-accent-border",
-                     "name":  "Windows 11 Accent Window Border",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "צובע את מסגרת החלון בצבע ההדגשה בלי לצבוע את שורת הכותרת",
-                     "version":  "1.0.5",
-                     "users":  9205,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/win11-accent-border.wh.cpp"
-                 },
-                 {
-                     "id":  "dark-menus",
-                     "name":  "Dark mode context menus",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "מפעיל מצב כהה (Dark Mode) לכל תפריטי הקליק הימני הקלאסיים",
-                     "version":  "1.4.2",
-                     "users":  83006,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/dark-menus.wh.cpp"
-                 },
-                 {
-                     "id":  "winui-context-menu-animation",
-                     "name":  "WinUI Context Menu Animation",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "מוסיף אנימציית החלקה מודרנית בסגנון WinUI לתפריטי Win32",
-                     "version":  "1.0.1",
-                     "users":  31233,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/winui-context-menu-animation.wh.cpp"
-                 },
-                 {
-                     "id":  "windows-11-settings-styler",
-                     "name":  "Windows 11 Settings Styler",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "עיצוב אפליקציית ההגדרות של Windows 11 עם ערכות נושא",
-                     "version":  "1.2.1",
-                     "users":  101455,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/windows-11-settings-styler.wh.cpp"
-                 },
-                 {
-                     "id":  "uxtheme-hook",
-                     "name":  "UXTheme hook",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "מאפשר להחיל ערכות נושא מותאמות אישית של Windows ללא עריכת קבצי מערכת",
-                     "version":  "1.4",
-                     "users":  39459,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/uxtheme-hook.wh.cpp"
-                 },
-                 {
-                     "id":  "icon-resource-redirect",
-                     "name":  "Resource Redirect",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "טוען אייקונים ומשאבים חלופיים בלי לגעת בקבצי מערכת מקוריים",
-                     "version":  "1.3",
-                     "users":  86551,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/icon-resource-redirect.wh.cpp"
-                 },
-                 {
-                     "id":  "wobbly-windows",
-                     "name":  "Wobbly Windows",
-                     "category":  "חלונות ועיצוב מערכת",
-                     "description_he":  "אפקט חלונות רוטטים קלאסי בעת גרירת חלונות",
-                     "version":  "0.115.4",
-                     "users":  6824,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/wobbly-windows.wh.cpp"
-                 },
-                 {
-                     "id":  "dynamic-island-for-windows",
-                     "name":  "Dynamic Island for Windows",
-                     "category":  "מדיה וווידג\u0027טים",
-                     "description_he":  "תצוגת Dynamic Island בסגנון אייפון למדיה, הורדות, סוללה ועוד",
-                     "version":  "1.4.0",
-                     "users":  91644,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/dynamic-island-for-windows.wh.cpp"
-                 },
-                 {
-                     "id":  "island-media-controls",
-                     "name":  "Island Media Controls",
-                     "category":  "מדיה וווידג\u0027טים",
-                     "description_he":  "פקדי מדיה קומפקטיים בסגנון Dynamic Island לשורת המשימות",
-                     "version":  "1.0.0",
-                     "users":  36181,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/island-media-controls.wh.cpp"
-                 },
-                 {
-                     "id":  "taskbar-fluent-media-player",
-                     "name":  "Taskbar Fluent Media Player",
-                     "category":  "מדיה וווידג\u0027טים",
-                     "description_he":  "נגן מדיה מובנה בשורת המשימות בעיצוב Fluent עם תמונת אלבום ואקולייזר",
-                     "version":  "1.7.0",
-                     "users":  34272,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/taskbar-fluent-media-player.wh.cpp"
-                 },
-                 {
-                     "id":  "mac-island-dock",
-                     "name":  "Mac Island \u0026 Dock",
-                     "category":  "מדיה וווידג\u0027טים",
-                     "description_he":  "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
-                     "version":  "3.4.0",
-                     "users":  31001,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"
-                 },
-                 {
-                     "id":  "mond-desktop-clock",
-                     "name":  "Mond Desktop Clock",
-                     "category":  "מדיה וווידג\u0027טים",
-                     "description_he":  "ווידג\u0027ט שעון מעוצב לשולחן העבודה עם שליטה בגופנים ומיקום",
-                     "version":  "5.1",
-                     "users":  6326,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/mond-desktop-clock.wh.cpp"
-                 },
-                 {
-                     "id":  "alt-tab-per-monitor",
-                     "name":  "Alt+Tab per monitor",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "תפריט Alt+Tab מציג רק את החלונות במסך שבו נמצא הסמן",
-                     "version":  "1.2.1",
-                     "users":  28943,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/alt-tab-per-monitor.wh.cpp"
-                 },
-                 {
-                     "id":  "alt-tab-flip-3d",
-                     "name":  "Alt+Tab Flip 3D",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "מחליף את Alt+Tab במעברי תלת-ממד חיים (Flip 3D, Cover Flow ועוד)",
-                     "version":  "1.8.0",
-                     "users":  21163,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/alt-tab-flip-3d.wh.cpp"
-                 },
-                 {
-                     "id":  "win-d-per-monitor",
-                     "name":  "Win+D per monitor(show desktop)",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "קיצור Win+D ממזער רק את החלונות במסך שבו נמצא העכבר",
-                     "version":  "1.5.260416",
-                     "users":  10753,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/win-d-per-monitor.wh.cpp"
-                 },
-                 {
-                     "id":  "chrome-wheel-scroll-tabs",
-                     "name":  "Chrome/Edge scroll tabs with mouse wheel",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "מעבר בין כרטיסיות בדפדפנים (Chrome/Edge) בגלגלת העכבר",
-                     "version":  "1.3.1",
-                     "users":  31452,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/chrome-wheel-scroll-tabs.wh.cpp"
-                 },
-                 {
-                     "id":  "remove-fullscreen-popup-chrome",
-                     "name":  "Remove \"Exit Fullscreen\" popup in Chrome",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "מסיר את ההודעה הקופצת של יציאה ממסך מלא בדפדפני Chromium",
-                     "version":  "1.3",
-                     "users":  7522,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/remove-fullscreen-popup-chrome.wh.cpp"
-                 },
-                 {
-                     "id":  "notepad-dark-mode",
-                     "name":  "Dark Mode for Notepad",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "מוסיף מצב כהה (Dark Mode) לגרסה הקלאסית של פנקס הרשימות",
-                     "version":  "1.0",
-                     "users":  22165,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/notepad-dark-mode.wh.cpp"
-                 },
-                 {
-                     "id":  "clipboard-history-upgrade",
-                     "name":  "Smart Copy \u0026 Paste",
-                     "category":  "פרודוקטיביות ואפליקציות",
-                     "description_he":  "מנקה, מעצב ומשפר טקסט אוטומטית בהעתקה ללוח",
-                     "version":  "1.3.2",
-                     "users":  8860,
-                     "sourceUrl":  "https://mods.windhawk.net/mods/clipboard-history-upgrade.wh.cpp"
-                 }
-             ]
+  "updatedAt": "2026-11-30T16:40:47Z",
+  "totalMods": 70,
+  "mods": [
+    {
+      "id": "windows-11-taskbar-styler",
+      "name": "Windows 11 Taskbar Styler",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "עיצוב מלא של שורת המשימות עם ערכות נושא מוכנות או התאמה אישית",
+      "version": "1.11.2",
+      "users": 1166455,
+      "sourceUrl": "https://mods.windhawk.net/mods/windows-11-taskbar-styler.wh.cpp"
+    },
+    {
+      "id": "taskbar-icon-size",
+      "name": "Taskbar height and icon size",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "שליטה בגובה שורת המשימות, בגודל הסמלים ובחדות שלהם (Windows 11)",
+      "version": "1.3.11",
+      "users": 334302,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-icon-size.wh.cpp"
+    },
+    {
+      "id": "taskbar-dock-animation-plus",
+      "name": "Taskbar Dock Animation Plus",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "אנימציית הגדלה לסמלים בשורת המשימות במעבר עכבר בסגנון macOS Dock",
+      "version": "2.0.1",
+      "users": 50657,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-dock-animation-plus.wh.cpp"
+    },
+    {
+      "id": "taskbar-clock-customization",
+      "name": "Taskbar Clock Customization",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "התאמה אישית של השעון: תאריך, מזג אוויר, מדדי CPU/RAM/רשת, פרטי מדיה ועוד",
+      "version": "1.8.1",
+      "users": 126141,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-clock-customization.wh.cpp"
+    },
+    {
+      "id": "taskbar-labels",
+      "name": "Taskbar Labels for Windows 11",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "הצגה והתאמה של תוויות טקסט וקיבוץ חלונות לתוכנות בשורת המשימות",
+      "version": "1.6.1",
+      "users": 38027,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-labels.wh.cpp"
+    },
+    {
+      "id": "taskbar-on-top",
+      "name": "Taskbar on top for Windows 11",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "מעביר את שורת המשימות של Windows 11 לחלק העליון של המסך",
+      "version": "1.3.1",
+      "users": 22492,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-on-top.wh.cpp"
+    },
+    {
+      "id": "taskbar-vertical",
+      "name": "Vertical Taskbar for Windows 11",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "מאפשר למקם את שורת המשימות בצד שמאל או ימין של המסך ב-Windows 11",
+      "version": "1.5.1",
+      "users": 16916,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-vertical.wh.cpp"
+    },
+    {
+      "id": "taskbar-multirow",
+      "name": "Multirow taskbar for Windows 11",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "פורס את סמלי שורת המשימות על פני מספר שורות",
+      "version": "1.2.1",
+      "users": 6979,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-multirow.wh.cpp"
+    },
+    {
+      "id": "dynamic-taskbar-transparency",
+      "name": "Dynamic Taskbar Transparency",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "משנה דינמית את שקיפות שורת המשימות במצבים שונים (שולחן עבודה, חלון מוגדל וכו')",
+      "version": "0.3.9",
+      "users": 16275,
+      "sourceUrl": "https://mods.windhawk.net/mods/dynamic-taskbar-transparency.wh.cpp"
+    },
+    {
+      "id": "taskbar-background-helper",
+      "name": "Taskbar Background Helper",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "מוסיף רקע לחלקים השקופים של שורת המשימות לשימוש עם Taskbar Styler",
+      "version": "1.2",
+      "users": 19958,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-background-helper.wh.cpp"
+    },
+    {
+      "id": "taskbar-start-button-colorizer",
+      "name": "Start button colorizer",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "צובע ומשנה את הגודל והשקיפות של כפתור התחל בשורת המשימות",
+      "version": "1.1.1",
+      "users": 24092,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-start-button-colorizer.wh.cpp"
+    },
+    {
+      "id": "taskbar-start-button-position",
+      "name": "Start button always on the left",
+      "category": "שורת המשימות - עיצוב",
+      "description_he": "מצמיד את כפתור התחל לצד שמאל/התחלה גם כשהסמלים ממורכזים",
+      "version": "1.3.4",
+      "users": 19013,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-start-button-position.wh.cpp"
+    },
+    {
+      "id": "taskbar-volume-control",
+      "name": "Taskbar Volume Control",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "שינוי עוצמת השמע הכללית בגלילת העכבר מעל שורת המשימות",
+      "version": "1.3.1",
+      "users": 182756,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-volume-control.wh.cpp"
+    },
+    {
+      "id": "taskbar-volume-control-per-app",
+      "name": "Taskbar Volume Control Per-App",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "שינוי עוצמת השמע של תוכנה ספציפית בגלילה מעל הכפתור שלה",
+      "version": "1.2",
+      "users": 51176,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-volume-control-per-app.wh.cpp"
+    },
+    {
+      "id": "taskbar-button-click",
+      "name": "Middle click to close on the taskbar",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "סגירת תוכנה בלחיצה אמצעית בעכבר על הסמל שלה בשורת המשימות",
+      "version": "1.0.9",
+      "users": 64322,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-button-click.wh.cpp"
+    },
+    {
+      "id": "taskbar-auto-hide-when-maximized",
+      "name": "Taskbar auto-hide when maximized",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מסתיר את שורת המשימות אוטומטית רק כשחלון מוגדל או נוגע בה",
+      "version": "1.2.6",
+      "users": 124447,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-auto-hide-when-maximized.wh.cpp"
+    },
+    {
+      "id": "taskbar-autohide-instant-show",
+      "name": "Taskbar Auto-Hide Instant Show",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מבטל את ההשהיה בהופעת שורת המשימות המוסתרת עם אנימציות מותאמות",
+      "version": "2.2",
+      "users": 35624,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-autohide-instant-show.wh.cpp"
+    },
+    {
+      "id": "taskbar-auto-hide-speed",
+      "name": "Taskbar auto-hide speed",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "שולט במהירות וקצב הפריימים של אנימציית ההסתרה של שורת המשימות",
+      "version": "1.2",
+      "users": 42958,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-auto-hide-speed.wh.cpp"
+    },
+    {
+      "id": "taskbar-tray-system-icon-tweaks",
+      "name": "Taskbar tray system icon tweaks",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "הסתרת סמלי מערכת במגש (ווליום, רשת, סוללה, מיקרופון, שפה, Recall וכו')",
+      "version": "1.3.2",
+      "users": 87923,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-tray-system-icon-tweaks.wh.cpp"
+    },
+    {
+      "id": "taskbar-notification-icons-show-all",
+      "name": "Always show all taskbar tray icons",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מחזיר את האפשרות להציג תמיד את כל סמלי המגש בשורת המשימות",
+      "version": "1.1",
+      "users": 9344,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-notification-icons-show-all.wh.cpp"
+    },
+    {
+      "id": "taskbar-notification-icon-spacing",
+      "name": "Taskbar tray icon spacing and grid",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "שינוי המרווח בין סמלי המגש ואפשרות לסידורם ברשת (Grid)",
+      "version": "1.5",
+      "users": 49463,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-notification-icon-spacing.wh.cpp"
+    },
+    {
+      "id": "taskbar-tray-show-on-hover",
+      "name": "Taskbar tray auto-hide (show on hover)",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מסתיר את אזור סמלי המגש ומציג אותו רק במעבר עכבר",
+      "version": "1.0.1",
+      "users": 6744,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-tray-show-on-hover.wh.cpp"
+    },
+    {
+      "id": "taskbar-grouping",
+      "name": "Disable grouping on the taskbar",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מבטל קיבוץ חלונות ויוצר כפתור נפרד לכל חלון פתוח",
+      "version": "1.3.12",
+      "users": 31374,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-grouping.wh.cpp"
+    },
+    {
+      "id": "taskbar-thumbnail-reorder",
+      "name": "Taskbar Thumbnail Reorder",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מאפשר לשנות את הסדר של התצוגות המקדימות בגרירה עם העכבר",
+      "version": "1.1.5",
+      "users": 26927,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-thumbnail-reorder.wh.cpp"
+    },
+    {
+      "id": "taskbar-thumbnail-size",
+      "name": "Taskbar Thumbnail Size",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "משנה את הגודל של חלוניות התצוגה המקדימה בשורת המשימות",
+      "version": "1.2.1",
+      "users": 8405,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-thumbnail-size.wh.cpp"
+    },
+    {
+      "id": "taskbar-empty-space-clicks",
+      "name": "Click on empty taskbar space",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מגדיר פעולות מותאמות אישית ללחיצה על שטח ריק בשורת המשימות",
+      "version": "2.6",
+      "users": 9764,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-empty-space-clicks.wh.cpp"
+    },
+    {
+      "id": "taskbar-restart-explorer",
+      "name": "Taskbar Restart Explorer",
+      "category": "שורת המשימות - שליטה",
+      "description_he": "מוסיף קיצור ל-Restart Explorer בתפריט הקליק הימני על שורת המשימות",
+      "version": "1.0",
+      "users": 6889,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-restart-explorer.wh.cpp"
+    },
+    {
+      "id": "windows-11-start-menu-styler",
+      "name": "Windows 11 Start Menu Styler",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "עיצוב מחדש של תפריט ההתחלה עם ערכות נושא או התאמה אישית",
+      "version": "1.8",
+      "users": 1044264,
+      "sourceUrl": "https://mods.windhawk.net/mods/windows-11-start-menu-styler.wh.cpp"
+    },
+    {
+      "id": "start-menu-size",
+      "name": "Start Menu Size",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "קביעת רוחב וגובה מותאמים אישית לתפריט ההתחלה ולחיפוש",
+      "version": "1.1",
+      "users": 35867,
+      "sourceUrl": "https://mods.windhawk.net/mods/start-menu-size.wh.cpp"
+    },
+    {
+      "id": "win11-power-buttons",
+      "name": "Windows 11 Start Menu Power Buttons",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "מוסיף כפתורי כיבוי, הפעלה מחדש, שינה ונעילה בלחיצה לתפריט ההתחלה",
+      "version": "1.0.2",
+      "users": 22580,
+      "sourceUrl": "https://mods.windhawk.net/mods/win11-power-buttons.wh.cpp"
+    },
+    {
+      "id": "hide-start-button",
+      "name": "Hide Start Button",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "מסתיר את כפתור ההתחל משורת המשימות",
+      "version": "1.0",
+      "users": 7225,
+      "sourceUrl": "https://mods.windhawk.net/mods/hide-start-button.wh.cpp"
+    },
+    {
+      "id": "windows-11-notification-center-styler",
+      "name": "Windows 11 Notification Center Styler",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "עיצוב מרכז ההתראות ומרכז הפעולות עם ערכות נושא",
+      "version": "1.8",
+      "users": 644895,
+      "sourceUrl": "https://mods.windhawk.net/mods/windows-11-notification-center-styler.wh.cpp"
+    },
+    {
+      "id": "notifications-placement",
+      "name": "Customize Windows notifications placement",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "מעביר את חלונות ההתראות לפינה אחרת במסך או למסך משני",
+      "version": "1.2.4",
+      "users": 18017,
+      "sourceUrl": "https://mods.windhawk.net/mods/notifications-placement.wh.cpp"
+    },
+    {
+      "id": "lock-screen-clock-styler",
+      "name": "Lock Screen Clock Styler",
+      "category": "תפריט התחלה והתראות",
+      "description_he": "עיצוב השעון, התאריך והווידג'טים במסך הנעילה",
+      "version": "3.0.0",
+      "users": 14831,
+      "sourceUrl": "https://mods.windhawk.net/mods/lock-screen-clock-styler.wh.cpp"
+    },
+    {
+      "id": "windows-11-file-explorer-styler",
+      "name": "Windows 11 File Explorer Styler",
+      "category": "סייר הקבצים",
+      "description_he": "עיצוב מראה סייר הקבצים עם ערכות נושא והתאמות",
+      "version": "1.7.2",
+      "users": 378838,
+      "sourceUrl": "https://mods.windhawk.net/mods/windows-11-file-explorer-styler.wh.cpp"
+    },
+    {
+      "id": "explorer-details-better-file-sizes",
+      "name": "Better file sizes in Explorer details",
+      "category": "סייר הקבצים",
+      "description_he": "מציג גדלי תיקיות בתצוגת פרטים וממיר גדלים ליחידות MB/GB/KiB",
+      "version": "1.6",
+      "users": 245101,
+      "sourceUrl": "https://mods.windhawk.net/mods/explorer-details-better-file-sizes.wh.cpp"
+    },
+    {
+      "id": "explorer-context-menu-classic",
+      "name": "Classic context menu on Windows 11",
+      "category": "סייר הקבצים",
+      "description_he": "מציג תמיד את תפריט הקליק הימני הקלאסי והמלא ב-Windows 11",
+      "version": "1.0.2",
+      "users": 55131,
+      "sourceUrl": "https://mods.windhawk.net/mods/explorer-context-menu-classic.wh.cpp"
+    },
+    {
+      "id": "explorer-frame-classic",
+      "name": "Classic Explorer navigation bar",
+      "category": "סייר הקבצים",
+      "description_he": "מחזיר את סרגל הניווט הקלאסי של סייר הקבצים",
+      "version": "1.0.9",
+      "users": 7124,
+      "sourceUrl": "https://mods.windhawk.net/mods/explorer-frame-classic.wh.cpp"
+    },
+    {
+      "id": "fix-explorer-white-flash",
+      "name": "Fix white flashes in explorer",
+      "category": "סייר הקבצים",
+      "description_he": "מתקן את ההבזק הלבן בעת פתיחת לשוניות חדשות בסייר הקבצים",
+      "version": "1.4",
+      "users": 9970,
+      "sourceUrl": "https://mods.windhawk.net/mods/fix-explorer-white-flash.wh.cpp"
+    },
+    {
+      "id": "file-explorer-content-animation",
+      "name": "File Explorer WinUI-Like Content Animation",
+      "category": "סייר הקבצים",
+      "description_he": "מוסיף אנימציות מעבר חלקות בסייר הקבצים",
+      "version": "1.0.3",
+      "users": 30910,
+      "sourceUrl": "https://mods.windhawk.net/mods/file-explorer-content-animation.wh.cpp"
+    },
+    {
+      "id": "file-operation-styler",
+      "name": "File Operation Styler",
+      "category": "סייר הקבצים",
+      "description_he": "מעצב ומשדרג את חלון העתקת/העברת הקבצים",
+      "version": "1.4.0",
+      "users": 20706,
+      "sourceUrl": "https://mods.windhawk.net/mods/file-operation-styler.wh.cpp"
+    },
+    {
+      "id": "modernize-folder-picker-dialog",
+      "name": "Modernize Folder Picker Dialog",
+      "category": "סייר הקבצים",
+      "description_he": "מחליף את חלון בחירת התיקייה הישן בחלון מודרני",
+      "version": "1.0.0",
+      "users": 38152,
+      "sourceUrl": "https://mods.windhawk.net/mods/modernize-folder-picker-dialog.wh.cpp"
+    },
+    {
+      "id": "extension-change-no-warning",
+      "name": "Turn off change file extension warning",
+      "category": "סייר הקבצים",
+      "description_he": "מבטל את הודעת האישור כשמשנים סיומת של קובץ",
+      "version": "1.0.1",
+      "users": 16005,
+      "sourceUrl": "https://mods.windhawk.net/mods/extension-change-no-warning.wh.cpp"
+    },
+    {
+      "id": "remove-ms-store-open-with",
+      "name": "Open With - Remove Microsoft Store Menu Item",
+      "category": "סייר הקבצים",
+      "description_he": "מסיר את האפשרות 'חפש ב-Microsoft Store' מתפריט 'פתח באמצעות'",
+      "version": "1.0.0",
+      "users": 13182,
+      "sourceUrl": "https://mods.windhawk.net/mods/remove-ms-store-open-with.wh.cpp"
+    },
+    {
+      "id": "translucent-windows",
+      "name": "Translucent Windows",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "מפעיל אפקטי שקיפות מובנים (Mica/Acrylic) על חלונות במערכת",
+      "version": "1.8.2",
+      "users": 183748,
+      "sourceUrl": "https://mods.windhawk.net/mods/translucent-windows.wh.cpp"
+    },
+    {
+      "id": "windows-animations",
+      "name": "Windows Animations",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "אנימציות חלקות למזעור, שחזור, סגירה ומעבר בין חלונות",
+      "version": "1.3.7",
+      "users": 156675,
+      "sourceUrl": "https://mods.windhawk.net/mods/windows-animations.wh.cpp"
+    },
+    {
+      "id": "macos-minimize-animation",
+      "name": "MacOS Minimize Animation",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "אנימציית מזעור ופתיחה בסגנון Genie של macOS",
+      "version": "3.2.2",
+      "users": 105415,
+      "sourceUrl": "https://mods.windhawk.net/mods/macos-minimize-animation.wh.cpp"
+    },
+    {
+      "id": "slick-window-arrangement",
+      "name": "Slick Window Arrangement",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "אנימציות החלקה חלקות בעת הצמדת וסידור חלונות",
+      "version": "1.0.2",
+      "users": 76722,
+      "sourceUrl": "https://mods.windhawk.net/mods/slick-window-arrangement.wh.cpp"
+    },
+    {
+      "id": "invisible-borders",
+      "name": "Invisible Window Borders",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "הופך את גבולות החלונות לבלתי נראים תוך שמירה על פינות מעוגלות",
+      "version": "1.0.0",
+      "users": 110522,
+      "sourceUrl": "https://mods.windhawk.net/mods/invisible-borders.wh.cpp"
+    },
+    {
+      "id": "custom-corner-radius",
+      "name": "Custom Window Corner Radius",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "משנה את רדיוס העיגול של פינות החלונות ב-Windows 11",
+      "version": "1.4",
+      "users": 24387,
+      "sourceUrl": "https://mods.windhawk.net/mods/custom-corner-radius.wh.cpp"
+    },
+    {
+      "id": "disable-rounded-corners",
+      "name": "Disable rounded corners in Windows 11",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "מבטל פינות מעוגלות ומחזיר פינות חדות לחלונות",
+      "version": "1.0.1",
+      "users": 9600,
+      "sourceUrl": "https://mods.windhawk.net/mods/disable-rounded-corners.wh.cpp"
+    },
+    {
+      "id": "win11-accent-border",
+      "name": "Windows 11 Accent Window Border",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "צובע את מסגרת החלון בצבע ההדגשה בלי לצבוע את שורת הכותרת",
+      "version": "1.0.5",
+      "users": 9205,
+      "sourceUrl": "https://mods.windhawk.net/mods/win11-accent-border.wh.cpp"
+    },
+    {
+      "id": "dark-menus",
+      "name": "Dark mode context menus",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "מפעיל מצב כהה (Dark Mode) לכל תפריטי הקליק הימני הקלאסיים",
+      "version": "1.4.2",
+      "users": 83006,
+      "sourceUrl": "https://mods.windhawk.net/mods/dark-menus.wh.cpp"
+    },
+    {
+      "id": "winui-context-menu-animation",
+      "name": "WinUI Context Menu Animation",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "מוסיף אנימציית החלקה מודרנית בסגנון WinUI לתפריטי Win32",
+      "version": "1.0.1",
+      "users": 31233,
+      "sourceUrl": "https://mods.windhawk.net/mods/winui-context-menu-animation.wh.cpp"
+    },
+    {
+      "id": "windows-11-settings-styler",
+      "name": "Windows 11 Settings Styler",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "עיצוב אפליקציית ההגדרות של Windows 11 עם ערכות נושא",
+      "version": "1.2.1",
+      "users": 101455,
+      "sourceUrl": "https://mods.windhawk.net/mods/windows-11-settings-styler.wh.cpp"
+    },
+    {
+      "id": "uxtheme-hook",
+      "name": "UXTheme hook",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "מאפשר להחיל ערכות נושא מותאמות אישית של Windows ללא עריכת קבצי מערכת",
+      "version": "1.4",
+      "users": 39459,
+      "sourceUrl": "https://mods.windhawk.net/mods/uxtheme-hook.wh.cpp"
+    },
+    {
+      "id": "icon-resource-redirect",
+      "name": "Resource Redirect",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "טוען אייקונים ומשאבים חלופיים בלי לגעת בקבצי מערכת מקוריים",
+      "version": "1.3",
+      "users": 86551,
+      "sourceUrl": "https://mods.windhawk.net/mods/icon-resource-redirect.wh.cpp"
+    },
+    {
+      "id": "wobbly-windows",
+      "name": "Wobbly Windows",
+      "category": "חלונות ועיצוב מערכת",
+      "description_he": "אפקט חלונות רוטטים קלאסי בעת גרירת חלונות",
+      "version": "0.115.4",
+      "users": 6824,
+      "sourceUrl": "https://mods.windhawk.net/mods/wobbly-windows.wh.cpp"
+    },
+    {
+      "id": "dynamic-island-for-windows",
+      "name": "Dynamic Island for Windows",
+      "category": "מדיה וווידג'טים",
+      "description_he": "תצוגת Dynamic Island בסגנון אייפון למדיה, הורדות, סוללה ועוד",
+      "version": "1.4.0",
+      "users": 91644,
+      "sourceUrl": "https://mods.windhawk.net/mods/dynamic-island-for-windows.wh.cpp"
+    },
+    {
+      "id": "island-media-controls",
+      "name": "Island Media Controls",
+      "category": "מדיה וווידג'טים",
+      "description_he": "פקדי מדיה קומפקטיים בסגנון Dynamic Island לשורת המשימות",
+      "version": "1.0.0",
+      "users": 36181,
+      "sourceUrl": "https://mods.windhawk.net/mods/island-media-controls.wh.cpp"
+    },
+    {
+      "id": "taskbar-fluent-media-player",
+      "name": "Taskbar Fluent Media Player",
+      "category": "מדיה וווידג'טים",
+      "description_he": "נגן מדיה מובנה בשורת המשימות בעיצוב Fluent עם תמונת אלבום ואקולייזר",
+      "version": "1.7.0",
+      "users": 34272,
+      "sourceUrl": "https://mods.windhawk.net/mods/taskbar-fluent-media-player.wh.cpp"
+    },
+    {
+      "id": "mac-island-dock",
+      "name": "Mac Island & Dock",
+      "category": "מדיה וווידג'טים",
+      "description_he": "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
+      "version": "3.4.0",
+      "users": 31001,
+      "sourceUrl": "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"
+    },
+    {
+      "id": "mond-desktop-clock",
+      "name": "Mond Desktop Clock",
+      "category": "מדיה וווידג'טים",
+      "description_he": "ווידג'ט שעון מעוצב לשולחן העבודה עם שליטה בגופנים ומיקום",
+      "version": "5.1",
+      "users": 6326,
+      "sourceUrl": "https://mods.windhawk.net/mods/mond-desktop-clock.wh.cpp"
+    },
+    {
+      "id": "alt-tab-per-monitor",
+      "name": "Alt+Tab per monitor",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "תפריט Alt+Tab מציג רק את החלונות במסך שבו נמצא הסמן",
+      "version": "1.2.1",
+      "users": 28943,
+      "sourceUrl": "https://mods.windhawk.net/mods/alt-tab-per-monitor.wh.cpp"
+    },
+    {
+      "id": "alt-tab-flip-3d",
+      "name": "Alt+Tab Flip 3D",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "מחליף את Alt+Tab במעברי תלת-ממד חיים (Flip 3D, Cover Flow ועוד)",
+      "version": "1.8.0",
+      "users": 21163,
+      "sourceUrl": "https://mods.windhawk.net/mods/alt-tab-flip-3d.wh.cpp"
+    },
+    {
+      "id": "win-d-per-monitor",
+      "name": "Win+D per monitor(show desktop)",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "קיצור Win+D ממזער רק את החלונות במסך שבו נמצא העכבר",
+      "version": "1.5.260416",
+      "users": 10753,
+      "sourceUrl": "https://mods.windhawk.net/mods/win-d-per-monitor.wh.cpp"
+    },
+    {
+      "id": "chrome-wheel-scroll-tabs",
+      "name": "Chrome/Edge scroll tabs with mouse wheel",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "מעבר בין כרטיסיות בדפדפנים (Chrome/Edge) בגלגלת העכבר",
+      "version": "1.3.1",
+      "users": 31452,
+      "sourceUrl": "https://mods.windhawk.net/mods/chrome-wheel-scroll-tabs.wh.cpp"
+    },
+    {
+      "id": "remove-fullscreen-popup-chrome",
+      "name": "Remove \"Exit Fullscreen\" popup in Chrome",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "מסיר את ההודעה הקופצת של יציאה ממסך מלא בדפדפני Chromium",
+      "version": "1.3",
+      "users": 7522,
+      "sourceUrl": "https://mods.windhawk.net/mods/remove-fullscreen-popup-chrome.wh.cpp"
+    },
+    {
+      "id": "notepad-dark-mode",
+      "name": "Dark Mode for Notepad",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "מוסיף מצב כהה (Dark Mode) לגרסה הקלאסית של פנקס הרשימות",
+      "version": "1.0",
+      "users": 22165,
+      "sourceUrl": "https://mods.windhawk.net/mods/notepad-dark-mode.wh.cpp"
+    },
+    {
+      "id": "clipboard-history-upgrade",
+      "name": "Smart Copy & Paste",
+      "category": "פרודוקטיביות ואפליקציות",
+      "description_he": "מנקה, מעצב ומשפר טקסט אוטומטית בהעתקה ללוח",
+      "version": "1.3.2",
+      "users": 8860,
+      "sourceUrl": "https://mods.windhawk.net/mods/clipboard-history-upgrade.wh.cpp"
+    }
+  ]
 }
