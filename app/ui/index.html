@@ -6,122 +6,74 @@
 <title>מנהל המודים בעברית ל-Windhawk</title>
 <style>
   :root {
-    --bg: #111318;
-    --surface: #1a1d24;
-    --surface-hover: #222630;
-    --card: #1f232c;
-    --border: rgba(255,255,255,0.08);
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --success: #10b981;
-    --warn: #f59e0b;
-    --danger: #ef4444;
-    --radius: 12px;
+    --bg: #111318; --surface: #1a1d24; --surface-hover: #222630; --card: #1f232c;
+    --border: rgba(255,255,255,0.08); --text: #f3f4f6; --muted: #9ca3af;
+    --accent: #3b82f6; --accent-hover: #2563eb; --success: #10b981;
+    --warn: #f59e0b; --danger: #ef4444; --radius: 12px;
   }
   body.light {
-    --bg: #f3f5f9;
-    --surface: #ffffff;
-    --surface-hover: #f1f5f9;
-    --card: #ffffff;
-    --border: rgba(0,0,0,0.08);
-    --text: #111827;
-    --muted: #6b7280;
+    --bg: #f3f5f9; --surface: #ffffff; --surface-hover: #f1f5f9; --card: #ffffff;
+    --border: rgba(0,0,0,0.08); --text: #111827; --muted: #6b7280;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
   body { background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
 
-  /* Sidebar */
   .sidebar {
-    width: 240px;
-    background: var(--surface);
-    border-left: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    padding: 20px 14px;
-    gap: 8px;
-    flex-shrink: 0;
+    width: 240px; background: var(--surface); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; padding: 20px 14px; gap: 8px; flex-shrink: 0;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 10px 18px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
   .brand-badge {
-    width: 34px; height: 34px; border-radius: 9px;
-    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #3b82f6, #6366f1);
     display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 16px;
   }
-  .brand-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .brand-title { font-size: 15px; font-weight: 700; }
   .brand-sub { font-size: 11px; color: var(--muted); }
 
   .nav-btn {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 14px; border-radius: 10px; border: none; background: transparent;
-    color: var(--text); font-size: 14px; cursor: pointer; text-align: right; transition: 0.15s;
+    display: flex; align-items: center; justify-content: space-between; padding: 11px 14px;
+    border-radius: 10px; border: none; background: transparent; color: var(--text);
+    font-size: 14px; cursor: pointer; text-align: right; transition: 0.15s;
   }
   .nav-btn:hover { background: var(--surface-hover); }
   .nav-btn.active { background: rgba(59,130,246,0.16); color: #60a5fa; font-weight: 600; }
-  .pill-count {
-    font-size: 11px; padding: 2px 8px; border-radius: 999px;
-    background: rgba(255,255,255,0.08); color: var(--muted);
-  }
+  .pill-count { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--muted); }
   body.light .pill-count { background: rgba(0,0,0,0.06); }
 
   .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
   .btn-secondary {
-    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 13px; cursor: pointer; transition: 0.15s;
+    padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13px; cursor: pointer;
   }
   .btn-secondary:hover { background: var(--surface-hover); }
 
-  /* Main */
   .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  .topbar {
-    padding: 16px 24px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 12px; background: var(--surface);
-  }
+  .topbar { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: var(--surface); }
   .search {
-    flex: 1; padding: 10px 14px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    font-size: 14px; outline: none;
+    flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 14px; outline: none;
   }
   .search:focus { border-color: var(--accent); }
   .btn-primary {
-    padding: 10px 16px; border-radius: 10px; border: none;
-    background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
-    cursor: pointer; transition: 0.15s;
+    padding: 9px 16px; border-radius: 10px; border: none; background: var(--accent);
+    color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .btn-primary:hover { background: var(--accent-hover); }
 
-  .chips {
-    padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
-  }
-  .chip {
-    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer;
-  }
+  .chips { padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+  .chip { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer; }
   .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
   .content { flex: 1; overflow-y: auto; padding: 20px 24px; }
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s;
   }
-  .card:hover { border-color: rgba(59,130,246,0.45); transform: translateY(-1px); }
+  .card:hover { border-color: rgba(59,130,246,0.45); }
   .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .card-title { font-size: 15px; font-weight: 700; direction: ltr; text-align: right; }
-  .badge {
-    font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; font-weight: 600;
-  }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
   .badge.installed { background: rgba(16,185,129,0.15); color: var(--success); }
   .badge.update { background: rgba(245,158,11,0.18); color: var(--warn); }
   .badge.new { background: rgba(255,255,255,0.07); color: var(--muted); }
@@ -129,23 +81,50 @@
 
   .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
   .card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; }
-  .card-actions { display: flex; gap: 8px; margin-top: 4px; }
-  .card-actions button { flex: 1; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: none; }
-  .btn-install { background: var(--accent); color: #fff; }
-  .btn-install:hover { background: var(--accent-hover); }
-  .btn-update { background: var(--warn); color: #111; }
+  .card-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+  .card-actions button { padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-install { background: var(--accent); color: #fff; flex: 1; }
+  .btn-update { background: var(--warn); color: #111; flex: 1; }
   .btn-remove { background: rgba(239,68,68,0.14); color: var(--danger); }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); }
+  body.light .btn-ghost { background: rgba(0,0,0,0.06); }
 
-  /* Settings */
-  .settings-box {
-    max-width: 680px; display: flex; flex-direction: column; gap: 14px;
-  }
+  .settings-box { max-width: 680px; display: flex; flex-direction: column; gap: 14px; }
   .setting-row {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   }
   .setting-title { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
   .setting-sub { font-size: 12.5px; color: var(--muted); }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+    align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    width: 100%; max-width: 780px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-tabs { display: flex; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+  .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .preview-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .preview-item img { width: 100%; height: 135px; object-fit: cover; display: block; background: #0d0f13; }
+  .preview-item .plabel { padding: 8px 10px; font-size: 12px; color: var(--text); text-align: center; }
+
+  .field-row { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .field-label { font-size: 13.5px; font-weight: 600; }
+  .field-desc { font-size: 12px; color: var(--muted); }
+  .field-input, .field-select {
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13px;
+  }
 
   .toast {
     position: fixed; bottom: 18px; left: 18px; background: #1e293b; color: #fff;
@@ -183,27 +162,40 @@
     <section class="content" id="content"></section>
   </main>
 
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modal-title" style="direction:ltr;"></strong>
+        <button class="btn-secondary" onclick="closeModal()">סגור</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="chip active" id="mtab-previews" onclick="switchModalTab('previews')">תצוגות מקדימות</button>
+        <button class="chip" id="mtab-settings" onclick="switchModalTab('settings')">הגדרות המוד</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
 <script>
   const isHost = !!(window.chrome && window.chrome.webview);
-  let state = { mods: [], installed: {}, modsDir: "", theme: "dark" };
+  let state = { mods: [], installed: {}, modsDir: "" };
   let activeTab = "explore";
   let activeCat = "הכל";
+  let modalData = { id: "", images: [], settings: [] };
+  let modalTab = "previews";
 
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2800);
+    setTimeout(() => t.classList.remove("show"), 3200);
   }
 
   function post(action, payload = {}) {
-    if (isHost) {
-      window.chrome.webview.postMessage(JSON.stringify({ action, ...payload }));
-    } else {
-      showToast("מצב תצוגה בדפדפן: הפעל מתוך ה-EXE להתקנה בפועל");
-    }
+    if (isHost) window.chrome.webview.postMessage(JSON.stringify({ action, ...payload }));
+    else showToast("מצב תצוגה בדפדפן");
   }
 
   if (isHost) {
@@ -216,8 +208,77 @@
         render();
       } else if (msg.type === "toast") {
         showToast(msg.message);
+      } else if (msg.type === "modDetails") {
+        modalData = msg;
+        renderModalBody();
       }
     });
+  }
+
+  function openModModal(id, tab = "previews") {
+    const m = state.mods.find(x => x.id === id);
+    document.getElementById("modal-title").textContent = m ? m.name : id;
+    modalTab = tab;
+    document.getElementById("mtab-previews").classList.toggle("active", tab === "previews");
+    document.getElementById("mtab-settings").classList.toggle("active", tab === "settings");
+    document.getElementById("modal-body").innerHTML = `<div style="color:var(--muted);">טוען פרטים ותצוגות מקדימות...</div>`;
+    document.getElementById("modal-bg").classList.add("open");
+    post("getModDetails", { id });
+  }
+
+  function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
+  function switchModalTab(tab) {
+    modalTab = tab;
+    document.getElementById("mtab-previews").classList.toggle("active", tab === "previews");
+    document.getElementById("mtab-settings").classList.toggle("active", tab === "settings");
+    renderModalBody();
+  }
+
+  function renderModalBody() {
+    const body = document.getElementById("modal-body");
+    if (modalTab === "previews") {
+      if (!modalData.images || modalData.images.length === 0) {
+        body.innerHTML = `<div style="color:var(--muted);">אין תמונות תצוגה מקדימה זמינות למוד זה.</div>`;
+        return;
+      }
+      body.innerHTML = `<div class="preview-grid">${modalData.images.map(im => `
+        <div class="preview-item">
+          <img src="${im.url}" alt="${im.label}" onerror="this.parentElement.style.display='none'" />
+          <div class="plabel">${im.label || "תצוגה מקדימה"}</div>
+        </div>`).join("")}</div>`;
+    } else {
+      if (!modalData.settings || modalData.settings.length === 0) {
+        body.innerHTML = `<div style="color:var(--muted);">למוד זה אין הגדרות פשוטות לעריכה (או שהוא משתמש בהגדרות YAML מתקדמות).</div>`;
+        return;
+      }
+      body.innerHTML = modalData.settings.map(f => {
+        let ctrl = "";
+        if (f.type === "bool") {
+          ctrl = `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" data-key="${f.key}" ${f.value === "true" ? "checked" : ""} /> מופעל
+          </label>`;
+        } else if (f.type === "select") {
+          ctrl = `<select class="field-select" data-key="${f.key}">
+            ${f.options.map(o => `<option value="${o.val}" ${o.val === f.value ? "selected" : ""}>${o.label}</option>`).join("")}
+          </select>`;
+        } else {
+          ctrl = `<input class="field-input" type="${f.type === 'int' ? 'number' : 'text'}" data-key="${f.key}" value="${f.value}" />`;
+        }
+        return `<div class="field-row">
+          <div class="field-label">${f.name}</div>
+          ${f.desc ? `<div class="field-desc">${f.desc}</div>` : ""}
+          ${ctrl}
+        </div>`;
+      }).join("") + `<button class="btn-primary" onclick="saveSettings()">שמור והחל הגדרות</button>`;
+    }
+  }
+
+  function saveSettings() {
+    const out = {};
+    document.querySelectorAll("#modal-body [data-key]").forEach(el => {
+      out[el.dataset.key] = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
+    });
+    post("saveModSettings", { id: modalData.id, settings: out });
   }
 
   function renderChips() {
@@ -239,33 +300,21 @@
       el.innerHTML = `
         <div class="settings-box">
           <div class="setting-row">
-            <div>
-              <div class="setting-title">ערכת נושא של התוכנה</div>
-              <div class="setting-sub">החלף בין מצב כהה למצב בהיר</div>
-            </div>
+            <div><div class="setting-title">ערכת נושא של התוכנה</div><div class="setting-sub">החלף בין מצב כהה למצב בהיר</div></div>
             <button class="btn-secondary" id="toggle-theme">${document.body.classList.contains("light") ? "עבור למצב כהה" : "עבור למצב בהיר"}</button>
           </div>
           <div class="setting-row">
-            <div>
-              <div class="setting-title">תרגום ממשק Windhawk v1.7.3 לעברית</div>
-              <div class="setting-sub">מתקין את קובץ השפה העברי לתוך Windhawk (עם גיבוי אוטומטי)</div>
-            </div>
+            <div><div class="setting-title">תרגום ממשק Windhawk v1.7.3 לעברית</div><div class="setting-sub">מתקין את קובץ השפה העברי לתוך Windhawk (עם גיבוי אוטומטי)</div></div>
             <div style="display:flex;gap:8px;">
               <button class="btn-primary" id="btn-he-ui">התקן עברית</button>
               <button class="btn-secondary" id="btn-he-restore">שחזר מקור</button>
             </div>
           </div>
           <div class="setting-row">
-            <div>
-              <div class="setting-title">תיקיית המודים</div>
-              <div class="setting-sub" style="direction:ltr;text-align:right;">${state.modsDir || "C:\\ProgramData\\Windhawk\\ModsSource"}</div>
-            </div>
+            <div><div class="setting-title">תיקיית המודים</div><div class="setting-sub" style="direction:ltr;text-align:right;">${state.modsDir}</div></div>
           </div>
         </div>`;
-      document.getElementById("toggle-theme").onclick = () => {
-        document.body.classList.toggle("light");
-        renderContent();
-      };
+      document.getElementById("toggle-theme").onclick = () => { document.body.classList.toggle("light"); renderContent(); };
       document.getElementById("btn-he-ui").onclick = () => post("installHebrewUi");
       document.getElementById("btn-he-restore").onclick = () => post("restoreHebrewUi");
       return;
@@ -286,27 +335,32 @@
     }
 
     el.innerHTML = `<div class="grid">${filtered.map(m => {
-      const iv = state.installed[m.id];
+      const info = state.installed[m.id];
+      const iv = info?.version;
       const hasUpd = iv && iv !== m.version;
-      const badge = !iv
+      const badge = !info
         ? `<span class="badge new">v${m.version}</span>`
         : hasUpd
           ? `<span class="badge update">עדכון: ${iv} → ${m.version}</span>`
-          : `<span class="badge installed">מותקן (v${iv})</span>`;
-      const actionBtn = !iv
-        ? `<button class="btn-install" onclick="post('installMod',{id:'${m.id}'})">התקן מוד</button>`
+          : `<span class="badge installed">${info.enabled ? "פעיל" : "כבוי"} (v${iv})</span>`;
+
+      const mainBtn = !info
+        ? `<button class="btn-install" onclick="post('installMod',{id:'${m.id}'})">התקן והפעל</button>`
         : hasUpd
           ? `<button class="btn-update" onclick="post('installMod',{id:'${m.id}'})">עדכן לגרסה ${m.version}</button>`
-          : `<button class="btn-remove" onclick="post('removeMod',{id:'${m.id}'})">הסר</button>`;
+          : `<button class="btn-ghost" onclick="post('toggleMod',{id:'${m.id}',enabled:${!info.enabled}})">${info.enabled ? "כבה" : "הפעל"}</button>
+             <button class="btn-remove" onclick="post('removeMod',{id:'${m.id}'})">הסר</button>`;
+
       return `
         <div class="card">
-          <div class="card-head">
-            <div class="card-title">${m.name}</div>
-            ${badge}
-          </div>
+          <div class="card-head"><div class="card-title">${m.name}</div>${badge}</div>
           <div class="card-desc">${m.description_he}</div>
           <div class="card-meta"><span>${m.category}</span><span>${(m.users || 0).toLocaleString()} משתמשים</span></div>
-          <div class="card-actions">${actionBtn}</div>
+          <div class="card-actions">
+            ${mainBtn}
+            <button class="btn-ghost" onclick="openModModal('${m.id}','previews')">תצוגה</button>
+            <button class="btn-ghost" onclick="openModModal('${m.id}','settings')">הגדרות</button>
+          </div>
         </div>`;
     }).join("")}</div>`;
   }
@@ -329,12 +383,8 @@
   document.getElementById("btn-update-all").onclick = () => post("updateAll");
   document.getElementById("btn-open-wh").onclick = () => post("openWindhawk");
 
-  // Browser preview fallback
   if (!isHost) {
-    fetch("../mods-he.json").then(r => r.json()).then(d => {
-      state.mods = d.mods || [];
-      render();
-    }).catch(() => render());
+    fetch("../mods-he.json").then(r => r.json()).then(d => { state.mods = d.mods || []; render(); }).catch(() => render());
   } else {
     post("getState");
   }
