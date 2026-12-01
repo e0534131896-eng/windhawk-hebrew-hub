@@ -7,11 +7,14 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
@@ -28,45 +31,114 @@ public class MainForm : Form
     private const string WindhawkCatalogUrl = "https://mods.windhawk.net/catalog.json";
     private const string WindhawkSetupUrl = "https://ramensoftware.com/downloads/windhawk_setup.exe";
     private const string RegModsRoot = @"SOFTWARE\Windhawk\Engine\Mods";
+    private const string ElevatedTaskName = "WindhawkHebrewHubElevated";
 
     private readonly WebView2 _webView = new();
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(25) };
-    private readonly string _modsSourceDir;
-    private readonly string _engineMods64Dir;
-    private readonly string _whInstallDir;
-    private readonly string _whDataDir;
+    private readonly SemaphoreSlim _catalogLock = new(1, 1);
     private readonly string _appConfigPath;
+    private readonly bool _isWin11 = Environment.OSVersion.Version.Build >= 22000;
+    private readonly string _osArch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
+
+    private string _whInstallDir = "";
+    private string _whDataDir = "";
+    private string _modsSourceDir = "";
+    private string _engineModsDir = "";
+    private string _engineMods32Dir = "";
+    private bool _isPortable = false;
+
     private string _updateMode = "silent";
+    private string _themeMode = "system";
+    private bool _autoUpdateApp = false;
+    private string _customWhPath = "";
+    private bool _isInstalling = false;
+
     private JsonNode? _catalog;
     private JsonNode? _settingsHe;
 
     public MainForm()
     {
         Text = $"Windhawk בעברית — מנהל המודים v{AppVersion}";
-        Size = new Size(1200, 780);
-        MinimumSize = new Size(920, 600);
+        var wa = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1280, 800);
+        Size = new Size(Math.Min(1200, wa.Width - 40), Math.Min(780, wa.Height - 40));
+        MinimumSize = new Size(Math.Min(880, wa.Width - 40), Math.Min(560, wa.Height - 40));
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Color.FromArgb(17, 19, 24);
 
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("WindhawkHebrewHub/1.0");
-        _whInstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Windhawk");
-        _whDataDir = Directory.Exists(@"C:\ProgramData\Windhawk")
-            ? @"C:\ProgramData\Windhawk"
-            : Path.Combine(_whInstallDir, "Data");
-        _modsSourceDir = Path.Combine(_whDataDir, "ModsSource");
-        _engineMods64Dir = Path.Combine(_whDataDir, "Engine", "Mods", "64");
-        Directory.CreateDirectory(_modsSourceDir);
-        Directory.CreateDirectory(_engineMods64Dir);
-
         var cfgDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WindhawkHebrewHub");
         Directory.CreateDirectory(cfgDir);
         _appConfigPath = Path.Combine(cfgDir, "config.json");
         LoadAppConfig();
+        ResolveWindhawkPaths();
 
         _webView.Dock = DockStyle.Fill;
         Controls.Add(_webView);
 
         Load += async (_, _) => await InitAsync();
+    }
+
+    private static bool IsElevated()
+    {
+        using var id = WindowsIdentity.GetCurrent();
+        return new WindowsPrincipal(id).IsInRole(WindowsBuiltInRole.Administrator);
+    }
+
+    private void ResolveWindhawkPaths()
+    {
+        var candidates = new List<string>();
+        if (!string.IsNullOrWhiteSpace(_customWhPath)) candidates.Add(_customWhPath);
+
+        try
+        {
+            using var u1 = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Windhawk");
+            var loc = u1?.GetValue("InstallLocation")?.ToString();
+            if (!string.IsNullOrWhiteSpace(loc)) candidates.Add(loc);
+        }
+        catch { }
+
+        candidates.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Windhawk"));
+        candidates.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windhawk"));
+
+        _whInstallDir = candidates.FirstOrDefault(d => File.Exists(Path.Combine(d, "windhawk.exe")))
+                        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Windhawk");
+
+        var portableData = Path.Combine(_whInstallDir, "Data");
+        _isPortable = File.Exists(Path.Combine(_whInstallDir, "windhawk.ini")) && Directory.Exists(portableData);
+        _whDataDir = _isPortable ? portableData : @"C:\ProgramData\Windhawk";
+
+        var archSub = _osArch == "arm64" ? "arm64" : "64";
+        _modsSourceDir = Path.Combine(_whDataDir, "ModsSource");
+        _engineModsDir = Path.Combine(_whDataDir, "Engine", "Mods", archSub);
+        _engineMods32Dir = Path.Combine(_whDataDir, "Engine", "Mods", "32");
+    }
+
+    private void LoadAppConfig()
+    {
+        try
+        {
+            if (File.Exists(_appConfigPath))
+            {
+                var cfg = JsonNode.Parse(File.ReadAllText(_appConfigPath, Encoding.UTF8));
+                _updateMode = cfg?["updateMode"]?.GetValue<string>() ?? "silent";
+                _themeMode = cfg?["themeMode"]?.GetValue<string>() ?? "system";
+                _autoUpdateApp = cfg?["autoUpdateApp"]?.GetValue<bool>() ?? false;
+                _customWhPath = cfg?["customWhPath"]?.GetValue<string>() ?? "";
+            }
+        }
+        catch { }
+    }
+
+    private void SaveAppConfig()
+    {
+        var cfg = new JsonObject
+        {
+            ["updateMode"] = _updateMode,
+            ["themeMode"] = _themeMode,
+            ["autoUpdateApp"] = _autoUpdateApp,
+            ["customWhPath"] = _customWhPath
+        };
+        File.WriteAllText(_appConfigPath, cfg.ToJsonString(), Encoding.UTF8);
     }
 
     private static string ReadEmbedded(string name)
@@ -80,7 +152,8 @@ public class MainForm : Form
 
     private async Task InitAsync()
     {
-        var userData = Path.Combine(Path.GetTempPath(), "WindhawkHebrewHubWV2");
+        var userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WindhawkHebrewHub", "WebView2");
+        Directory.CreateDirectory(userData);
         var env = await CoreWebView2Environment.CreateAsync(null, userData);
         await _webView.EnsureCoreWebView2Async(env);
 
@@ -92,54 +165,89 @@ public class MainForm : Form
         _settingsHe = JsonNode.Parse(ReadEmbedded("settings-he.json"));
         _webView.NavigateToString(ReadEmbedded("index.html"));
 
-        _ = RefreshRemoteDataAsync();
+        CleanupUnusedDlls();
+        _ = StartupRefreshAsync();
     }
 
-    private void LoadAppConfig()
+    private void CleanupUnusedDlls()
     {
+        if (!Directory.Exists(_engineModsDir)) return;
         try
         {
-            if (File.Exists(_appConfigPath))
+            var active = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            using var root = Registry.LocalMachine.OpenSubKey(RegModsRoot);
+            if (root != null)
             {
-                var cfg = JsonNode.Parse(File.ReadAllText(_appConfigPath, Encoding.UTF8));
-                _updateMode = cfg?["updateMode"]?.GetValue<string>() ?? "silent";
+                foreach (var id in root.GetSubKeyNames())
+                {
+                    using var mk = root.OpenSubKey(id);
+                    var lib = mk?.GetValue("LibraryFileName")?.ToString();
+                    if (!string.IsNullOrEmpty(lib)) active.Add(lib);
+                }
+            }
+            foreach (var f in Directory.GetFiles(_engineModsDir, "*_*_*.dll"))
+            {
+                if (!active.Contains(Path.GetFileName(f)))
+                {
+                    try { File.Delete(f); } catch { }
+                }
             }
         }
         catch { }
     }
 
-    private void SaveAppConfig()
+    private async Task StartupRefreshAsync()
     {
-        var cfg = new JsonObject { ["updateMode"] = _updateMode };
-        File.WriteAllText(_appConfigPath, cfg.ToJsonString(), Encoding.UTF8);
-    }
-
-    private async Task RefreshRemoteDataAsync()
-    {
+        await _catalogLock.WaitAsync();
         try
         {
-            var catRaw = await _http.GetStringAsync($"{RepoBaseRaw}/all-mods-he.json");
-            var parsed = JsonNode.Parse(catRaw);
-            if (parsed != null) _catalog = parsed;
-        }
-        catch { }
+            try
+            {
+                var catRaw = await _http.GetStringAsync($"{RepoBaseRaw}/all-mods-he.json");
+                var parsed = JsonNode.Parse(catRaw);
+                if (parsed != null) _catalog = parsed;
+            }
+            catch { }
 
-        try
-        {
-            var setRaw = await _http.GetStringAsync($"{RepoBaseRaw}/settings-he.json");
-            var parsedSet = JsonNode.Parse(setRaw);
-            if (parsedSet != null) _settingsHe = parsedSet;
+            try
+            {
+                var setRaw = await _http.GetStringAsync($"{RepoBaseRaw}/settings-he.json");
+                var parsedSet = JsonNode.Parse(setRaw);
+                if (parsedSet != null) _settingsHe = parsedSet;
+            }
+            catch { }
+
+            // Always refresh live mod versions from Windhawk official catalog on startup
+            try
+            {
+                var raw = await _http.GetStringAsync(WindhawkCatalogUrl);
+                var live = JsonNode.Parse(raw)?["mods"];
+                var mods = _catalog?["mods"]?.AsArray();
+                if (live != null && mods != null)
+                {
+                    foreach (var m in mods)
+                    {
+                        var mid = m?["id"]?.GetValue<string>();
+                        if (mid == null) continue;
+                        var ver = live[mid]?["metadata"]?["version"]?.GetValue<string>();
+                        if (!string.IsNullOrEmpty(ver)) m!["version"] = ver;
+                    }
+                }
+            }
+            catch { }
         }
-        catch { }
+        finally { _catalogLock.Release(); }
 
         SendState();
 
         var updatesCount = CountAvailableUpdates();
         if (updatesCount > 0)
         {
-            if (_updateMode == "auto") await UpdateAllAsync();
+            if (_updateMode == "auto" && IsElevated()) await UpdateAllAsync();
             else if (_updateMode == "notify") SendToast($"נמצאו {updatesCount} עדכונים למודים מותקנים!");
         }
+
+        if (_autoUpdateApp) await CheckAppUpdateAsync(silentIfLatest: true);
     }
 
     private int CountAvailableUpdates()
@@ -182,7 +290,7 @@ public class MainForm : Form
                 if (mk != null)
                 {
                     var lib = mk.GetValue("LibraryFileName")?.ToString();
-                    compiled = !string.IsNullOrEmpty(lib) && File.Exists(Path.Combine(_engineMods64Dir, lib));
+                    compiled = !string.IsNullOrEmpty(lib) && (File.Exists(Path.Combine(_engineModsDir, lib)) || File.Exists(Path.Combine(_engineMods32Dir, lib)));
                     enabled = Convert.ToInt32(mk.GetValue("Disabled") ?? 1) == 0;
                 }
             }
@@ -197,8 +305,11 @@ public class MainForm : Form
         return map;
     }
 
-    private void SendJson(JsonObject payload) =>
+    private void SendJson(JsonObject payload)
+    {
+        if (InvokeRequired) { BeginInvoke(() => SendJson(payload)); return; }
         _webView.CoreWebView2?.PostWebMessageAsJson(payload.ToJsonString());
+    }
 
     private void SendState()
     {
@@ -214,6 +325,13 @@ public class MainForm : Form
             ["type"] = "state",
             ["appVersion"] = AppVersion,
             ["updateMode"] = _updateMode,
+            ["themeMode"] = _themeMode,
+            ["autoUpdateApp"] = _autoUpdateApp,
+            ["isWin11"] = _isWin11,
+            ["osArch"] = _osArch,
+            ["isElevated"] = IsElevated(),
+            ["isPortable"] = _isPortable,
+            ["whInstallDir"] = _whInstallDir,
             ["mods"] = mods.DeepClone(),
             ["installed"] = instObj,
             ["modsDir"] = _modsSourceDir,
@@ -236,6 +354,32 @@ public class MainForm : Form
             ["log"] = log
         });
 
+    private bool EnsureElevated(string reason)
+    {
+        if (IsElevated()) return true;
+        var res = MessageBox.Show(
+            $"פעולה זו ({reason}) דורשת הרשאות מנהל.\nהאם להפעיל מחדש את התוכנה כמנהל כעת?",
+            "נדרשות הרשאות מנהל",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button1,
+            MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign);
+        if (res == DialogResult.Yes)
+        {
+            try
+            {
+                var exe = Process.GetCurrentProcess().MainModule?.FileName;
+                if (!string.IsNullOrEmpty(exe))
+                {
+                    Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, Verb = "runas" });
+                    Application.Exit();
+                }
+            }
+            catch { SendToast("הרשאות המנהל בוטלו על ידי המשתמש."); }
+        }
+        return false;
+    }
+
     private async Task HandleMessageAsync(string raw)
     {
         var msg = JsonNode.Parse(raw);
@@ -246,43 +390,79 @@ public class MainForm : Form
         {
             case "getState": SendState(); break;
             case "syncCatalog": await SyncLiveVersionsAsync(); break;
-            case "installMod": if (!string.IsNullOrEmpty(id)) await InstallAndCompileModAsync(id); break;
-            case "toggleMod": if (!string.IsNullOrEmpty(id)) ToggleMod(id, msg?["enabled"]?.GetValue<bool>() ?? true); break;
-            case "removeMod": if (!string.IsNullOrEmpty(id)) RemoveMod(id); break;
+            case "installMod":
+                if (!string.IsNullOrEmpty(id) && EnsureElevated("התקנת מוד")) await InstallAndCompileModAsync(id);
+                break;
+            case "toggleMod":
+                if (!string.IsNullOrEmpty(id) && EnsureElevated("שינוי מצב מוד")) ToggleMod(id, msg?["enabled"]?.GetValue<bool>() ?? true);
+                break;
+            case "removeMod":
+                if (!string.IsNullOrEmpty(id) && EnsureElevated("הסרת מוד")) RemoveMod(id);
+                break;
             case "getModDetails": if (!string.IsNullOrEmpty(id)) await SendModDetailsAsync(id); break;
-            case "saveModSettings": if (!string.IsNullOrEmpty(id)) SaveModSettings(id, msg?["settings"]?.AsObject()); break;
-            case "updateAll": await UpdateAllAsync(); break;
+            case "saveModSettings":
+                if (!string.IsNullOrEmpty(id) && EnsureElevated("שמירת הגדרות מוד")) SaveModSettings(id, msg?["settings"]?.AsObject());
+                break;
+            case "updateAll":
+                if (EnsureElevated("עדכון מודים")) await UpdateAllAsync();
+                break;
             case "setUpdateMode":
                 _updateMode = msg?["mode"]?.GetValue<string>() ?? "silent";
-                SaveAppConfig();
-                SendState();
-                SendToast("הגדרת העדכונים נשמרה.");
+                SaveAppConfig(); SendState(); SendToast("הגדרת העדכונים נשמרה.");
                 break;
+            case "setThemeMode":
+                _themeMode = msg?["mode"]?.GetValue<string>() ?? "system";
+                SaveAppConfig(); SendState();
+                break;
+            case "setAutoUpdateApp":
+                _autoUpdateApp = msg?["enabled"]?.GetValue<bool>() ?? false;
+                SaveAppConfig(); SendState();
+                break;
+            case "selectWhFolder": SelectWhFolder(); break;
             case "exportModZip":
-                if (!string.IsNullOrEmpty(id)) await ExportModZipAsync(id);
+                if (!string.IsNullOrEmpty(id)) await ExportModZipAsync(id, msg?["includeSettings"]?.GetValue<bool>() ?? false);
                 break;
-            case "installHebrewUi": InstallHebrewUi(); break;
-            case "restoreHebrewUi": RestoreHebrewUi(); break;
+            case "installHebrewUi": if (EnsureElevated("התקנת תרגום עברית")) InstallHebrewUi(); break;
+            case "restoreHebrewUi": if (EnsureElevated("שחזור שפת מקור")) RestoreHebrewUi(); break;
             case "installWindhawk": await InstallWindhawkAsync(); break;
-            case "setupNetfreeCert": SetupNetfreeCert(); break;
-            case "disableAllMods": DisableAllMods(); break;
+            case "setupNetfreeCert": if (EnsureElevated("הגדרת תעודת נטפרי")) SetupNetfreeCert(); break;
+            case "setupNoUac": SetupNoUacTask(); break;
+            case "disableAllMods": if (EnsureElevated("השבתת כל המודים")) DisableAllMods(); break;
             case "restartExplorer": RestartExplorer(); break;
             case "exportBackup": ExportBackup(); break;
-            case "importBackup": ImportBackup(); break;
+            case "importBackup": if (EnsureElevated("שחזור גיבוי")) await ImportBackupAsync(); break;
             case "exportOfflinePack": ExportOfflinePack(); break;
-            case "installLocalMod": await InstallLocalModAsync(); break;
-            case "checkAppUpdate": await CheckAppUpdateAsync(); break;
+            case "installLocalMod": if (EnsureElevated("התקנה מקובץ")) await InstallLocalModAsync(); break;
+            case "checkAppUpdate": await CheckAppUpdateAsync(silentIfLatest: false); break;
+            case "installAppUpdate": await InstallAppUpdateAsync(); break;
             case "openWindhawk":
                 var exe = Path.Combine(_whInstallDir, "windhawk.exe");
                 if (File.Exists(exe)) Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
-                else SendToast("windhawk.exe לא נמצא ב-Program Files.");
+                else SendToast("windhawk.exe לא נמצא בתיקיית Windhawk.");
                 break;
         }
     }
 
+    private void SelectWhFolder()
+    {
+        using var fbd = new FolderBrowserDialog { Description = "בחר את תיקיית Windhawk (שבה נמצא windhawk.exe)" };
+        if (fbd.ShowDialog() != DialogResult.OK) return;
+        if (!File.Exists(Path.Combine(fbd.SelectedPath, "windhawk.exe")))
+        {
+            SendToast("windhawk.exe לא נמצא בתיקייה שנבחרה.");
+            return;
+        }
+        _customWhPath = fbd.SelectedPath;
+        SaveAppConfig();
+        ResolveWindhawkPaths();
+        SendState();
+        SendToast("תיקיית Windhawk עודכנה!");
+    }
+
     private async Task SyncLiveVersionsAsync()
     {
-        SendToast("בודק עדכונים מול השרת...");
+        SendToast("מרענן קטלוג מול השרת...");
+        await _catalogLock.WaitAsync();
         try
         {
             var raw = await _http.GetStringAsync(WindhawkCatalogUrl);
@@ -299,108 +479,116 @@ public class MainForm : Form
                 }
             }
             SendState();
-            SendToast("הקטלוג עודכן בהצלחה!");
+            SendToast("הקטלוג רוענן בהצלחה!");
         }
         catch { SendToast("שגיאה בחיבור לשרת העדכונים."); }
+        finally { _catalogLock.Release(); }
     }
 
-    private string? FindWindhawkLib()
+    private string? FindWindhawkLib(string archFolder)
     {
         var engineRoot = Path.Combine(_whInstallDir, "Engine");
         if (!Directory.Exists(engineRoot)) return null;
         foreach (var dir in Directory.GetDirectories(engineRoot).OrderByDescending(d => d))
         {
-            var lib = Path.Combine(dir, "64", "windhawk.lib");
+            var lib = Path.Combine(dir, archFolder, "windhawk.lib");
             if (File.Exists(lib)) return lib;
         }
         return null;
     }
 
-    private async Task InstallAndCompileModAsync(string id, string? localCode = null)
+    private async Task InstallAndCompileModAsync(string id, string? localCode = null, bool keepProgress = false)
     {
+        if (_isInstalling && !keepProgress) { SendToast("אנא המתן לסיום ההתקנה הנוכחית."); return; }
+        _isInstalling = true;
         try
         {
-            SendProgress(true, $"התקנת {id}", "מוריד קוד מקור מהשרת...", 20);
+            Directory.CreateDirectory(_modsSourceDir);
+            Directory.CreateDirectory(_engineModsDir);
+
+            if (!keepProgress) SendProgress(true, $"התקנת {id}", "מוריד קוד מקור מהשרת...", 20);
             var code = localCode ?? await _http.GetStringAsync($"https://mods.windhawk.net/mods/{id}.wh.cpp");
             var srcPath = Path.Combine(_modsSourceDir, $"{id}.wh.cpp");
             await File.WriteAllTextAsync(srcPath, code, new UTF8Encoding(false));
 
-            await CompileAndRegisterModAsync(id, code);
+            await CompileAndRegisterModAsync(id, code, keepProgress);
         }
         catch (Exception ex)
         {
             SendProgress(true, $"שגיאה בהתקנת {id}", "ההתקנה נכשלה", 0, ex.Message);
         }
+        finally { if (!keepProgress) _isInstalling = false; }
     }
 
-    private async Task CompileAndRegisterModAsync(string id, string code)
+    private async Task CompileAndRegisterModAsync(string id, string code, bool keepProgress = false)
     {
         var ver = Regex.Match(code, @"//\s*@version\s+([^\r\n]+)").Groups[1].Value.Trim();
         if (string.IsNullOrEmpty(ver)) ver = "1.0";
 
+        var archMeta = Regex.Match(code, @"//\s*@architecture\s+([^\r\n]+)").Groups[1].Value.Trim().ToLowerInvariant();
         var includes = Regex.Matches(code, @"//\s*@include\s+([^\r\n]+)").Select(m => m.Groups[1].Value.Trim()).ToArray();
         var excludes = Regex.Matches(code, @"//\s*@exclude\s+([^\r\n]+)").Select(m => m.Groups[1].Value.Trim()).ToArray();
         var compOpts = Regex.Match(code, @"//\s*@compilerOptions\s+([^\r\n]+)").Groups[1].Value.Trim();
 
         var clang = Path.Combine(_whInstallDir, "Compiler", "bin", "clang++.exe");
-        var whLib = FindWindhawkLib();
+        var is32Only = archMeta == "x86";
+        var targetArch = is32Only ? "i686-w64-mingw32" : (_osArch == "arm64" ? "aarch64-w64-mingw32" : "x86_64-w64-mingw32");
+        var libFolder = is32Only ? "32" : (_osArch == "arm64" ? "arm64" : "64");
+        var whLib = FindWindhawkLib(libFolder);
+        var outDir = is32Only ? _engineMods32Dir : _engineModsDir;
+        Directory.CreateDirectory(outDir);
+
         var srcPath = Path.Combine(_modsSourceDir, $"{id}.wh.cpp");
 
         if (!File.Exists(clang) || whLib == null)
         {
-            SendProgress(false, "", "", 100);
+            if (!keepProgress) SendProgress(false, "", "", 100);
             SendState();
             SendToast("קוד המוד נשמר, אך Windhawk לא נמצאה לקימפול.");
             return;
         }
 
-        SendProgress(true, $"התקנת {id}", "מקמפל לקובץ DLL...", 60);
+        if (!keepProgress) SendProgress(true, $"התקנת {id}", "מקמפל לקובץ DLL...", 60);
         var rand = Random.Shared.Next(100000, 999999);
         var dllName = $"{id}_{ver}_{rand}.dll";
-        var dllPath = Path.Combine(_engineMods64Dir, dllName);
+        var dllPath = Path.Combine(outDir, dllName);
 
-        var args = new StringBuilder();
-        args.Append("-std=c++23 -target x86_64-w64-mingw32 ");
-        args.Append("-DUNICODE -D_UNICODE -DWINVER=0x0A00 -D_WIN32_WINNT=0x0A00 ");
-        args.Append("-D_WIN32_IE=0x0A00 -DNTDDI_VERSION=0x0A000008 -D__USE_MINGW_ANSI_STDIO=0 ");
-        args.Append($"-DWH_MOD -DWH_MOD_ID=L\\\"{id}\\\" -DWH_MOD_VERSION=L\\\"{ver}\\\" ");
-        args.Append("-include windhawk_api.h -Wno-pragma-pack -Wno-pragma-system-header-outside-header ");
-        args.Append($"-shared -O2 {compOpts} -o \"{dllPath}\" -x c++ \"{srcPath}\" -x none \"{whLib}\"");
+        var (ok, errLog) = await RunClangCompileAsync(clang, targetArch, id, ver, compOpts, dllPath, srcPath, whLib);
 
-        var (ok, errLog) = await Task.Run(() =>
+        // Dual compile 32-bit for universal (@include *) mods if 32-bit lib exists
+        if (ok && !is32Only && string.IsNullOrEmpty(archMeta) && includes.Any(i => i == "*"))
         {
-            var psi = new ProcessStartInfo(clang, args.ToString())
+            var whLib32 = FindWindhawkLib("32");
+            if (whLib32 != null)
             {
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardError = true
-            };
-            using var p = Process.Start(psi)!;
-            var err = p.StandardError.ReadToEnd();
-            p.WaitForExit(60000);
-            return (p.ExitCode == 0 && File.Exists(dllPath), err);
-        });
+                Directory.CreateDirectory(_engineMods32Dir);
+                _ = await RunClangCompileAsync(clang, "i686-w64-mingw32", id, ver, compOpts, Path.Combine(_engineMods32Dir, dllName), srcPath, whLib32);
+            }
+        }
 
         if (!ok)
         {
-            SendProgress(true, $"שגיאת קימפול ב-{id}", "הקימפול נכשל", 0, errLog);
+            var friendlyErr = errLog.Contains("Permission denied", StringComparison.OrdinalIgnoreCase) || errLog.Contains("Access is denied", StringComparison.OrdinalIgnoreCase)
+                ? "הגישה נחסמה (ייתכן שהאנטי-וירוס חוסם יצירת קובץ DLL או שחסרות הרשאות).\n\n" + errLog
+                : errLog;
+            SendProgress(true, $"שגיאת קימפול ב-{id}", "הקימפול נכשל", 0, friendlyErr);
             SendState();
             return;
         }
 
-        SendProgress(true, $"התקנת {id}", "רושם הגדרות ומפעיל ברקע...", 90);
+        if (!keepProgress) SendProgress(true, $"התקנת {id}", "רושם הגדרות ומפעיל ברקע...", 90);
         using var modKey = Registry.LocalMachine.CreateSubKey($@"{RegModsRoot}\{id}");
         var oldLib = modKey.GetValue("LibraryFileName")?.ToString();
         if (!string.IsNullOrEmpty(oldLib) && oldLib != dllName)
         {
-            try { File.Delete(Path.Combine(_engineMods64Dir, oldLib)); } catch { }
+            try { File.Delete(Path.Combine(outDir, oldLib)); } catch { }
         }
 
         modKey.SetValue("LibraryFileName", dllName, RegistryValueKind.String);
         modKey.SetValue("Disabled", 0, RegistryValueKind.DWord);
         modKey.SetValue("Include", string.Join("|", includes), RegistryValueKind.String);
         modKey.SetValue("Exclude", string.Join("|", excludes), RegistryValueKind.String);
-        modKey.SetValue("Architecture", "x86-64", RegistryValueKind.String);
+        modKey.SetValue("Architecture", is32Only ? "x86" : (_osArch == "arm64" ? "arm64" : "x86-64"), RegistryValueKind.String);
         modKey.SetValue("Version", ver, RegistryValueKind.String);
         modKey.SetValue("LoggingEnabled", 0, RegistryValueKind.DWord);
         modKey.SetValue("DebugLoggingEnabled", 0, RegistryValueKind.DWord);
@@ -421,9 +609,38 @@ public class MainForm : Form
         }
 
         RestartWindhawkTray();
-        SendProgress(false, "", "", 100);
-        SendState();
-        SendToast($"המוד {id} הותקן והופעל בהצלחה!");
+        if (!keepProgress)
+        {
+            SendProgress(false, "", "", 100);
+            SendState();
+            SendToast($"המוד {id} הותקן! (בהפעלה ראשונה ייתכנו כמה שניות לטעינת סימנים ממיקרוסופט)");
+        }
+    }
+
+    private static async Task<(bool ok, string err)> RunClangCompileAsync(
+        string clang, string target, string id, string ver, string compOpts, string dllPath, string srcPath, string whLib)
+    {
+        var args = new StringBuilder();
+        args.Append($"-std=c++23 -target {target} ");
+        args.Append("-DUNICODE -D_UNICODE -DWINVER=0x0A00 -D_WIN32_WINNT=0x0A00 ");
+        args.Append("-D_WIN32_IE=0x0A00 -DNTDDI_VERSION=0x0A000008 -D__USE_MINGW_ANSI_STDIO=0 ");
+        args.Append($"-DWH_MOD -DWH_MOD_ID=L\\\"{id}\\\" -DWH_MOD_VERSION=L\\\"{ver}\\\" ");
+        args.Append("-include windhawk_api.h -Wno-pragma-pack -Wno-pragma-system-header-outside-header ");
+        args.Append($"-shared -O2 {compOpts} -o \"{dllPath}\" -x c++ \"{srcPath}\" -x none \"{whLib}\"");
+
+        return await Task.Run(() =>
+        {
+            var psi = new ProcessStartInfo(clang, args.ToString())
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true
+            };
+            using var p = Process.Start(psi)!;
+            var err = p.StandardError.ReadToEnd();
+            p.WaitForExit(60000);
+            return (p.ExitCode == 0 && File.Exists(dllPath), err);
+        });
     }
 
     private void RestartWindhawkTray()
@@ -466,17 +683,24 @@ public class MainForm : Form
         SettingField? cur = null;
         bool inOptions = false;
 
-        foreach (var rawLine in lines)
+        for (int i = 0; i < lines.Length; i++)
         {
+            var rawLine = lines[i];
             var top = Regex.Match(rawLine, @"^-\s+([A-Za-z0-9_]+):\s*(.*)$");
             if (top.Success)
             {
-                if (cur != null) list.Add(cur);
+                if (cur != null && cur.Type != "skip") list.Add(cur);
                 inOptions = false;
-                var def = top.Groups[2].Value.Trim().Trim('"', '\'');
+                var rawVal = top.Groups[2].Value.Trim();
+                var def = rawVal.Trim('"', '\'');
                 var type = (def == "true" || def == "false") ? "bool"
-                         : int.TryParse(def, out _) ? "int" : "string";
-                if (def.StartsWith("[")) type = "skip";
+                         : (!rawVal.StartsWith("\"") && !rawVal.StartsWith("'") && int.TryParse(def, out _)) ? "int"
+                         : "string";
+
+                // Skip complex nested list/object YAML blocks (e.g. controlStyles:, styleConstants: [""])
+                if (rawVal.StartsWith("[") || (string.IsNullOrEmpty(rawVal) && i + 1 < lines.Length && Regex.IsMatch(lines[i + 1], @"^\s+-\s+")))
+                    type = "skip";
+
                 cur = new SettingField(top.Groups[1].Value, top.Groups[1].Value, "", type, def, new());
                 continue;
             }
@@ -496,7 +720,7 @@ public class MainForm : Form
             else if (Regex.IsMatch(rawLine, @"^\s+\$options:\s*$"))
             {
                 inOptions = true;
-                cur = cur with { Type = "select" };
+                if (cur.Type != "int") cur = cur with { Type = "select" };
             }
             else if (inOptions)
             {
@@ -567,7 +791,8 @@ public class MainForm : Form
                     ["key"] = f.Key,
                     ["name"] = labelName,
                     ["desc"] = labelDesc,
-                    ["type"] = f.Type,
+                    ["type"] = f.Options.Count > 0 ? "select" : f.Type,
+                    ["valueType"] = f.Type,
                     ["value"] = curVal,
                     ["options"] = opts
                 });
@@ -588,15 +813,22 @@ public class MainForm : Form
     private void SaveModSettings(string id, JsonObject? settings)
     {
         if (settings == null) return;
+        var local = Path.Combine(_modsSourceDir, $"{id}.wh.cpp");
+        var schemaMap = File.Exists(local)
+            ? ParseSettingsSchema(File.ReadAllText(local, Encoding.UTF8)).ToDictionary(f => f.Key, f => f.Type)
+            : new Dictionary<string, string>();
+
         using var modKey = Registry.LocalMachine.CreateSubKey($@"{RegModsRoot}\{id}");
         using var setKey = modKey.CreateSubKey("Settings");
 
         foreach (var kv in settings)
         {
             var val = kv.Value?.ToString() ?? "";
-            if (val == "true" || val == "false")
+            schemaMap.TryGetValue(kv.Key, out var expectedType);
+
+            if (expectedType == "bool" || (expectedType == null && (val == "true" || val == "false")))
                 setKey.SetValue(kv.Key, val == "true" ? 1 : 0, RegistryValueKind.DWord);
-            else if (int.TryParse(val, out var iv) && kv.Key != "theme")
+            else if (expectedType == "int" && int.TryParse(val, out var iv))
                 setKey.SetValue(kv.Key, iv, RegistryValueKind.DWord);
             else
                 setKey.SetValue(kv.Key, val, RegistryValueKind.String);
@@ -606,7 +838,7 @@ public class MainForm : Form
         SendToast("ההגדרות נשמרו והוחלו מיד ב-Windhawk!");
     }
 
-    private async Task ExportModZipAsync(string id)
+    private async Task ExportModZipAsync(string id, bool includeSettings)
     {
         using var sfd = new SaveFileDialog { Filter = "Offline Mod ZIP (*.zip)|*.zip", FileName = $"{id}-offline.zip" };
         if (sfd.ShowDialog() != DialogResult.OK) return;
@@ -629,39 +861,66 @@ public class MainForm : Form
             var lib = mk?.GetValue("LibraryFileName")?.ToString();
             if (!string.IsNullOrEmpty(lib))
             {
-                var dllPath = Path.Combine(_engineMods64Dir, lib);
+                var dllPath = Path.Combine(_engineModsDir, lib);
                 if (File.Exists(dllPath)) zip.CreateEntryFromFile(dllPath, $"Engine64/{lib}");
+            }
+
+            if (includeSettings && mk != null)
+            {
+                using var sk = mk.OpenSubKey("Settings");
+                if (sk != null)
+                {
+                    var dump = ExportRegKeyRecursive(sk);
+                    var se = zip.CreateEntry("settings.json");
+                    using var sw = new StreamWriter(se.Open(), new UTF8Encoding(false));
+                    await sw.WriteAsync(dump.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+                }
             }
             SendToast($"המוד {id} יוצא ל-ZIP בהצלחה!");
         }
-        catch
-        {
-            SendToast($"שגיאה בייצוא {id} ל-ZIP.");
-        }
+        catch { SendToast($"שגיאה בייצוא {id} ל-ZIP."); }
     }
 
     private async Task UpdateAllAsync()
     {
-        var installed = GetInstalledMods();
-        var mods = _catalog?["mods"]?.AsArray();
-        if (mods == null) return;
-        int count = 0;
-        foreach (var m in mods)
+        if (_isInstalling) { SendToast("התקנה כבר רצה כעת."); return; }
+        _isInstalling = true;
+        try
         {
-            var id = m?["id"]?.GetValue<string>();
-            var ver = m?["version"]?.GetValue<string>();
-            if (id != null && ver != null && installed.TryGetValue(id, out var info) && info["version"]?.ToString() != ver)
+            var installed = GetInstalledMods();
+            var mods = _catalog?["mods"]?.AsArray();
+            if (mods == null) return;
+            var toUpdate = mods.Where(m =>
             {
-                await InstallAndCompileModAsync(id);
-                count++;
+                var id = m?["id"]?.GetValue<string>();
+                var ver = m?["version"]?.GetValue<string>();
+                return id != null && ver != null && installed.TryGetValue(id, out var info) && info["version"]?.ToString() != ver;
+            }).ToList();
+
+            if (toUpdate.Count == 0) { SendToast("כל המודים המותקנים מעודכנים."); return; }
+
+            for (int i = 0; i < toUpdate.Count; i++)
+            {
+                var id = toUpdate[i]!["id"]!.GetValue<string>();
+                var pct = (int)((i + 1) * 100.0 / toUpdate.Count);
+                SendProgress(true, $"מעדכן מודים ({i + 1} מתוך {toUpdate.Count})", $"מעדכן את {id}...", pct);
+                await InstallAndCompileModAsync(id, keepProgress: true);
             }
+            SendProgress(false, "", "", 100);
+            SendState();
+            SendToast($"עודכנו וקומפלו {toUpdate.Count} מודים!");
         }
-        SendToast(count > 0 ? $"עודכנו וקומפלו {count} מודים!" : "כל המודים המותקנים מעודכנים.");
+        finally { _isInstalling = false; }
     }
 
     private void InstallHebrewUi()
     {
         var locales = Path.Combine(_whInstallDir, "UI", "resources", "app", "extensions", "windhawk", "webview", "locales");
+        if (Directory.Exists(Path.Combine(locales, "he")))
+        {
+            SendToast("בגרסה זו של Windhawk כבר יש עברית מובנית בהגדרות התוכנה!");
+            return;
+        }
         var enFile = Path.Combine(locales, "en", "translation.json");
         var bakFile = Path.Combine(locales, "en", "translation.json.bak");
         if (!File.Exists(enFile)) { SendToast("לא נמצאה תיקיית השפות של Windhawk."); return; }
@@ -700,24 +959,55 @@ public class MainForm : Form
         try
         {
             var sb = new StringBuilder();
-            using var store = new X509Store(StoreName.Root, StoreLocation.LocalMachine);
-            store.Open(OpenFlags.ReadOnly);
-            foreach (var cert in store.Certificates)
+            var seen = new HashSet<string>();
+            foreach (var loc in new[] { StoreLocation.LocalMachine, StoreLocation.CurrentUser })
             {
-                if (cert.Subject.Contains("NetFree", StringComparison.OrdinalIgnoreCase) ||
-                    cert.Issuer.Contains("NetFree", StringComparison.OrdinalIgnoreCase))
+                using var store = new X509Store(StoreName.Root, loc);
+                store.Open(OpenFlags.ReadOnly);
+                foreach (var cert in store.Certificates)
                 {
-                    sb.AppendLine("-----BEGIN CERTIFICATE-----");
-                    sb.AppendLine(Convert.ToBase64String(cert.RawData, Base64FormattingOptions.InsertLineBreaks));
-                    sb.AppendLine("-----END CERTIFICATE-----");
+                    if ((cert.Subject.Contains("NetFree", StringComparison.OrdinalIgnoreCase) ||
+                         cert.Issuer.Contains("NetFree", StringComparison.OrdinalIgnoreCase)) && seen.Add(cert.Thumbprint))
+                    {
+                        sb.AppendLine("-----BEGIN CERTIFICATE-----");
+                        sb.AppendLine(Convert.ToBase64String(cert.RawData, Base64FormattingOptions.InsertLineBreaks));
+                        sb.AppendLine("-----END CERTIFICATE-----");
+                    }
                 }
             }
             if (sb.Length == 0) { SendToast("לא נמצאה תעודת NetFree מותקנת במחשב."); return; }
+            Directory.CreateDirectory(_whDataDir);
             File.WriteAllText(Path.Combine(_whDataDir, "netfree-ca-bundle.pem"), sb.ToString(), Encoding.ASCII);
             SendState();
             SendToast("תעודת נטפרי הוגדרה בהצלחה עבור Windhawk!");
         }
         catch { SendToast("שגיאה בייצוא תעודת נטפרי."); }
+    }
+
+    private void SetupNoUacTask()
+    {
+        if (!EnsureElevated("יצירת משימה לפתיחה ללא UAC")) return;
+        try
+        {
+            var exe = Process.GetCurrentProcess().MainModule?.FileName;
+            if (string.IsNullOrEmpty(exe)) return;
+
+            var psi = new ProcessStartInfo("schtasks.exe",
+                $"/Create /TN \"{ElevatedTaskName}\" /TR \"\\\"{exe}\\\"\" /SC ONCE /ST 00:00 /RL HIGHEST /F")
+            { UseShellExecute = false, CreateNoWindow = true };
+            using var p = Process.Start(psi)!;
+            p.WaitForExit();
+
+            if (p.ExitCode == 0)
+            {
+                var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                var batPath = Path.Combine(desktop, "Windhawk בעברית (ללא UAC).cmd");
+                File.WriteAllText(batPath, $"@echo off\r\nschtasks /Run /TN \"{ElevatedTaskName}\" >nul 2>&1\r\n", Encoding.ASCII);
+                SendToast("נוצר קיצור דרך בשולחן העבודה לפתיחה מיידית ללא UAC!");
+            }
+            else SendToast("יצירת המשימה נכשלה.");
+        }
+        catch { SendToast("שגיאה בהגדרת פתיחה ללא UAC."); }
     }
 
     private void DisableAllMods()
@@ -747,6 +1037,59 @@ public class MainForm : Form
         SendToast("סייר הקבצים הופעל מחדש.");
     }
 
+    private static JsonObject ExportRegKeyRecursive(RegistryKey key)
+    {
+        var obj = new JsonObject();
+        var vals = new JsonObject();
+        foreach (var vn in key.GetValueNames())
+        {
+            var kind = key.GetValueKind(vn);
+            var v = key.GetValue(vn);
+            vals[vn] = new JsonObject
+            {
+                ["kind"] = kind == RegistryValueKind.DWord ? "dword" : "string",
+                ["val"] = v?.ToString() ?? ""
+            };
+        }
+        obj["values"] = vals;
+
+        var subs = new JsonObject();
+        foreach (var sn in key.GetSubKeyNames())
+        {
+            using var sub = key.OpenSubKey(sn);
+            if (sub != null) subs[sn] = ExportRegKeyRecursive(sub);
+        }
+        obj["subkeys"] = subs;
+        return obj;
+    }
+
+    private static void ImportRegKeyRecursive(RegistryKey key, JsonObject obj)
+    {
+        if (obj["values"] is JsonObject vals)
+        {
+            foreach (var kv in vals)
+            {
+                var kind = kv.Value?["kind"]?.GetValue<string>() ?? "string";
+                var val = kv.Value?["val"]?.GetValue<string>() ?? "";
+                if (kind == "dword" && int.TryParse(val, out var iv))
+                    key.SetValue(kv.Key, iv, RegistryValueKind.DWord);
+                else
+                    key.SetValue(kv.Key, val, RegistryValueKind.String);
+            }
+        }
+        if (obj["subkeys"] is JsonObject subs)
+        {
+            foreach (var kv in subs)
+            {
+                if (kv.Value is JsonObject subObj)
+                {
+                    using var sk = key.CreateSubKey(kv.Key);
+                    ImportRegKeyRecursive(sk, subObj);
+                }
+            }
+        }
+    }
+
     private void ExportBackup()
     {
         using var sfd = new SaveFileDialog { Filter = "JSON Backup (*.json)|*.json", FileName = $"windhawk-backup-{DateTime.Now:yyyyMMdd}.json" };
@@ -760,42 +1103,50 @@ public class MainForm : Form
             {
                 using var mk = root.OpenSubKey(id);
                 using var sk = mk?.OpenSubKey("Settings");
-                var sets = new JsonObject();
-                if (sk != null)
-                {
-                    foreach (var vn in sk.GetValueNames()) sets[vn] = sk.GetValue(vn)?.ToString();
-                }
                 backup[id] = new JsonObject
                 {
                     ["disabled"] = Convert.ToInt32(mk?.GetValue("Disabled") ?? 0),
-                    ["settings"] = sets
+                    ["settingsTree"] = sk != null ? ExportRegKeyRecursive(sk) : new JsonObject()
                 };
             }
         }
         File.WriteAllText(sfd.FileName, backup.ToJsonString(new JsonSerializerOptions { WriteIndented = true }), Encoding.UTF8);
-        SendToast("הגיבוי נשמר בהצלחה!");
+        SendToast("הגיבוי המלא נשמר בהצלחה!");
     }
 
-    private void ImportBackup()
+    private async Task ImportBackupAsync()
     {
         using var ofd = new OpenFileDialog { Filter = "JSON Backup (*.json)|*.json" };
         if (ofd.ShowDialog() != DialogResult.OK) return;
         var backup = JsonNode.Parse(File.ReadAllText(ofd.FileName, Encoding.UTF8))?.AsObject();
         if (backup == null) return;
 
+        var installed = GetInstalledMods();
         foreach (var kv in backup)
         {
             var id = kv.Key;
-            var sets = kv.Value?["settings"]?.AsObject();
-            if (sets != null) SaveModSettings(id, sets);
+            if (!installed.ContainsKey(id))
+            {
+                await InstallAndCompileModAsync(id);
+            }
+
+            if (kv.Value?["settingsTree"] is JsonObject tree)
+            {
+                using var modKey = Registry.LocalMachine.CreateSubKey($@"{RegModsRoot}\{id}");
+                using var setKey = modKey.CreateSubKey("Settings");
+                ImportRegKeyRecursive(setKey, tree);
+                modKey.SetValue("SettingsChangeTime", (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds(), RegistryValueKind.DWord);
+            }
             var dis = kv.Value?["disabled"]?.GetValue<int>() ?? 0;
             ToggleMod(id, dis == 0);
         }
-        SendToast("הגיבוי שוחזר בהצלחה!");
+        SendState();
+        SendToast("הגיבוי שוחזר במלואו!");
     }
 
     private void ExportOfflinePack()
     {
+        if (!Directory.Exists(_modsSourceDir)) { SendToast("לא נמצאו מודים מותקנים."); return; }
         using var sfd = new SaveFileDialog { Filter = "Offline Mod Pack (*.zip)|*.zip", FileName = "windhawk-offline-pack.zip" };
         if (sfd.ShowDialog() != DialogResult.OK) return;
 
@@ -803,9 +1154,11 @@ public class MainForm : Form
         using var zip = ZipFile.Open(sfd.FileName, ZipArchiveMode.Create);
         foreach (var file in Directory.GetFiles(_modsSourceDir, "*.wh.cpp"))
             zip.CreateEntryFromFile(file, $"ModsSource/{Path.GetFileName(file)}");
-        foreach (var dll in Directory.GetFiles(_engineMods64Dir, "*.dll"))
-            zip.CreateEntryFromFile(dll, $"Engine64/{Path.GetFileName(dll)}");
-
+        if (Directory.Exists(_engineModsDir))
+        {
+            foreach (var dll in Directory.GetFiles(_engineModsDir, "*.dll"))
+                zip.CreateEntryFromFile(dll, $"Engine64/{Path.GetFileName(dll)}");
+        }
         SendToast("חבילת האופליין יוצאה בהצלחה!");
     }
 
@@ -825,28 +1178,114 @@ public class MainForm : Form
         {
             using var zip = ZipFile.OpenRead(ofd.FileName);
             int count = 0;
+            string? singleId = null;
             foreach (var entry in zip.Entries.Where(e => e.FullName.EndsWith(".wh.cpp", StringComparison.OrdinalIgnoreCase)))
             {
                 using var r = new StreamReader(entry.Open(), Encoding.UTF8);
                 var code = await r.ReadToEndAsync();
                 var id = Path.GetFileName(entry.FullName).Replace(".wh.cpp", "");
+                singleId = id;
                 await InstallAndCompileModAsync(id, code);
                 count++;
+            }
+            var settingsEntry = zip.GetEntry("settings.json");
+            if (settingsEntry != null && count == 1 && singleId != null)
+            {
+                using var sr = new StreamReader(settingsEntry.Open(), Encoding.UTF8);
+                var tree = JsonNode.Parse(await sr.ReadToEndAsync())?.AsObject();
+                if (tree != null)
+                {
+                    using var modKey = Registry.LocalMachine.CreateSubKey($@"{RegModsRoot}\{singleId}");
+                    using var setKey = modKey.CreateSubKey("Settings");
+                    ImportRegKeyRecursive(setKey, tree);
+                    modKey.SetValue("SettingsChangeTime", (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds(), RegistryValueKind.DWord);
+                }
             }
             SendToast($"הותקנו {count} מודים מחבילת האופליין!");
         }
     }
 
-    private async Task CheckAppUpdateAsync()
+    private async Task<(bool hasUpdate, string latestTag, string? downloadUrl)> FetchLatestReleaseAsync()
+    {
+        var raw = await _http.GetStringAsync(LatestReleaseApi);
+        var rel = JsonNode.Parse(raw);
+        var tagStr = rel?["tag_name"]?.GetValue<string>()?.TrimStart('v') ?? AppVersion;
+        Version.TryParse(AppVersion, out var curV);
+        Version.TryParse(tagStr, out var remV);
+        var hasUpd = curV != null && remV != null ? remV > curV : tagStr != AppVersion;
+
+        string? exeUrl = null;
+        if (rel?["assets"] is JsonArray assets)
+        {
+            foreach (var a in assets)
+            {
+                var name = a?["name"]?.GetValue<string>();
+                if (name != null && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                {
+                    exeUrl = a?["browser_download_url"]?.GetValue<string>();
+                    break;
+                }
+            }
+        }
+        return (hasUpd, tagStr, exeUrl);
+    }
+
+    private async Task CheckAppUpdateAsync(bool silentIfLatest)
     {
         try
         {
-            var raw = await _http.GetStringAsync(LatestReleaseApi);
-            var rel = JsonNode.Parse(raw);
-            var tag = rel?["tag_name"]?.GetValue<string>()?.TrimStart('v') ?? AppVersion;
-            if (tag == AppVersion) SendToast($"התוכנה מעודכנת (v{AppVersion}).");
-            else SendToast($"זמינה גרסה חדשה: v{tag} ב-GitHub Releases!");
+            var (hasUpd, latestTag, exeUrl) = await FetchLatestReleaseAsync();
+            if (!hasUpd)
+            {
+                if (!silentIfLatest) SendToast($"התוכנה מעודכנת (v{AppVersion}).");
+                return;
+            }
+            if (_autoUpdateApp && !string.IsNullOrEmpty(exeUrl))
+            {
+                await DownloadAndReplaceExeAsync(exeUrl, latestTag);
+            }
+            else
+            {
+                SendJson(new JsonObject { ["type"] = "appUpdateAvailable", ["version"] = latestTag });
+                SendToast($"זמינה גרסה חדשה: v{latestTag}!");
+            }
         }
-        catch { SendToast("לא ניתן לבדוק עדכונים כרגע."); }
+        catch { if (!silentIfLatest) SendToast("לא ניתן לבדוק עדכונים כרגע."); }
+    }
+
+    private async Task InstallAppUpdateAsync()
+    {
+        try
+        {
+            var (hasUpd, latestTag, exeUrl) = await FetchLatestReleaseAsync();
+            if (!hasUpd || string.IsNullOrEmpty(exeUrl)) { SendToast("התוכנה כבר מעודכנת."); return; }
+            await DownloadAndReplaceExeAsync(exeUrl, latestTag);
+        }
+        catch { SendToast("שגיאה בהורדת עדכון התוכנה."); }
+    }
+
+    private async Task DownloadAndReplaceExeAsync(string url, string tag)
+    {
+        var curExe = Process.GetCurrentProcess().MainModule?.FileName;
+        if (string.IsNullOrEmpty(curExe)) return;
+
+        SendProgress(true, $"עדכון תוכנה ל-v{tag}", "מוריד את הגרסה החדשה...", 50);
+        var tmpExe = Path.Combine(Path.GetTempPath(), "WindhawkHebrewHub_new.exe");
+        var bytes = await _http.GetByteArrayAsync(url);
+        await File.WriteAllBytesAsync(tmpExe, bytes);
+
+        var cmdPath = Path.Combine(Path.GetTempPath(), "whh_selfupdate.cmd");
+        var pid = Environment.ProcessId;
+        var script = $"@echo off\r\n:wait\r\ntasklist /FI \"PID eq {pid}\" | find \"{pid}\" >nul\r\nif not errorlevel 1 (timeout /t 1 /nobreak >nul & goto wait)\r\ncopy /y \"{tmpExe}\" \"{curExe}\" >nul\r\nstart \"\" \"{curExe}\"\r\ndel \"{tmpExe}\" >nul 2>&1\r\ndel \"%~f0\"\r\n";
+        await File.WriteAllTextAsync(cmdPath, script, Encoding.ASCII);
+
+        var needAdmin = curExe.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), StringComparison.OrdinalIgnoreCase) && !IsElevated();
+        Process.Start(new ProcessStartInfo(cmdPath)
+        {
+            UseShellExecute = true,
+            WindowStyle = ProcessWindowStyle.Hidden,
+            Verb = needAdmin ? "runas" : ""
+        });
+        Application.Exit();
     }
 }

@@ -85,7 +85,7 @@
   body.light .badge.new { background: rgba(0,0,0,0.06); }
 
   .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.48; flex: 1; }
-  .card-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .card-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
   .card-actions { display: flex; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
   .card-actions button { padding: 7px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
   .btn-install { background: var(--accent); color: #fff; flex: 1; }
@@ -94,7 +94,7 @@
   .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); }
   body.light .btn-ghost { background: rgba(0,0,0,0.06); }
 
-  .settings-box { max-width: 760px; display: flex; flex-direction: column; gap: 12px; }
+  .settings-box { max-width: 780px; display: flex; flex-direction: column; gap: 12px; }
   .setting-row {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -116,9 +116,16 @@
   .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
 
   .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .preview-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .preview-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: zoom-in; }
   .preview-item img { width: 100%; height: 135px; object-fit: cover; display: block; background: #0d0f13; }
   .preview-item .plabel { padding: 7px 10px; font-size: 12px; text-align: center; }
+
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none;
+    align-items: center; justify-content: center; z-index: 80; cursor: zoom-out; padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 10px; }
 
   .field-row { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; display: flex; flex-direction: column; gap: 6px; }
   .field-label { font-size: 13.5px; font-weight: 600; }
@@ -195,21 +202,42 @@
     </div>
   </div>
 
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <div class="toast" id="toast"></div>
 
 <script>
   const isHost = !!(window.chrome && window.chrome.webview);
-  let state = { mods: [], installed: {}, modsDir: "", whInstalled: true, netfreeConfigured: true, appVersion: "1.0.0" };
+  let state = {
+    mods: [], installed: {}, modsDir: "", whInstalled: true, netfreeConfigured: true,
+    appVersion: "1.0.0", updateMode: "silent", themeMode: "system", autoUpdateApp: false,
+    isWin11: true, osArch: "x64", isElevated: false, isPortable: false, whInstallDir: "",
+    newAppVersion: null
+  };
   let activeTab = "recommended";
   let activeCat = "הכל";
+  let pageLimit = 180;
   let modalData = { id: "", images: [], settings: [], presets: [] };
   let modalTab = "previews";
+
+  function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function applyTheme() {
+    const m = state.themeMode || "system";
+    const isLight = m === "light" || (m === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+    document.body.classList.toggle("light", isLight);
+  }
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
 
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 3200);
+    setTimeout(() => t.classList.remove("show"), 3400);
   }
 
   function post(action, payload = {}) {
@@ -223,12 +251,16 @@
       if (msg.type === "state") {
         state = { ...state, ...msg };
         document.getElementById("app-ver").textContent = `גרסה ${state.appVersion}`;
+        applyTheme();
         render();
       } else if (msg.type === "toast") {
         showToast(msg.message);
       } else if (msg.type === "modDetails") {
         modalData = msg;
         renderModalBody();
+      } else if (msg.type === "appUpdateAvailable") {
+        state.newAppVersion = msg.version;
+        if (activeTab === "settings") renderContent();
       } else if (msg.type === "progress") {
         const bg = document.getElementById("prog-bg");
         if (!msg.open) { bg.classList.remove("open"); return; }
@@ -274,6 +306,14 @@
     setTimeout(() => post("getModDetails", { id: modalData.id }), 300);
   }
 
+  function onPreviewImgError(img) {
+    img.parentElement.style.display = "none";
+    const grid = document.getElementById("preview-grid");
+    if (grid && [...grid.children].every(c => c.style.display === "none")) {
+      document.getElementById("modal-body").innerHTML = `<div style="color:var(--muted);">התמונות חסומות בסינון האינטרנט או לא זמינות כרגע.</div>`;
+    }
+  }
+
   function renderModalBody() {
     const body = document.getElementById("modal-body");
     if (modalTab === "previews") {
@@ -281,15 +321,19 @@
         body.innerHTML = `<div style="color:var(--muted);">אין תמונות תצוגה מקדימה זמינות למוד זה.</div>`;
         return;
       }
-      body.innerHTML = `<div class="preview-grid">${modalData.images.map(im => `
-        <div class="preview-item">
-          <img src="${im.url}" alt="${im.label}" onerror="this.parentElement.style.display='none'" />
-          <div class="plabel">${im.label || "תצוגה מקדימה"}</div>
+      body.innerHTML = `<div class="preview-grid" id="preview-grid">${modalData.images.map(im => `
+        <div class="preview-item" data-zoom="${esc(im.url)}">
+          <img src="${esc(im.url)}" alt="${esc(im.label)}" onerror="onPreviewImgError(this)" />
+          <div class="plabel">${esc(im.label || "תצוגה מקדימה")}</div>
         </div>`).join("")}</div>`;
+      body.querySelectorAll(".preview-item").forEach(el => el.onclick = () => {
+        document.getElementById("lightbox-img").src = el.dataset.zoom;
+        document.getElementById("lightbox").classList.add("open");
+      });
     } else {
       const presetsHtml = (modalData.presets && modalData.presets.length > 0)
         ? `<div style="font-size:13px;font-weight:600;">הגדרות מהירות (לחיצה אחת):</div>
-           <div class="presets-box">${modalData.presets.map((p, i) => `<button class="btn-secondary" onclick="applyPreset(${i})">${p.label}</button>`).join("")}</div>`
+           <div class="presets-box">${modalData.presets.map((p, i) => `<button class="btn-secondary" onclick="applyPreset(${i})">${esc(p.label)}</button>`).join("")}</div>`
         : "";
       if (!modalData.settings || modalData.settings.length === 0) {
         body.innerHTML = presetsHtml + `<div style="color:var(--muted);">למוד זה אין הגדרות פשוטות לעריכה.</div>`;
@@ -299,18 +343,18 @@
         let ctrl = "";
         if (f.type === "bool") {
           ctrl = `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" data-key="${f.key}" ${f.value === "true" ? "checked" : ""} /> מופעל
+            <input type="checkbox" data-key="${esc(f.key)}" ${f.value === "true" ? "checked" : ""} /> מופעל
           </label>`;
         } else if (f.type === "select") {
-          ctrl = `<select class="field-select" data-key="${f.key}">
-            ${f.options.map(o => `<option value="${o.val}" ${o.val === f.value ? "selected" : ""}>${o.label}</option>`).join("")}
+          ctrl = `<select class="field-select" data-key="${esc(f.key)}">
+            ${f.options.map(o => `<option value="${esc(o.val)}" ${o.val === f.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
           </select>`;
         } else {
-          ctrl = `<input class="field-input" type="${f.type === 'int' ? 'number' : 'text'}" data-key="${f.key}" value="${f.value}" />`;
+          ctrl = `<input class="field-input" type="${f.valueType === 'int' ? 'number' : 'text'}" data-key="${esc(f.key)}" value="${esc(f.value)}" />`;
         }
         return `<div class="field-row">
-          <div class="field-label">${f.name}</div>
-          ${f.desc ? `<div class="field-desc">${f.desc}</div>` : ""}
+          <div class="field-label">${esc(f.name)}</div>
+          ${f.desc ? `<div class="field-desc">${esc(f.desc)}</div>` : ""}
           ${ctrl}
         </div>`;
       }).join("") + `<button class="btn-primary" onclick="saveSettings()">שמור והחל הגדרות</button>`;
@@ -340,9 +384,9 @@
     const cats = ["הכל", ...new Set(getTabMods().map(m => m.category))];
     if (!cats.includes(activeCat)) activeCat = "הכל";
     chips.innerHTML = cats.map(c =>
-      `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
     ).join("");
-    chips.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderContent(); renderChips(); });
+    chips.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; pageLimit = 180; renderContent(); renderChips(); });
   }
 
   function renderContent() {
@@ -350,96 +394,145 @@
     const topbar = document.getElementById("topbar");
     if (activeTab === "settings") {
       topbar.style.display = "none";
+      const updBtn = state.newAppVersion
+        ? `<button class="btn-primary" onclick="post('installAppUpdate')">עדכן ל-v${esc(state.newAppVersion)}</button>`
+        : `<button class="btn-secondary" onclick="post('checkAppUpdate')">בדוק עדכון לתוכנה</button>`;
+
       el.innerHTML = `
         <div class="settings-box">
           <div class="setting-row">
-            <div><div class="setting-title">סטטוס Windhawk במחשב</div><div class="setting-sub">${state.whInstalled ? "Windhawk מותקנת ומוכנה" : "Windhawk לא נמצאה במחשב — מומלץ להתקין תחילה"}</div></div>
-            ${state.whInstalled ? `<span class="badge installed">מותקנת</span>` : `<button class="btn-primary" onclick="post('installWindhawk')">הורד והתקן Windhawk</button>`}
+            <div><div class="setting-title">סטטוס Windhawk במחשב (${state.isPortable ? "ניידת Portable" : "רגילה"})</div><div class="setting-sub" style="direction:ltr;text-align:right;">${esc(state.whInstallDir || "לא נמצאה")}</div></div>
+            <div style="display:flex;gap:8px;">
+              ${state.whInstalled ? `<span class="badge installed">מותקנת</span>` : `<button class="btn-primary" onclick="post('installWindhawk')">הורד והתקן Windhawk</button>`}
+              <button class="btn-secondary" onclick="post('selectWhFolder')">בחר תיקייה</button>
+            </div>
           </div>
           <div class="setting-row">
-            <div><div class="setting-title">תרגום ממשק Windhawk v1.7.3 לעברית</div><div class="setting-sub">מתקין תרגום מלא לעברית לתפריטי Windhawk (עם גיבוי)</div></div>
-            <div style="display:flex;gap:8px;"><button class="btn-primary" onclick="post('installHebrewUi')">התקן עברית</button><button class="btn-secondary" onclick="post('restoreHebrewUi')">שחזר מקור</button></div>
-          </div>
-          <div class="setting-row">
-            <div><div class="setting-title">הגדרת תעודת נטפרי ל-Windhawk</div><div class="setting-sub">${state.netfreeConfigured ? "קובץ תעודת נטפרי כבר קיים" : "מייצא את תעודת נטפרי מהמחשב ל-Windhawk למניעת שגיאות רשת"}</div></div>
-            <button class="btn-secondary" onclick="post('setupNetfreeCert')">הגדר תעודת נטפרי</button>
-          </div>
-          <div class="setting-row">
-            <div><div class="setting-title">התנהגות עדכוני מודים</div><div class="setting-sub">בחר מה יקרה כשיוצא עדכון למוד מותקן</div></div>
-            <select class="field-select" id="sel-update-mode" onchange="post('setUpdateMode',{mode:this.value})">
-              <option value="silent" ${state.updateMode === 'silent' ? 'selected' : ''}>ללא התראה (סימון שקט ברשימה בלבד)</option>
-              <option value="notify" ${state.updateMode === 'notify' ? 'selected' : ''}>התראה כשיש עדכון זמין</option>
-              <option value="auto" ${state.updateMode === 'auto' ? 'selected' : ''}>התקנה ועדכון אוטומטיים בפתיחה</option>
+            <div><div class="setting-title">מראה המערכת (ערכת נושא)</div><div class="setting-sub">בחר מצב כהה, בהיר או התאמה אוטומטית ל-Windows</div></div>
+            <select class="field-select" onchange="post('setThemeMode',{mode:this.value})">
+              <option value="system" ${state.themeMode === 'system' ? 'selected' : ''}>ברירת מחדל של Windows</option>
+              <option value="dark" ${state.themeMode === 'dark' ? 'selected' : ''}>מצב כהה</option>
+              <option value="light" ${state.themeMode === 'light' ? 'selected' : ''}>מצב בהיר</option>
             </select>
           </div>
           <div class="setting-row">
-            <div><div class="setting-title">התקנה אופליין (ללא אינטרנט)</div><div class="setting-sub">התקן קובץ מוד מקומי (.wh.cpp / .zip) או ייצא את כל המותקנים</div></div>
-            <div style="display:flex;gap:8px;"><button class="btn-secondary" onclick="post('installLocalMod')">התקן מקובץ</button><button class="btn-secondary" onclick="post('exportOfflinePack')">ייצא הכל</button></div>
+            <div><div class="setting-title">עדכוני התוכנה (WindhawkHebrewHub)</div><div class="setting-sub">גרסה נוכחית: v${esc(state.appVersion)} | אפשר עדכון אוטומטי בפתיחה</div></div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <label style="font-size:12.5px;display:flex;gap:5px;align-items:center;cursor:pointer;"><input type="checkbox" ${state.autoUpdateApp ? "checked" : ""} onchange="post('setAutoUpdateApp',{enabled:this.checked})" /> עדכון אוטומטי</label>
+              ${updBtn}
+            </div>
           </div>
           <div class="setting-row">
-            <div><div class="setting-title">גיבוי ושחזור מלא</div><div class="setting-sub">שמור או שחזר את כל ההגדרות והמודים שלך בקובץ אחד</div></div>
-            <div style="display:flex;gap:8px;"><button class="btn-secondary" onclick="post('exportBackup')">ייצא גיבוי</button><button class="btn-secondary" onclick="post('importBackup')">שחזר מגיבוי</button></div>
+            <div><div class="setting-title">התנהגות עדכוני מודים</div><div class="setting-sub">הקטלוג מתרענן אוטומטית בפתיחה; בחר איך להגיב לעדכוני מודים</div></div>
+            <select class="field-select" onchange="post('setUpdateMode',{mode:this.value})">
+              <option value="silent" ${state.updateMode === 'silent' ? 'selected' : ''}>ללא התראה (סימון שקט ברשימה)</option>
+              <option value="notify" ${state.updateMode === 'notify' ? 'selected' : ''}>התראה כשיש עדכון זמין</option>
+              <option value="auto" ${state.updateMode === 'auto' ? 'selected' : ''}>עדכון אוטומטי למודים בפתיחה</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">פתיחה ללא בקשת הרשאות מנהל (UAC)</div><div class="setting-sub">יוצר קיצור דרך בשולחן העבודה לפתיחה מיידית בלי חלון אישור בכל פעם</div></div>
+            <button class="btn-secondary" onclick="post('setupNoUac')">הגדר פתיחה ללא UAC</button>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">תרגום ממשק Windhawk לעברית</div><div class="setting-sub">מתקין תרגום מלא לעברית לתפריטי Windhawk v1.7.3 (עם גיבוי)</div></div>
+            <div style="display:flex;gap:8px;"><button class="btn-primary" onclick="post('installHebrewUi')">התקן עברית</button><button class="btn-secondary" onclick="post('restoreHebrewUi')">שחזר מקור</button></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">הגדרת תעודת נטפרי ל-Windhawk</div><div class="setting-sub">${state.netfreeConfigured ? "קובץ תעודת נטפרי כבר קיים" : "מייצא את תעודת נטפרי מהמחשב ל-Windhawk"}</div></div>
+            <button class="btn-secondary" onclick="post('setupNetfreeCert')">הגדר תעודת נטפרי</button>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">התקנה אופליין וגיבוי</div><div class="setting-sub">התקן מקובץ (.wh.cpp / .zip), ייצא הכל, או גבה ושחזר הגדרות</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-secondary" onclick="post('installLocalMod')">התקן מקובץ</button>
+              <button class="btn-secondary" onclick="post('exportOfflinePack')">ייצא הכל</button>
+              <button class="btn-secondary" onclick="post('exportBackup')">ייצא גיבוי</button>
+              <button class="btn-secondary" onclick="post('importBackup')">שחזר מגיבוי</button>
+            </div>
           </div>
           <div class="setting-row">
             <div><div class="setting-title">כלי חירום ויציבות</div><div class="setting-sub">השבת את כל המודים ברגע, או הפעל מחדש את סייר הקבצים</div></div>
             <div style="display:flex;gap:8px;"><button class="btn-danger" onclick="post('disableAllMods')">השבת הכל זמנית</button><button class="btn-secondary" onclick="post('restartExplorer')">הפעל מחדש סייר</button></div>
           </div>
-          <div class="setting-row">
-            <div><div class="setting-title">מראה ועדכוני התוכנה</div><div class="setting-sub">החלפת מצב כהה/בהיר או בדיקת עדכון לתוכנה</div></div>
-            <div style="display:flex;gap:8px;"><button class="btn-secondary" id="toggle-theme">${document.body.classList.contains("light") ? "מצב כהה" : "מצב בהיר"}</button><button class="btn-secondary" onclick="post('checkAppUpdate')">בדוק עדכון תוכנה</button></div>
-          </div>
         </div>`;
-      document.getElementById("toggle-theme").onclick = () => { document.body.classList.toggle("light"); renderContent(); };
       return;
     }
 
     topbar.style.display = "flex";
     const q = document.getElementById("search").value.trim().toLowerCase();
-    const filtered = getTabMods().filter(m => {
+    const allFiltered = getTabMods().filter(m => {
       if (activeCat !== "הכל" && m.category !== activeCat) return false;
       if (q && !(m.name.toLowerCase().includes(q) || (m.description_he || "").toLowerCase().includes(q) || m.id.toLowerCase().includes(q))) return false;
       return true;
-    }).slice(0, 180);
+    });
 
-    if (filtered.length === 0) {
+    if (allFiltered.length === 0) {
       el.innerHTML = `<div style="color:var(--muted);padding:30px;text-align:center;">לא נמצאו מודים תואמים.</div>`;
       return;
     }
 
-    el.innerHTML = `<div class="grid">${filtered.map(m => {
+    const visible = allFiltered.slice(0, pageLimit);
+    const moreHtml = allFiltered.length > visible.length
+      ? `<div style="text-align:center;padding:18px 0;display:flex;gap:10px;justify-content:center;align-items:center;">
+           <span style="font-size:12.5px;color:var(--muted);">מציג ${visible.length} מתוך ${allFiltered.length} מודים</span>
+           <button class="btn-primary" id="btn-show-more">טען עוד 200</button>
+           <button class="btn-secondary" id="btn-show-all">הצג הכל</button>
+         </div>`
+      : "";
+
+    el.innerHTML = `<div class="grid" id="mods-grid">${visible.map(m => {
       const info = state.installed[m.id];
       const iv = info?.version;
       const hasUpd = iv && iv !== m.version;
       const badge = !info
-        ? `<span class="badge new">v${m.version}</span>`
+        ? `<span class="badge new">v${esc(m.version)}</span>`
         : !info.compiled
           ? `<span class="badge warn">לא מקומפל</span>`
           : hasUpd
-            ? `<span class="badge update">עדכון: ${iv} → ${m.version}</span>`
-            : `<span class="badge installed">${info.enabled ? "פעיל" : "כבוי"} (v${iv})</span>`;
+            ? `<span class="badge update">עדכון: ${esc(iv)} → ${esc(m.version)}</span>`
+            : `<span class="badge installed">${info.enabled ? "פעיל" : "כבוי"} (v${esc(iv)})</span>`;
 
       const rtlWarn = m.rtlWarning ? `<span class="badge warn" title="חלק מערכות הפריסה במוד זה עלולות להיחתך בממשק Windows בעברית">⚠️ שים לב בעברית</span>` : "";
+      const win10Warn = (!state.isWin11 && (m.id.includes("windows-11") || m.id.includes("win11"))) ? `<span class="badge warn">מיועד ל-Win11</span>` : "";
 
       const mainBtn = !info
-        ? `<button class="btn-install" onclick="post('installMod',{id:'${m.id}'})">התקן והפעל</button>`
+        ? `<button class="btn-install" data-act="install" data-id="${esc(m.id)}">התקן והפעל</button>`
         : (!info.compiled || hasUpd)
-          ? `<button class="btn-update" onclick="post('installMod',{id:'${m.id}'})">${!info.compiled ? "קמפל והפעל" : `עדכן ל-${m.version}`}</button>`
-          : `<button class="btn-ghost" onclick="post('toggleMod',{id:'${m.id}',enabled:${!info.enabled}})">${info.enabled ? "כבה" : "הפעל"}</button>
-             <button class="btn-remove" onclick="post('removeMod',{id:'${m.id}'})">הסר</button>`;
+          ? `<button class="btn-update" data-act="install" data-id="${esc(m.id)}">${!info.compiled ? "קמפל והפעל" : `עדכן ל-${esc(m.version)}`}</button>`
+          : `<button class="btn-ghost" data-act="toggle" data-id="${esc(m.id)}" data-en="${!info.enabled}">${info.enabled ? "כבה" : "הפעל"}</button>
+             <button class="btn-remove" data-act="remove" data-id="${esc(m.id)}">הסר</button>`;
 
       return `
         <div class="card">
-          <div class="card-head"><div class="card-title">${m.name}</div>${badge}</div>
-          <div class="card-desc">${m.description_he || ""}</div>
-          <div class="card-meta"><span>${m.category} ${rtlWarn}</span><span>${(m.users || 0).toLocaleString()} משתמשים</span></div>
+          <div class="card-head"><div class="card-title">${esc(m.name)}</div>${badge}</div>
+          <div class="card-desc">${esc(m.description_he || "")}</div>
+          <div class="card-meta"><span>${esc(m.category)} ${rtlWarn} ${win10Warn}</span><span>${(m.users || 0).toLocaleString()} משתמשים</span></div>
           <div class="card-actions">
             ${mainBtn}
-            <button class="btn-ghost" onclick="openModModal('${m.id}','previews')">תצוגה</button>
-            <button class="btn-ghost" onclick="openModModal('${m.id}','settings')">הגדרות</button>
-            <button class="btn-ghost" onclick="post('exportModZip',{id:'${m.id}'})" title="ייצא מוד זה ל-ZIP להתקנה אופליין">ZIP</button>
+            <button class="btn-ghost" data-act="previews" data-id="${esc(m.id)}">תצוגה</button>
+            <button class="btn-ghost" data-act="settings" data-id="${esc(m.id)}">הגדרות</button>
+            <button class="btn-ghost" data-act="zip" data-id="${esc(m.id)}" title="ייצא מוד זה ל-ZIP להתקנה אופליין">ZIP</button>
           </div>
         </div>`;
-    }).join("")}</div>`;
+    }).join("")}</div>${moreHtml}`;
+
+    document.getElementById("mods-grid").onclick = (ev) => {
+      const btn = ev.target.closest("button[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act, id = btn.dataset.id;
+      if (act === "install") post("installMod", { id });
+      else if (act === "toggle") post("toggleMod", { id, enabled: btn.dataset.en === "true" });
+      else if (act === "remove") post("removeMod", { id });
+      else if (act === "previews") openModModal(id, "previews");
+      else if (act === "settings") openModModal(id, "settings");
+      else if (act === "zip") post("exportModZip", { id, includeSettings: activeTab === "installed" });
+    };
+
+    const moreBtn = document.getElementById("btn-show-more");
+    if (moreBtn) moreBtn.onclick = () => { pageLimit += 200; renderContent(); };
+    const allBtn = document.getElementById("btn-show-all");
+    if (allBtn) allBtn.onclick = () => { pageLimit = allFiltered.length; renderContent(); };
   }
 
   function render() {
@@ -454,13 +547,15 @@
     document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
     activeTab = b.dataset.tab;
+    pageLimit = 180;
     render();
   });
-  document.getElementById("search").oninput = renderContent;
+  document.getElementById("search").oninput = () => { pageLimit = 180; renderContent(); };
   document.getElementById("btn-refresh").onclick = () => post("syncCatalog");
   document.getElementById("btn-update-all").onclick = () => post("updateAll");
   document.getElementById("btn-open-wh").onclick = () => post("openWindhawk");
 
+  applyTheme();
   if (!isHost) {
     fetch("../../all-mods-he.json").then(r => r.json()).then(d => { state.mods = d.mods || []; render(); }).catch(() => render());
   } else {
