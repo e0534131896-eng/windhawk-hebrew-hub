@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T20:08:27Z",
+  "updatedAt": "2026-12-03T01:18:12Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -568,8 +568,8 @@
       "name": "Simple Wallpaper Switcher",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "עיין בתיקיות הטפטים שלך, צפה בתמונות ממוזערות בתצוגה מקדימה והחלף עם מעברים חלקים.",
-      "version": "0.1.3",
-      "users": 133,
+      "version": "0.3.0",
+      "users": 153,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/simple-wallpaper-switcher.wh.cpp"
@@ -598,11 +598,11 @@
     },
     {
       "id": "simple-window-switcher",
-      "name": "Simple Window Switcher",
+      "name": "WindowSwitcher++",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מחליף את ברירת המחדל Alt+Tab במחליף חלונות קל משקל בהשראת מחליף החלונות הפשוטים של ExplorerPatcher",
-      "version": "2.1",
-      "users": 987,
+      "version": "3.0",
+      "users": 988,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/simple-window-switcher.wh.cpp"
@@ -1965,8 +1965,8 @@
       "name": "Notepad Pro",
       "category": "דפדפנים ואפליקציות",
       "description_he": "אוסף של שינויים, כלים ושדרוגים שימושיים עבור Windows 11 Notepad",
-      "version": "1.1.0",
-      "users": 459,
+      "version": "1.2.0",
+      "users": 563,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/notepad-pro.wh.cpp"
@@ -2394,8 +2394,8 @@
       "name": "Remove Shortcut Arrow Icons",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מסיר סמלי חץ קיצור משולחן העבודה ומסייר הקבצים בצורה נקייה מהזיכרון.",
-      "version": "2.0.1",
-      "users": 668,
+      "version": "2.0.2",
+      "users": 711,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/remove-shortcut-arrows.wh.cpp"
@@ -3018,10 +3018,10 @@
     },
     {
       "id": "win81-start-screen-recreation",
-      "name": "Windows 8.1 Start Screen Recreation",
+      "name": "Windows 8/8.1 Start Screen Recreation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה יוצר מחדש את מסך ההתחלה של Windows 8.1 ב-Windows 10 ו-Windows 11",
-      "version": "1.3.0",
+      "version": "1.4.1",
       "users": 148,
       "recommended": false,
       "rtlWarning": false,
@@ -3516,8 +3516,8 @@
       "name": "WinUI Context Menu Animation",
       "category": "חלונות ועיצוב מערכת",
       "description_he": "מוסיף אנימציית החלקה מודרנית בסגנון WinUI לתפריטי Win32",
-      "version": "1.0.1",
-      "users": 31233,
+      "version": "1.0.2",
+      "users": 31469,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winui-context-menu-animation.wh.cpp"
@@ -3549,8 +3549,8 @@
       "name": "Win+V Panel Tweaks",
       "category": "כלים ושונות",
       "description_he": "שנה את גודל הלוח Win+V / Win+. חלונית אימוג'י, הסתר את הכרטיסיות שאינך משתמש בהן והצג רק פריטי לוח מוצמדים באמצעות כפתור או Win+Alt+V",
-      "version": "1.1.0",
-      "users": 676,
+      "version": "1.2.0",
+      "users": 690,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winv-panel-tweaks.wh.cpp"
@@ -3986,11 +3986,11 @@
     },
     {
       "id": "windhawk-topbar",
-      "name": "TopBar for Windows",
+      "name": "Top Bar for Windows",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "TopBar עובד עם Flyouts עבור Windows דרך Windhawk.",
-      "version": "1.4.3",
-      "users": 1639,
+      "version": "1.5.0",
+      "users": 1716,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/windhawk-topbar.wh.cpp"
@@ -4495,8 +4495,8 @@
       "name": "Taskbar Volume Percentage Indicator",
       "category": "שורת המשימות",
       "description_he": "התאמה אישית של מחוון עוצמת הקול של שורת המשימות של Windows 11 עם אחוז בזמן אמת, צבעים וסגנונות מותאמים אישית",
-      "version": "1.11.0",
-      "users": 678,
+      "version": "1.12.0",
+      "users": 703,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-volume-percentage.wh.cpp"
@@ -7102,8 +7102,8 @@
       "name": "Safe Device Volume Presets",
       "category": "שורת המשימות",
       "description_he": "מגדיר התקני השמעת שמע לעוצמת קול מוגדרת בכל פעם שהם מתחברים",
-      "version": "1.4.0",
-      "users": 52,
+      "version": "1.5.0",
+      "users": 55,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/audio-hardware-volume-preset.wh.cpp"
@@ -8488,8 +8488,8 @@
       "name": "Island Media Controls",
       "category": "מדיה וווידג'טים",
       "description_he": "פקדי מדיה קומפקטיים בסגנון Dynamic Island לשורת המשימות",
-      "version": "1.0.0",
-      "users": 36181,
+      "version": "1.0.15",
+      "users": 36446,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/island-media-controls.wh.cpp"

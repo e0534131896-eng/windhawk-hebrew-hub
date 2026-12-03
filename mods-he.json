@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T20:08:26Z",
+  "updatedAt": "2026-12-03T01:18:10Z",
   "totalMods": 70,
   "mods": [
     {
@@ -484,8 +484,8 @@
       "name": "WinUI Context Menu Animation",
       "category": "חלונות ועיצוב מערכת",
       "description_he": "מוסיף אנימציית החלקה מודרנית בסגנון WinUI לתפריטי Win32",
-      "version": "1.0.1",
-      "users": 31233,
+      "version": "1.0.2",
+      "users": 31469,
       "sourceUrl": "https://mods.windhawk.net/mods/winui-context-menu-animation.wh.cpp"
     },
     {
@@ -538,8 +538,8 @@
       "name": "Island Media Controls",
       "category": "מדיה וווידג'טים",
       "description_he": "פקדי מדיה קומפקטיים בסגנון Dynamic Island לשורת המשימות",
-      "version": "1.0.0",
-      "users": 36181,
+      "version": "1.0.15",
+      "users": 36446,
       "sourceUrl": "https://mods.windhawk.net/mods/island-media-controls.wh.cpp"
     },
     {
