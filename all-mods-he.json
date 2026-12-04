@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:18:12Z",
+  "updatedAt": "2026-12-04T03:43:12Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -95,8 +95,8 @@
       "name": "Smooth Desktop Icons Auto-Hide",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הסתר בצורה חלקה אוטומטית את סמלי שולחן העבודה של Windows עם אנימציית דהייה הניתנת להגדרה, לחיצה להצגה, לחיצה כפולה כדי להסתיר, חשיפת גרירה.",
-      "version": "0.14.2",
-      "users": 1248,
+      "version": "0.15.0",
+      "users": 1324,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/smooth-desktop-icons-auto-hide.wh.cpp"
@@ -1008,8 +1008,8 @@
       "name": "Taskbar Fade",
       "category": "שורת המשימות",
       "description_he": "מפחית את העומס החזותי על ידי עמעום אוטומטי או הסתרה של שורת המשימות כשהיא לא פעילה. אידיאלי עבור זרימות עבודה ממוקדות ומניעת צריבת OLED.",
-      "version": "2.2.0",
-      "users": 2162,
+      "version": "2.3.0",
+      "users": 2167,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-fade.wh.cpp"
@@ -1613,8 +1613,8 @@
       "name": "Paste Clipboard Content to Explorer",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הדבק טקסט ותמונות מהלוח כקבצים בסייר ובתיבת דו-שיח של קבצים",
-      "version": "2.0",
-      "users": 3677,
+      "version": "2.1",
+      "users": 3729,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/paste-clipboard-content-to-explorer.wh.cpp"
@@ -1668,8 +1668,8 @@
       "name": "1 Letter Language Indicator",
       "category": "שורת המשימות",
       "description_he": "מקצר את מחוון שפת שורת המשימות (\"ENG\", \"ENG (US)\") לאות אחת (\"E\")",
-      "version": "1.1",
-      "users": 48,
+      "version": "1.2",
+      "users": 55,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/one-letter-language-indicator.wh.cpp"
@@ -1811,8 +1811,8 @@
       "name": "No-Click Touchpad: Tap & Hold",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "הקש על פינה כדי ללחוץ לחיצה ימנית ולהחזיק שתי אצבעות כדי לגרור, עם טבעת סביב המצביע בזמן שהגרירה פועלת. למשטחי מגע שכבר לא לוחצים.",
-      "version": "1.1",
-      "users": 20,
+      "version": "1.2",
+      "users": 23,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/no-click-touchpad-tap-and-hold.wh.cpp"
@@ -1822,8 +1822,8 @@
       "name": "Nimbus Menu",
       "category": "שורת המשימות",
       "description_he": "מחליף את שורת המשימות של Windows במעגן קל ותפריט התחל משלו (גם במקש Windows): זכוכית מעושנת, זום דמוי macOS, תצוגה מקדימה של חלון חי, פס אחד לכל צג, חיפוש קבצים עם הכל",
-      "version": "2.0.0",
-      "users": 220,
+      "version": "2.1.0",
+      "users": 315,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/nimbus-menu.wh.cpp"
@@ -2944,8 +2944,8 @@
       "name": "Windows 7 Classic AutoPlay Dialog Restorer",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה משחזר את תיבת הדו-שיח הקלאסית של Windows 7 AutoPlay עבור כוננים נשלפים ומדיה אופטית",
-      "version": "1.1.0",
-      "users": 327,
+      "version": "1.2.0",
+      "users": 335,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win7-classic-autoplay-restorer.wh.cpp"
@@ -7157,8 +7157,8 @@
       "name": "Better Volume Mixer",
       "category": "שורת המשימות",
       "description_he": "מערבל נפח הניתן להתאמה אישית עבור נפח מאסטר ולכל אפליקציה, ישירות ממגש המערכת",
-      "version": "1.6.6",
-      "users": 4385,
+      "version": "1.6.8",
+      "users": 4590,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/better-volume-mixer.wh.cpp"
@@ -9005,8 +9005,8 @@
       "name": "Hide Taskbar Tooltips",
       "category": "שורת המשימות",
       "description_he": "מדכא טיפים לריחוף מקורי של Windows 11 XAML בסייר, עם סינון אזורים סלקטיבי וכוונון השהיית ריחוף אופציונלי.",
-      "version": "1.4.0",
-      "users": 266,
+      "version": "1.4.1",
+      "users": 278,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/hide-taskbar-tooltips.wh.cpp"
@@ -9401,8 +9401,8 @@
       "name": "Mac Island & Dock",
       "category": "מדיה וווידג'טים",
       "description_he": "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
-      "version": "3.4.0",
-      "users": 31001,
+      "version": "3.4.1",
+      "users": 33279,
       "recommended": true,
       "rtlWarning": true,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"
@@ -9610,8 +9610,8 @@
       "name": "Micrographics Taskbar Clock",
       "category": "שורת המשימות",
       "description_he": "מחליף את שעון שורת המשימות של Windows 11 בשעון בסגנון Nothing OS 5 \"Micrographics\": תגי גלולה, סמן חסימה וקו מזג אוויר",
-      "version": "1.0",
-      "users": 1284,
+      "version": "1.1",
+      "users": 1581,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/micrographics-taskbar-clock.wh.cpp"
@@ -10292,8 +10292,8 @@
       "name": "Explorer Extras",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "תוספות לסייר הקבצים, מתג אחד לכל תכונה: עמודות (עמודות מילר), חלונית פרטים ותצוגה מקדימה (PDF, טקסט, Markdown, תמונות, וידאו, סאונד), ותוויות צבע (תגיות) בקבצים ובתיקיות.",
-      "version": "1.0.22",
-      "users": 187,
+      "version": "1.0.24",
+      "users": 327,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-extras.wh.cpp"
@@ -11018,8 +11018,8 @@
       "name": "File Operation Styler",
       "category": "סייר הקבצים",
       "description_he": "מעצב ומשדרג את חלון העתקת/העברת הקבצים",
-      "version": "1.4.0",
-      "users": 20706,
+      "version": "1.5.0",
+      "users": 21245,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/file-operation-styler.wh.cpp"

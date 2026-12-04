@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:18:10Z",
+  "updatedAt": "2026-12-04T03:43:10Z",
   "totalMods": 70,
   "mods": [
     {
@@ -367,8 +367,8 @@
       "name": "File Operation Styler",
       "category": "סייר הקבצים",
       "description_he": "מעצב ומשדרג את חלון העתקת/העברת הקבצים",
-      "version": "1.4.0",
-      "users": 20706,
+      "version": "1.5.0",
+      "users": 21245,
       "sourceUrl": "https://mods.windhawk.net/mods/file-operation-styler.wh.cpp"
     },
     {
@@ -556,8 +556,8 @@
       "name": "Mac Island & Dock",
       "category": "מדיה וווידג'טים",
       "description_he": "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
-      "version": "3.4.0",
-      "users": 31001,
+      "version": "3.4.1",
+      "users": 33279,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"
     },
     {
