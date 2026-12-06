@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:20:14Z",
+  "updatedAt": "2026-12-06T11:09:30Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -832,7 +832,7 @@
       "name": "Taskbar Clock to Left",
       "category": "שורת המשימות",
       "description_he": "הזז את כפתור השעון/התראה המקורי של Windows 11 שמאלה מבלי לשנות את יישומי שורת המשימות המרכזיים",
-      "version": "2.3.19",
+      "version": "2.3.20",
       "users": 222,
       "recommended": false,
       "rtlWarning": false,
@@ -4253,8 +4253,8 @@
       "name": "Taskbar Thumbnail Stats",
       "category": "שורת המשימות",
       "description_he": "מציג זיכרון RAM, מעבד וגרסה של התוכנית בתמונות הממוזערות של שורת המשימות של Windows 11",
-      "version": "1.9",
-      "users": 770,
+      "version": "1.9.1",
+      "users": 802,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-thumbnail-stats.wh.cpp"
@@ -9676,8 +9676,8 @@
       "name": "MacOS Style Dock",
       "category": "שורת המשימות",
       "description_he": "הופך את שורת המשימות של Windows 11 למעגן בסגנון macOS עם סמלים מגדילים",
-      "version": "1.2.0",
-      "users": 5527,
+      "version": "1.2.7",
+      "users": 6222,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/macos-style-dock.wh.cpp"
@@ -9929,8 +9929,8 @@
       "name": "Explorer Tab Router",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "השתמש מחדש והפעל בלשוניות תיקיית Explorer, שמור את בחירת הקבצים וחלונות חדשים מפורשים",
-      "version": "1.1.4",
-      "users": 151,
+      "version": "1.1.5",
+      "users": 160,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-tab-router.wh.cpp"
