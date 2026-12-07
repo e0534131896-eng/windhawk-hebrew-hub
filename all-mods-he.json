@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:09:30Z",
+  "updatedAt": "2026-12-07T12:22:27Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -51,8 +51,8 @@
       "name": "Spotlight Launcher",
       "category": "כלים ושונות",
       "description_he": "משגר יישומים. Alt+Space פותח סרגל חיפוש צף שמוצא את התוכניות שלך באופן מיידי.",
-      "version": "1.3.0",
-      "users": 2392,
+      "version": "1.3.1",
+      "users": 2919,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/spotlight-launcher.wh.cpp"
@@ -3128,11 +3128,11 @@
     },
     {
       "id": "win32-ui-modernizer",
-      "name": "Win32 UI Modernizer",
+      "name": "Win32 Modernizer",
       "category": "כלים ושונות",
       "description_he": "מודרניזציה של רכיבי ממשק משתמש Win32 מדור קודם",
-      "version": "1.0.4",
-      "users": 4025,
+      "version": "1.0.5",
+      "users": 4166,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win32-ui-modernizer.wh.cpp"
@@ -3549,8 +3549,8 @@
       "name": "Win+V Panel Tweaks",
       "category": "כלים ושונות",
       "description_he": "שנה את גודל הלוח Win+V / Win+. חלונית אימוג'י, הסתר את הכרטיסיות שאינך משתמש בהן והצג רק פריטי לוח מוצמדים באמצעות כפתור או Win+Alt+V",
-      "version": "1.2.0",
-      "users": 690,
+      "version": "1.3.0",
+      "users": 730,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winv-panel-tweaks.wh.cpp"
@@ -7531,8 +7531,8 @@
       "name": "AltTabs - Browser Tab Switcher HUD",
       "category": "דפדפנים ואפליקציות",
       "description_he": "הקש Alt+Q ב-Chrome, Edge או Brave כדי לחפש בכרטיסיות הפתוחות של החלון ולעבור לאחת באמצעות המקלדת",
-      "version": "1.3.0",
-      "users": 38,
+      "version": "1.4.0",
+      "users": 37,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/alttabs.wh.cpp"
@@ -8972,8 +8972,8 @@
       "name": "Hide Taskbar Only on Desktop",
       "category": "שורת המשימות",
       "description_he": "מסתיר את שורת המשימות שנבחרה כאשר התצוגות שלהן הן לשולחן העבודה בלבד או במסך מלא שזוהה",
-      "version": "8.5.0",
-      "users": 272,
+      "version": "8.5.1",
+      "users": 269,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/hide-taskbar-only-on-desktop.wh.cpp"
@@ -9467,8 +9467,8 @@
       "name": "Mac OS 27 Finder Bar",
       "category": "שורת המשימות",
       "description_he": "שורת תפריטים בסגנון macOS 27 עבור Windows 11: תפריטי אפליקציות גלובליים, מצב מערכת, מרכז בקרה, שעון וזכוכית חיה",
-      "version": "1.1.1",
-      "users": 2127,
+      "version": "1.2.0",
+      "users": 3001,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-os-27-finder-bar.wh.cpp"
