@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:22:26Z",
+  "updatedAt": "2026-12-08T13:48:28Z",
   "totalMods": 70,
   "mods": [
     {
@@ -421,8 +421,8 @@
       "name": "MacOS Minimize Animation",
       "category": "חלונות ועיצוב מערכת",
       "description_he": "אנימציית מזעור ופתיחה בסגנון Genie של macOS",
-      "version": "3.2.2",
-      "users": 105415,
+      "version": "3.3.0",
+      "users": 108664,
       "sourceUrl": "https://mods.windhawk.net/mods/macos-minimize-animation.wh.cpp"
     },
     {
@@ -547,8 +547,8 @@
       "name": "Taskbar Fluent Media Player",
       "category": "מדיה וווידג'טים",
       "description_he": "נגן מדיה מובנה בשורת המשימות בעיצוב Fluent עם תמונת אלבום ואקולייזר",
-      "version": "1.7.0",
-      "users": 34272,
+      "version": "1.7.1",
+      "users": 34717,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-fluent-media-player.wh.cpp"
     },
     {
