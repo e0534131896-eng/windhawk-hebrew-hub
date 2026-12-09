@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:48:28Z",
+  "updatedAt": "2026-12-09T15:43:57Z",
   "totalMods": 70,
   "mods": [
     {
@@ -304,8 +304,8 @@
       "name": "Lock Screen Clock Styler",
       "category": "תפריט התחלה והתראות",
       "description_he": "עיצוב השעון, התאריך והווידג'טים במסך הנעילה",
-      "version": "3.0.0",
-      "users": 14831,
+      "version": "3.1.0",
+      "users": 18443,
       "sourceUrl": "https://mods.windhawk.net/mods/lock-screen-clock-styler.wh.cpp"
     },
     {

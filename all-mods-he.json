@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:48:30Z",
+  "updatedAt": "2026-12-09T15:43:58Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -590,8 +590,8 @@
       "name": "Siri Plus Launchpad",
       "category": "תפריט התחלה והתראות",
       "description_he": "מחליף את תפריט התחל במפעיל בסגנון macOS 27 Siri: שורת חיפוש עם קטגוריות, כרטיסיות אפליקציות, קבצים, לוח, פעולות וזכוכית חיה",
-      "version": "2.0.0",
-      "users": 2733,
+      "version": "2.0.1",
+      "users": 2885,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/siri-plus-launchpad.wh.cpp"
@@ -1965,8 +1965,8 @@
       "name": "Notepad Pro",
       "category": "דפדפנים ואפליקציות",
       "description_he": "אוסף של שינויים, כלים ושדרוגים שימושיים עבור Windows 11 Notepad",
-      "version": "1.3.0",
-      "users": 716,
+      "version": "1.4.0",
+      "users": 796,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/notepad-pro.wh.cpp"
@@ -2196,8 +2196,8 @@
       "name": "Sharp Taskbar Icons After Remote Desktop or Resolution Change",
       "category": "שורת המשימות",
       "description_he": "מעבד מחדש את סמלי הלחצנים במגש ובשורת המשימות לאחר הפעלת שולחן עבודה מרוחק בקנה מידה שונה, או לאחר שתוכנית משנה את רזולוציית המסך ומשחזרת אותה, כך שהם לא יישארו מטושטשים",
-      "version": "1.1",
-      "users": 58,
+      "version": "1.1.1",
+      "users": 89,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/rdp-icon-refresh.wh.cpp"
@@ -2394,8 +2394,8 @@
       "name": "Remove Shortcut Arrow Icons",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מסיר סמלי חץ קיצור משולחן העבודה ומסייר הקבצים בצורה נקייה מהזיכרון.",
-      "version": "2.0.2",
-      "users": 711,
+      "version": "2.1.0",
+      "users": 872,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/remove-shortcut-arrows.wh.cpp"
@@ -3956,8 +3956,8 @@
       "name": "Mawaqit Prayer Clock",
       "category": "שורת המשימות",
       "description_he": "שעון תפילה Mawaqit עם ספירה לאחור בזמן אמת, תמיכה בשורת המשימות מרובת צגים, חלון קופץ של לוח זמנים לתפילה ונושאים הניתנים להתאמה אישית.",
-      "version": "0.8.0",
-      "users": 114,
+      "version": "0.9.0",
+      "users": 118,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/windhawk-mawaqit.wh.cpp"
@@ -5210,8 +5210,8 @@
       "name": "VLC Discord Rich Presence",
       "category": "דפדפנים ואפליקציות",
       "description_he": "מציג את המדיה המושמעת כעת ב-Discord - עם אמנות שער, תגי איכות וכפתור חיפוש.",
-      "version": "1.2.0",
-      "users": 1393,
+      "version": "2.0.0",
+      "users": 1399,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/vlc-discord-rpc.wh.cpp"
@@ -5419,8 +5419,8 @@
       "name": "Tray Overflow List",
       "category": "שורת המשימות",
       "description_he": "סמלי מגש מוסתרים ברשימה עם שמות יישומים",
-      "version": "0.1.8.8",
-      "users": 1140,
+      "version": "0.2.0",
+      "users": 1161,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/tray-overflow-list.wh.cpp"
@@ -5485,8 +5485,8 @@
       "name": "Tray Ghost Icon Cleaner",
       "category": "שורת המשימות",
       "description_he": "מסיר שאריות של סמלי מגש של תוכניות שקרסו או נהרגו ברגע שהן יוצאות. עבור Windows 10 וגירסאות ישנות יותר של Windows 11; Windows 11 החדש יותר כבר עושה זאת בעצמו",
-      "version": "1.0",
-      "users": 88,
+      "version": "1.0.1",
+      "users": 104,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/tray-ghost-cleaner.wh.cpp"
@@ -7531,8 +7531,8 @@
       "name": "AltTabs - Browser Tab Switcher HUD",
       "category": "דפדפנים ואפליקציות",
       "description_he": "הקש Alt+Q ב-Chrome, Edge או Brave כדי לחפש בכרטיסיות הפתוחות של החלון ולעבור לאחת באמצעות המקלדת",
-      "version": "1.4.0",
-      "users": 37,
+      "version": "1.5.0",
+      "users": 40,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/alttabs.wh.cpp"
@@ -8059,8 +8059,8 @@
       "name": "Change More Fonts",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "השתמש בגופן מותקן עבור טקסט של Windows 11 בסייר, התחל, הגדרות ומשטחי מעטפת אחרים.",
-      "version": "1.1.0",
-      "users": 826,
+      "version": "1.2.0",
+      "users": 1297,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/change-more-fonts.wh.cpp"
@@ -9522,8 +9522,8 @@
       "name": "Lock Screen Clock Styler",
       "category": "תפריט התחלה והתראות",
       "description_he": "עיצוב השעון, התאריך והווידג'טים במסך הנעילה",
-      "version": "3.0.0",
-      "users": 14831,
+      "version": "3.1.0",
+      "users": 18443,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/lock-screen-clock-styler.wh.cpp"
@@ -9896,8 +9896,8 @@
       "name": "Explorer Item Pins",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הצמד קבצים ותיקיות בתוך תיקיית האב שלהם בסייר הקבצים",
-      "version": "1.1.7",
-      "users": 171,
+      "version": "1.3.25",
+      "users": 195,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-item-pins.wh.cpp"
