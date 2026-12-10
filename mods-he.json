@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:43:57Z",
+  "updatedAt": "2026-12-10T17:28:50Z",
   "totalMods": 70,
   "mods": [
     {
@@ -70,8 +70,8 @@
       "name": "Multirow taskbar for Windows 11",
       "category": "שורת המשימות - עיצוב",
       "description_he": "פורס את סמלי שורת המשימות על פני מספר שורות",
-      "version": "1.2.1",
-      "users": 6979,
+      "version": "1.3",
+      "users": 7103,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-multirow.wh.cpp"
     },
     {

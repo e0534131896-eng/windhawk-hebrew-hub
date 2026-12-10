@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:43:58Z",
+  "updatedAt": "2026-12-10T17:28:51Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -1338,8 +1338,8 @@
       "name": "Taskbar Audio Flipper",
       "category": "שורת המשימות",
       "description_he": "ווידג'ט של שורת המשימות שעובר בין הרמקולים, האוזניות והמיקרופונים שלך בלחיצה, ומפעיל ומכבה מצלמת אינטרנט",
-      "version": "1.6.0",
-      "users": 180,
+      "version": "1.7.0",
+      "users": 205,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-audio-flipper.wh.cpp"
@@ -3483,8 +3483,8 @@
       "name": "WinTips OSD",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מציג OSD צף בסגנון Win11 עבור Caps/Num/Scroll Lock, הוספה והעתק/הדבק/גזור",
-      "version": "1.6.2",
-      "users": 741,
+      "version": "1.7.0",
+      "users": 783,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/wintips-osd.wh.cpp"
@@ -4286,8 +4286,8 @@
       "name": "Taskbar Snipper",
       "category": "שורת המשימות",
       "description_he": "Print Screen, או כפתור בשורת המשימות, בוחר חלק מהמסך לסימון והעתקה או שמירה; Win+Shift+R מקליט אותו כסרטון כדי לחתוך ולהעתיק או לשמור",
-      "version": "1.4.0",
-      "users": 161,
+      "version": "1.5.0",
+      "users": 163,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-snipper.wh.cpp"
@@ -4539,8 +4539,8 @@
       "name": "Taskbar Mini Folders",
       "category": "שורת המשימות",
       "description_he": "מוסיף מיני תיקיות עם תצוגה מקדימה של סמל 2x2 לשורת המשימות של Windows 11. לחץ על אחד כדי לפתוח חלונית עם כל האפליקציות, הקבצים וקיצורי הדרך שלה.",
-      "version": "1.2.0",
-      "users": 64,
+      "version": "1.2.1",
+      "users": 85,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-mini-folders.wh.cpp"
@@ -4605,8 +4605,8 @@
       "name": "Multirow taskbar for Windows 11",
       "category": "שורת המשימות - עיצוב",
       "description_he": "פורס את סמלי שורת המשימות על פני מספר שורות",
-      "version": "1.2.1",
-      "users": 6979,
+      "version": "1.3",
+      "users": 7103,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-multirow.wh.cpp"
@@ -4737,8 +4737,8 @@
       "name": "Taskbar RDP Launcher",
       "category": "שורת המשימות",
       "description_he": "ווידג'ט של שורת המשימות שמתחיל שולחן עבודה מרוחק במסך מלא במספר התצוגות שתבחר",
-      "version": "1.5.1",
-      "users": 23,
+      "version": "1.6.0",
+      "users": 21,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-rdp-launcher.wh.cpp"
