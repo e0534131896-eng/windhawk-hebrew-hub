@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:28:51Z",
+  "updatedAt": "2026-12-11T18:52:16Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -128,8 +128,8 @@
       "name": "Smooth Scroll for Win32",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוסיף גלילה חלקה עם פיזיקת קפיץ ליישומי Win32 מדור קודם",
-      "version": "1.0.5",
-      "users": 7188,
+      "version": "1.0.6",
+      "users": 7892,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/smooth-scroll-win32.wh.cpp"
@@ -513,8 +513,8 @@
       "name": "Rounded Selection Rectangle",
       "category": "כלים ושונות",
       "description_he": "מלבני בחירה מעוגלים עם דהייה עדינה",
-      "version": "1.0",
-      "users": 1452,
+      "version": "1.0.1",
+      "users": 1726,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/rounded-selection-rectangle.wh.cpp"
@@ -788,8 +788,8 @@
       "name": "Taskbar Start Button Centered Origin",
       "category": "שורת המשימות",
       "description_he": "מצמיד את כפתור התחל למרכז המסך האמיתי ומפצל את כפתורי שורת המשימות של האפליקציה לשתי קבוצות שמאגדות אותו באיזה צד של המסך נמצא כל חלון (Windows 11 בלבד; לא תואם עם \"לחצן התחל תמיד בצד שמאל\")",
-      "version": "1.0.0",
-      "users": 91,
+      "version": "1.0.1",
+      "users": 107,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-centered-start-split-icons.wh.cpp"
@@ -3043,8 +3043,8 @@
       "name": "Windows 7 Window Animations Restorer",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה משחזר את האנימציות של Windows 7 Aero למזער, שחזור וסגירה ב-Windows 10 ו-Windows 11",
-      "version": "1.0.0",
-      "users": 1054,
+      "version": "1.1.0",
+      "users": 1104,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win7-window-animations-restorer.wh.cpp"
@@ -3131,8 +3131,8 @@
       "name": "Win32 Modernizer",
       "category": "כלים ושונות",
       "description_he": "מודרניזציה של רכיבי ממשק משתמש Win32 מדור קודם",
-      "version": "1.0.5",
-      "users": 4166,
+      "version": "1.0.5.1",
+      "users": 4436,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win32-ui-modernizer.wh.cpp"
@@ -3516,8 +3516,8 @@
       "name": "WinUI Context Menu Animation",
       "category": "חלונות ועיצוב מערכת",
       "description_he": "מוסיף אנימציית החלקה מודרנית בסגנון WinUI לתפריטי Win32",
-      "version": "1.0.2",
-      "users": 31469,
+      "version": "1.0.2.1",
+      "users": 31140,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winui-context-menu-animation.wh.cpp"
@@ -4616,8 +4616,8 @@
       "name": "Taskbar Live HUD",
       "category": "שורת המשימות",
       "description_he": "ווידג'ט קומפקטי לניטור מערכת עבור שורת המשימות: CPU, RAM, GPU, טמפרטורות, מהירות דיסק, מהירות רשת, פינג אופציונלי וגוזם סט עובד",
-      "version": "1.2.3",
-      "users": 447,
+      "version": "1.2.4",
+      "users": 639,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-live-hud-radar.wh.cpp"
@@ -5672,8 +5672,8 @@
       "name": "Control Panel in Modern File Explorer",
       "category": "שורת המשימות",
       "description_he": "פותח את לוח הבקרה בסייר הקבצים המודרני של Windows 11 ומקבץ אותו עם סייר בשורת המשימות",
-      "version": "1.0",
-      "users": 956,
+      "version": "1.0.1",
+      "users": 979,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/control-panel-in-modern-file-explorer.wh.cpp"
@@ -7245,8 +7245,8 @@
       "name": "AutoScroll Win32",
       "category": "דפדפנים ואפליקציות",
       "description_he": "מאפשר גלילה אוטומטית של עכבר אמצעי בסגנון דפדפן ביישומי Win32. תואם ל-Smooth Scroll Win32.",
-      "version": "1.0.2",
-      "users": 586,
+      "version": "1.0.3",
+      "users": 590,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/autoscroll-win32.wh.cpp"
@@ -8048,8 +8048,8 @@
       "name": "Center New Windows",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "פותח את כל החלונות החדשים במרכז המסך, כולל אפליקציות UWP ו-WinUI",
-      "version": "1.0.1",
-      "users": 4118,
+      "version": "1.0.1.1",
+      "users": 4243,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/center-new-windows.wh.cpp"
@@ -9060,8 +9060,8 @@
       "name": "Monitor Rounded Edges",
       "category": "דפדפנים ואפליקציות",
       "description_he": "מחיל פינות מעוגלות חלקות ומוגנות על כל המסכים באמצעות Direct2D. תומך בסגנונות מעגליים וסגנונות (סופראליפסה), עם גבול מבטא פנימי אופציונלי ומודעות למסך מלא.",
-      "version": "1.0",
-      "users": 3589,
+      "version": "1.0.1",
+      "users": 3750,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/monitor-rounded-edges.wh.cpp"
@@ -9302,8 +9302,8 @@
       "name": "MultiWM Companion",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "פותח חלונות חדשים ישירות בחריץ MultiWM ייתן להם, כך שהם לא יופיעו במקום אחר קודם וקופצו.",
-      "version": "0.4.0",
-      "users": 23,
+      "version": "0.5.1",
+      "users": 39,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/multiwm-companion.wh.cpp"
@@ -9357,8 +9357,8 @@
       "name": "MultiWM",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מנהל חלונות קל משקל ודל קורטיזול עם פריסות אמיתיות לכל וירטואלי-שולחן עבודה.",
-      "version": "1.17.0",
-      "users": 117,
+      "version": "1.18.2",
+      "users": 119,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/multiwm.wh.cpp"
@@ -9863,8 +9863,8 @@
       "name": "Explorer Glyphs Colorizer",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "התאם אישית את הפרטים הכחולים של הגליפים של סייר הקבצים מבלי לשנות את הקבצים המקוריים",
-      "version": "1.0",
-      "users": 1047,
+      "version": "1.0.1",
+      "users": 1131,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-glyphs-colorizer.wh.cpp"
@@ -9874,8 +9874,8 @@
       "name": "Devices and drives in Explorer Home",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מוסיף קטע WinUI מקורי עבור התקנים וכוננים לאחר גישה מהירה בדף הבית של סייר הקבצים של Windows 11.",
-      "version": "1.0.1",
-      "users": 203,
+      "version": "1.0.1.1",
+      "users": 310,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-home-devices.wh.cpp"
@@ -10985,8 +10985,8 @@
       "name": "File Explorer WinUI-Like Content Animation",
       "category": "סייר הקבצים",
       "description_he": "מוסיף אנימציות מעבר חלקות בסייר הקבצים",
-      "version": "1.0.3",
-      "users": 30910,
+      "version": "1.0.4",
+      "users": 31526,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/file-explorer-content-animation.wh.cpp"

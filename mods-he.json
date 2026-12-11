@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:28:50Z",
+  "updatedAt": "2026-12-11T18:52:15Z",
   "totalMods": 70,
   "mods": [
     {
@@ -358,8 +358,8 @@
       "name": "File Explorer WinUI-Like Content Animation",
       "category": "סייר הקבצים",
       "description_he": "מוסיף אנימציות מעבר חלקות בסייר הקבצים",
-      "version": "1.0.3",
-      "users": 30910,
+      "version": "1.0.4",
+      "users": 31526,
       "sourceUrl": "https://mods.windhawk.net/mods/file-explorer-content-animation.wh.cpp"
     },
     {
@@ -484,8 +484,8 @@
       "name": "WinUI Context Menu Animation",
       "category": "חלונות ועיצוב מערכת",
       "description_he": "מוסיף אנימציית החלקה מודרנית בסגנון WinUI לתפריטי Win32",
-      "version": "1.0.2",
-      "users": 31469,
+      "version": "1.0.2.1",
+      "users": 31140,
       "sourceUrl": "https://mods.windhawk.net/mods/winui-context-menu-animation.wh.cpp"
     },
     {
