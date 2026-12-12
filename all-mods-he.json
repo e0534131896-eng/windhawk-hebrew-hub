@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T18:52:16Z",
+  "updatedAt": "2026-12-12T17:32:00Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -1063,8 +1063,8 @@
       "name": "Task View Customizer",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "התאם אישית את תצוגת המשימות של Windows 11 עם פריסות לשולחן העבודה בלבד, חומרי רקע, צבעי ערכת נושא, הדגשות, הנפשות, החלפת ריחוף ופקדי לחצנים חדשים בשולחן העבודה",
-      "version": "1.0.0",
-      "users": 238,
+      "version": "1.0.1",
+      "users": 277,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/task-view-customizer.wh.cpp"
@@ -1657,8 +1657,8 @@
       "name": "Outlook Refined",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "עיצוב מחדש של Outlook חדש: קבוצות מועדפות, לחצני חיבור לכל חשבון, צבעי תיקיות, חלונית תיקיות הניתנת לשינוי גודל, סדר יום עם רשת חודש, תיבת הדואר הנכנס האחר תחת ממוקד, לוח שנה וחלונית קריאה מסודרים יותר ופריסה להדפסה",
-      "version": "0.7.0",
-      "users": 62,
+      "version": "0.9.1",
+      "users": 65,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/outlook-refined.wh.cpp"
@@ -3007,11 +3007,11 @@
     },
     {
       "id": "win81-taskbar-recreation",
-      "name": "Windows 7/8/8.1 Taskbar Recreation",
+      "name": "Windows 7/8/8.1/10 Taskbar Recreation",
       "category": "שורת המשימות",
       "description_he": "מוד זה יוצר מחדש שורת משימות בהשראת Windows 7/8/8.1 ב-Windows 10 ו-Windows 11",
-      "version": "1.1.0",
-      "users": 163,
+      "version": "1.3.0",
+      "users": 281,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win81-taskbar-recreation.wh.cpp"
@@ -6453,8 +6453,8 @@
       "name": "DynamicDock",
       "category": "שורת המשימות",
       "description_he": "עבור צגים רחבים במיוחד: הכריח את שורת המשימות לעקוב אחר העכבר שלך כאשר הוא נוגע בקצה והסמלים שלך ירוכזו על העכבר שלך. עובד עם ברירת מחדל ושורות משימות עם מודדים.",
-      "version": "1.0.1",
-      "users": 95,
+      "version": "1.0.2",
+      "users": 96,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/dynamicdock.wh.cpp"
@@ -9148,8 +9148,8 @@
       "name": "Minimize to tray",
       "category": "שורת המשימות",
       "description_he": "לחץ באמצעות לחצן העכבר הימני על לחצן המזעור של חלון כדי להסתיר אותו במגש המערכת.",
-      "version": "1.1.1",
-      "users": 847,
+      "version": "1.2.1",
+      "users": 889,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/minimize-to-tray.wh.cpp"
@@ -9401,8 +9401,8 @@
       "name": "Mac Island & Dock",
       "category": "מדיה וווידג'טים",
       "description_he": "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
-      "version": "3.4.1",
-      "users": 33279,
+      "version": "3.5.0",
+      "users": 37693,
       "recommended": true,
       "rtlWarning": true,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"

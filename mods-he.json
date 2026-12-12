@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T18:52:15Z",
+  "updatedAt": "2026-12-12T17:31:59Z",
   "totalMods": 70,
   "mods": [
     {
@@ -556,8 +556,8 @@
       "name": "Mac Island & Dock",
       "category": "מדיה וווידג'טים",
       "description_he": "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
-      "version": "3.4.1",
-      "users": 33279,
+      "version": "3.5.0",
+      "users": 37693,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"
     },
     {
