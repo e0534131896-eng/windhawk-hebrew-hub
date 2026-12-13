@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T17:31:59Z",
+  "updatedAt": "2026-12-13T16:51:40Z",
   "totalMods": 70,
   "mods": [
     {
@@ -70,8 +70,8 @@
       "name": "Multirow taskbar for Windows 11",
       "category": "שורת המשימות - עיצוב",
       "description_he": "פורס את סמלי שורת המשימות על פני מספר שורות",
-      "version": "1.3",
-      "users": 7103,
+      "version": "1.3.1",
+      "users": 7171,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-multirow.wh.cpp"
     },
     {
@@ -106,8 +106,8 @@
       "name": "Start button always on the left",
       "category": "שורת המשימות - עיצוב",
       "description_he": "מצמיד את כפתור התחל לצד שמאל/התחלה גם כשהסמלים ממורכזים",
-      "version": "1.3.4",
-      "users": 19013,
+      "version": "1.3.5",
+      "users": 19111,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-start-button-position.wh.cpp"
     },
     {
@@ -205,8 +205,8 @@
       "name": "Disable grouping on the taskbar",
       "category": "שורת המשימות - שליטה",
       "description_he": "מבטל קיבוץ חלונות ויוצר כפתור נפרד לכל חלון פתוח",
-      "version": "1.3.12",
-      "users": 31374,
+      "version": "1.3.13",
+      "users": 31922,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-grouping.wh.cpp"
     },
     {
@@ -259,8 +259,8 @@
       "name": "Start Menu Size",
       "category": "תפריט התחלה והתראות",
       "description_he": "קביעת רוחב וגובה מותאמים אישית לתפריט ההתחלה ולחיפוש",
-      "version": "1.1",
-      "users": 35867,
+      "version": "1.2",
+      "users": 36228,
       "sourceUrl": "https://mods.windhawk.net/mods/start-menu-size.wh.cpp"
     },
     {
@@ -295,8 +295,8 @@
       "name": "Customize Windows notifications placement",
       "category": "תפריט התחלה והתראות",
       "description_he": "מעביר את חלונות ההתראות לפינה אחרת במסך או למסך משני",
-      "version": "1.2.4",
-      "users": 18017,
+      "version": "1.3",
+      "users": 18151,
       "sourceUrl": "https://mods.windhawk.net/mods/notifications-placement.wh.cpp"
     },
     {
