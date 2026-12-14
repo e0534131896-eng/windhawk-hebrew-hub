@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:51:41Z",
+  "updatedAt": "2026-12-14T18:11:29Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -95,8 +95,8 @@
       "name": "Smooth Desktop Icons Auto-Hide",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הסתר בצורה חלקה אוטומטית את סמלי שולחן העבודה של Windows עם אנימציית דהייה הניתנת להגדרה, לחיצה להצגה, לחיצה כפולה כדי להסתיר, חשיפת גרירה.",
-      "version": "0.15.0",
-      "users": 1324,
+      "version": "0.16.0",
+      "users": 1586,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/smooth-desktop-icons-auto-hide.wh.cpp"
@@ -601,8 +601,8 @@
       "name": "WindowSwitcher++",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מחליף את ברירת המחדל Alt+Tab במחליף חלונות קל משקל בהשראת מחליף החלונות הפשוטים של ExplorerPatcher",
-      "version": "3.0",
-      "users": 988,
+      "version": "3.1",
+      "users": 1243,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/simple-window-switcher.wh.cpp"
@@ -1206,8 +1206,8 @@
       "name": "System Tray BreakTimer",
       "category": "שורת המשימות",
       "description_he": "ספירה לאחור להפסקות חלונות באזור ההודעות עם טיימר הפסקה עגול ופעמוני רוח אופציונליים.",
-      "version": "0.1.8",
-      "users": 8,
+      "version": "0.2.3",
+      "users": 12,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/system-tray-breaktimer.wh.cpp"
@@ -1965,8 +1965,8 @@
       "name": "Notepad Pro",
       "category": "דפדפנים ואפליקציות",
       "description_he": "אוסף של שינויים, כלים ושדרוגים שימושיים עבור Windows 11 Notepad",
-      "version": "1.5.0",
-      "users": 864,
+      "version": "1.5.1",
+      "users": 882,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/notepad-pro.wh.cpp"
@@ -2922,8 +2922,8 @@
       "name": "Windows 7 Desktop Widgets",
       "category": "שורת המשימות",
       "description_he": "גאדג'טים למחשב שולחני של Windows 7 שעון, לוח שנה ומד מעבד אותנטיים. כולל 8 סקינים קלאסיים של שעון וקטור, לוח שנה הניתן להרחבה, מדי CPU/RAM כפולים בזמן אמת ותמיכה מלאה בריבוי צגים.",
-      "version": "1.1.0",
-      "users": 259,
+      "version": "1.2.0",
+      "users": 332,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win7-desktop-widgets.wh.cpp"
@@ -3010,8 +3010,8 @@
       "name": "Windows 7/8/8.1/10 Taskbar Recreation",
       "category": "שורת המשימות",
       "description_he": "מוד זה יוצר מחדש שורת משימות בהשראת Windows 7/8/8.1 ב-Windows 10 ו-Windows 11",
-      "version": "1.3.0",
-      "users": 281,
+      "version": "1.4.0",
+      "users": 328,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win81-taskbar-recreation.wh.cpp"
@@ -6717,8 +6717,8 @@
       "name": "JonaOS Draggable Desktop Widgets",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "ווידג'טים אינטראקטיביים לשולחן העבודה עם קיצורי דרך להגדרות מהירות של Wi-Fi, Hotspot ו-Bluetooth, פקדי ניגון מוזיקה, מחווני מצב חי ומעבר בין מצב אור/כהה בלחיצה אחת.",
-      "version": "7.7",
-      "users": 1013,
+      "version": "7.9",
+      "users": 977,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/desktop-draggable-widgets.wh.cpp"
@@ -6758,11 +6758,11 @@
     },
     {
       "id": "desktop-icon-selection-style",
-      "name": "Desktop Icon Selection Style",
+      "name": "Desktop & Explorer Selection Style",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "סגנון מחדש את ההדגשה מאחורי סמלי שולחן העבודה שנבחרו - גודל, שקיפות, פינות מעוגלות, זוהר וגבול מוצק, מקווקו או מנוקד",
-      "version": "1.0.0",
-      "users": 3196,
+      "version": "1.1.0",
+      "users": 3679,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/desktop-icon-selection-style.wh.cpp"
@@ -7396,11 +7396,11 @@
     },
     {
       "id": "adaptive-windows",
-      "name": "Adaptive Windows",
+      "name": "Endless Desktop",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "רשת חלון אוטומטית עם אנימציות זורמות (בסגנון Nava OS), גבול מיקוד מונפש, ותואם עם אופני הנפשה למזער/שחזור.",
-      "version": "1.0.0",
-      "users": 78,
+      "version": "2.0.0",
+      "users": 93,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/adaptive-windows.wh.cpp"
@@ -8081,8 +8081,8 @@
       "name": "Center Titlebar",
       "category": "כלים ושונות",
       "description_he": "יישר את הטקסט במרכז בשורת הכותרת",
-      "version": "1.0",
-      "users": 969,
+      "version": "1.1",
+      "users": 958,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/center-titlebar.wh.cpp"
@@ -8323,8 +8323,8 @@
       "name": "Chrome clear on exit with keep sites",
       "category": "דפדפנים ואפליקציות",
       "description_he": "מנקה את נתוני הגלישה של Chrome ביציאה תוך שמירה על כניסות לאתר שנבחרו.",
-      "version": "0.4.1",
-      "users": 14,
+      "version": "0.5",
+      "users": 18,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/chrome-clear-on-exit-keep-sites.wh.cpp"
@@ -9698,8 +9698,8 @@
       "name": "Magic Pointer",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "נער את סמן העכבר כדי לזמן Magic Pointer בסגנון Googlebook, ואז הצבע על או בחר כל דבר על המסך ושאל את ג'מיני, ChatGPT או קלוד על כך",
-      "version": "1.0.5",
-      "users": 3799,
+      "version": "1.0.6",
+      "users": 4588,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/magic-pointer.wh.cpp"
