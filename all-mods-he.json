@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T18:11:29Z",
+  "updatedAt": "2026-12-15T22:23:31Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -986,8 +986,8 @@
       "name": "Taskbar Dock Animation",
       "category": "שורת המשימות",
       "description_he": "הנפשה של סמלי שורת המשימות ברחפת עכבר כמו ב-macOS",
-      "version": "1.9.2",
-      "users": 552393,
+      "version": "1.9.3",
+      "users": 569491,
       "recommended": false,
       "rtlWarning": true,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-dock-animation.wh.cpp"
@@ -1118,8 +1118,8 @@
       "name": "Taskbar AI Usage",
       "category": "שורת המשימות",
       "description_he": "מציג את מגבלות השימוש שלך ב-Claude, Codex, Antigravity ו-GitHub Copilot כאריחי צלצול בשורת המשימות של Windows 11, עם יציאה שוטפת לפרטים",
-      "version": "1.0.2",
-      "users": 139,
+      "version": "1.0.3",
+      "users": 165,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-ai-usage.wh.cpp"
@@ -2504,8 +2504,8 @@
       "name": "Premiere Pro Theme",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "צובע מחדש את ממשק Adobe Premiere Pro - לוחות, ציר זמן, צגים, מסגרת חלון ושורת תפריטים - עם מבחר של פלטות כהות מאוד.",
-      "version": "1.1.0",
-      "users": 327,
+      "version": "1.2.0",
+      "users": 369,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/premiere-pro-theme.wh.cpp"
@@ -2853,11 +2853,11 @@
     },
     {
       "id": "win7-legacy-applet-restorer",
-      "name": "Windows Vista/7 Legacy Applet Restorer",
+      "name": "Windows Vista/7/8.1 Legacy Applet Restorer",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה משחזר סדרה של יישומונים קלאסיים של לוח הבקרה ב-Windows 10 ו-Windows 11 כולל תוספות אופציונליות",
-      "version": "3.2.0",
-      "users": 867,
+      "version": "3.3.0",
+      "users": 937,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win7-legacy-applet-restorer.wh.cpp"
@@ -2897,11 +2897,11 @@
     },
     {
       "id": "win7-action-center-recreation",
-      "name": "Windows 7/8.1 Action Center Recreation",
+      "name": "Windows 7/8.1 Action Center Restorer",
       "category": "שורת המשימות",
       "description_he": "מוד זה יוצר מחדש את מגש/החלפה של Windows 7/8.1 Action Center ומשחזר את קישורי CPL של אבטחה ותחזוקה הקלאסיים",
-      "version": "2.2.0",
-      "users": 548,
+      "version": "3.0.0",
+      "users": 574,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win7-action-center-recreation.wh.cpp"
@@ -4055,8 +4055,8 @@
       "name": "Windows Border Switch",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "הסתר גבולות שצוירו על ידי המערכת על חלונות אפליקציה ורכיבי מעטפת",
-      "version": "1.2.6",
-      "users": 78,
+      "version": "2.1.8",
+      "users": 86,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/windows-border-switch.wh.cpp"
@@ -4253,8 +4253,8 @@
       "name": "Taskbar Thumbnail Stats",
       "category": "שורת המשימות",
       "description_he": "מציג זיכרון RAM, מעבד וגרסה של התוכנית בתמונות הממוזערות של שורת המשימות של Windows 11",
-      "version": "1.9.2",
-      "users": 845,
+      "version": "1.9.3",
+      "users": 848,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-thumbnail-stats.wh.cpp"
@@ -4616,8 +4616,8 @@
       "name": "Taskbar Live HUD",
       "category": "שורת המשימות",
       "description_he": "ווידג'ט קומפקטי לניטור מערכת עבור שורת המשימות: CPU, RAM, GPU, טמפרטורות, מהירות דיסק, מהירות רשת, פינג אופציונלי וגוזם סט עובד",
-      "version": "1.2.4",
-      "users": 639,
+      "version": "1.2.5",
+      "users": 698,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-live-hud-radar.wh.cpp"
@@ -5738,8 +5738,8 @@
       "name": "Cursor Scheme Extension",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מחליף את מצביעי היישומים המובנים במצביעים מסכימת Windows שנבחרה",
-      "version": "1.3.3",
-      "users": 92,
+      "version": "1.6.6",
+      "users": 98,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/cursor-scheme-extension.wh.cpp"
@@ -8334,8 +8334,8 @@
       "name": "Chrome Acrylic Titlebar",
       "category": "דפדפנים ואפליקציות",
       "description_he": "הצג את הרקע האקרילי של Windows מאחורי רצועת הכרטיסיות וסרגל הכלים של Chrome",
-      "version": "1.1.0",
-      "users": 174,
+      "version": "1.2.0",
+      "users": 426,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/chrome-acrylic-titlebar.wh.cpp"
@@ -8532,8 +8532,8 @@
       "name": "Live Video Wallpaper",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הפעל סרטוני MP4 כטפט שולחן העבודה של Windows באמצעות רינדור Media Foundation המואץ בחומרה עם פרופיל ביצועי זמן ריצה מובנה (`Ctrl+Alt+D` כדי להחליף HUD).",
-      "version": "1.1.1",
-      "users": 2134,
+      "version": "1.2",
+      "users": 2522,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/live-video-wallpaper.wh.cpp"
@@ -11051,8 +11051,8 @@
       "name": "Faster Virtual Desktop Switching",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "גורם למתגי שולחן עבודה וירטואליים ולהחלפת לוח מגע להתחיל מהר יותר: שומר תמונות טפטים במטמון, דילוג על חלונות מוסתרים ומבקש שיפור ביצועים קצר.",
-      "version": "1.5.0",
-      "users": 1453,
+      "version": "1.6.0",
+      "users": 1488,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/faster-virtual-desktop-switching.wh.cpp"
