@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:23:31Z",
+  "updatedAt": "2026-12-16T13:50:14Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -1822,8 +1822,8 @@
       "name": "Nimbus Menu",
       "category": "שורת המשימות",
       "description_he": "מחליף את שורת המשימות של Windows במעגן קל ותפריט התחל משלו (גם במקש Windows): זכוכית מעושנת, זום דמוי macOS, תצוגה מקדימה של חלון חי, פס אחד לכל צג, חיפוש קבצים עם הכל",
-      "version": "2.2.0",
-      "users": 452,
+      "version": "2.2.1",
+      "users": 498,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/nimbus-menu.wh.cpp"
@@ -2977,8 +2977,8 @@
       "name": "Windows 8/8.1 Display Switch Recreation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה יוצר מחדש את חלונית התצוגה של Windows 8/8.1 (מסך שני / פרויקט) ב-Windows 10 ו-Windows 11",
-      "version": "1.0.0",
-      "users": 76,
+      "version": "1.1.0",
+      "users": 82,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win8-display-switch-recreation.wh.cpp"
@@ -3549,8 +3549,8 @@
       "name": "Win+V Panel Tweaks",
       "category": "כלים ושונות",
       "description_he": "שנה את גודל הלוח Win+V / Win+. חלונית אימוג'י, הסתר את הכרטיסיות שאינך משתמש בהן והצג רק פריטי לוח מוצמדים באמצעות כפתור או Win+Alt+V",
-      "version": "1.3.0",
-      "users": 730,
+      "version": "1.4.0",
+      "users": 806,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winv-panel-tweaks.wh.cpp"
@@ -8796,8 +8796,8 @@
       "name": "Glass Widget Bar",
       "category": "שורת המשימות",
       "description_he": "בר שולחני מזכוכית חלבית עם שעון אנלוגי, לוח שנה ופקדי מוזיקה",
-      "version": "0.6.1",
-      "users": 1469,
+      "version": "0.7.0",
+      "users": 1862,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/glass-widget-bar.wh.cpp"
