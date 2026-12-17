@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T13:50:14Z",
+  "updatedAt": "2026-12-17T09:02:05Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -106,8 +106,8 @@
       "name": "Smart Process Priority & RAM Optimizer",
       "category": "כלים ושונות",
       "description_he": "מגביר את תגובתיות החזית, מגן על עומסי שמע, רשת ובינה מלאכותית, מצער את מעבד הרקע הבורח ומחזיר בבטחה זיכרון סרק.",
-      "version": "1.1.1",
-      "users": 2415,
+      "version": "1.1.2",
+      "users": 3226,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/smart-process-priority-ram-optimizer.wh.cpp"
@@ -590,8 +590,8 @@
       "name": "Siri Plus Launchpad",
       "category": "תפריט התחלה והתראות",
       "description_he": "מחליף את תפריט התחל במפעיל בסגנון macOS 27 Siri: שורת חיפוש עם קטגוריות, כרטיסיות אפליקציות, קבצים, לוח, פעולות וזכוכית חיה",
-      "version": "2.0.1",
-      "users": 2885,
+      "version": "2.1.0",
+      "users": 3093,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/siri-plus-launchpad.wh.cpp"
@@ -1657,8 +1657,8 @@
       "name": "Outlook Refined",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "עיצוב מחדש של Outlook חדש: קבוצות מועדפות, לחצני חיבור לכל חשבון, צבעי תיקיות, חלונית תיקיות הניתנת לשינוי גודל, סדר יום עם רשת חודש, תיבת הדואר הנכנס האחר תחת ממוקד, לוח שנה וחלונית קריאה מסודרים יותר ופריסה להדפסה",
-      "version": "0.9.1",
-      "users": 65,
+      "version": "0.10.0",
+      "users": 66,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/outlook-refined.wh.cpp"
