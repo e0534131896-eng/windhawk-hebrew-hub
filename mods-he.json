@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T08:58:54Z",
+  "updatedAt": "2026-12-19T08:47:08Z",
   "totalMods": 70,
   "mods": [
     {
@@ -529,8 +529,8 @@
       "name": "Dynamic Island for Windows",
       "category": "מדיה וווידג'טים",
       "description_he": "תצוגת Dynamic Island בסגנון אייפון למדיה, הורדות, סוללה ועוד",
-      "version": "1.4.0",
-      "users": 91644,
+      "version": "1.5.0",
+      "users": 111970,
       "sourceUrl": "https://mods.windhawk.net/mods/dynamic-island-for-windows.wh.cpp"
     },
     {
