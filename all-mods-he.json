@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T08:47:10Z",
+  "updatedAt": "2026-12-20T08:52:13Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -568,8 +568,8 @@
       "name": "Simple Wallpaper Switcher",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "עיין בתיקיות הטפטים שלך, צפה בתמונות ממוזערות בתצוגה מקדימה והחלף עם מעברים חלקים.",
-      "version": "0.3.0",
-      "users": 153,
+      "version": "0.4.0",
+      "users": 162,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/simple-wallpaper-switcher.wh.cpp"
@@ -1118,8 +1118,8 @@
       "name": "Taskbar AI Usage",
       "category": "שורת המשימות",
       "description_he": "מציג את מגבלות השימוש שלך ב-Claude, Codex, Antigravity ו-GitHub Copilot כאריחי צלצול בשורת המשימות של Windows 11, עם יציאה שוטפת לפרטים",
-      "version": "1.0.3",
-      "users": 165,
+      "version": "1.0.4",
+      "users": 180,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-ai-usage.wh.cpp"
@@ -2977,8 +2977,8 @@
       "name": "Windows 8/8.1 Display Switch Recreation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה יוצר מחדש את חלונית התצוגה של Windows 8/8.1 (מסך שני / פרויקט) ב-Windows 10 ו-Windows 11",
-      "version": "1.1.0",
-      "users": 82,
+      "version": "1.2.0",
+      "users": 83,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win8-display-switch-recreation.wh.cpp"
@@ -3021,8 +3021,8 @@
       "name": "Windows 8/8.1 Start Screen Recreation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה יוצר מחדש את מסך ההתחלה של Windows 8.1 ב-Windows 10 ו-Windows 11",
-      "version": "1.4.1",
-      "users": 148,
+      "version": "1.5.0",
+      "users": 204,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win81-start-screen-recreation.wh.cpp"
@@ -3549,8 +3549,8 @@
       "name": "Win+V Panel Tweaks",
       "category": "כלים ושונות",
       "description_he": "שנה את גודל הלוח Win+V / Win+. חלונית אימוג'י, הסתר את הכרטיסיות שאינך משתמש בהן והצג רק פריטי לוח מוצמדים באמצעות כפתור או Win+Alt+V",
-      "version": "1.4.0",
-      "users": 806,
+      "version": "1.5.0",
+      "users": 849,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winv-panel-tweaks.wh.cpp"
@@ -4253,8 +4253,8 @@
       "name": "Taskbar Thumbnail Stats",
       "category": "שורת המשימות",
       "description_he": "מציג זיכרון RAM, מעבד וגרסה של התוכנית בתמונות הממוזערות של שורת המשימות של Windows 11",
-      "version": "1.9.3",
-      "users": 848,
+      "version": "1.9.4",
+      "users": 862,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-thumbnail-stats.wh.cpp"
@@ -6310,8 +6310,8 @@
       "name": "Drag to Scroll",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "החזק את מקש Ctrl + קליק ימני (או קליק ימני טהור) וגרור כדי לגלול בצורה חלקה בין דפדפנים, מסמכים, עורכים וסייר הקבצים - עם הגברת מהירות לחיצה ושיוט ללא ידיים.",
-      "version": "1.2.0",
-      "users": 164,
+      "version": "1.3.0",
+      "users": 174,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/drag-to-scroll.wh.cpp"
