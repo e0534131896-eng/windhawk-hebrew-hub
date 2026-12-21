@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T08:52:13Z",
+  "updatedAt": "2026-12-21T09:53:45Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -6662,8 +6662,8 @@
       "name": "Desktop Weather",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "שלג, גשם, עלי סתיו או עלי כותרת של פריחת הדובדבן נופלים על שולחן העבודה שלך ומתיישבים על גבי החלונות שלך",
-      "version": "1.2",
-      "users": 3888,
+      "version": "1.2.1",
+      "users": 6371,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/desktop-snowfall.wh.cpp"
@@ -9753,8 +9753,8 @@
       "name": "File Explorer navigation pane: thin divider, even padding",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מסדר את חלונית הניווט של סייר הקבצים: מפריד דק ליד אזור הקבצים, אפילו ריפוד מכל הצדדים, סמלי סיכה דהויים או נסתרים, מפרידים ארוכים או קצרים יותר והיסט אנכי של חיצי ההרחבה",
-      "version": "1.0",
-      "users": 154,
+      "version": "1.1",
+      "users": 160,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-navigation-pane-spacing-fixes.wh.cpp"
@@ -9830,8 +9830,8 @@
       "name": "File Explorer List view indent fix and files area spacing",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מסיר את החלל הריק לפני כל פריט בתצוגות הרשימה, הסמלים הקטנים והתוכן של סייר הקבצים, ומאזן את הפערים סביב הפריטים, הסמלים והשמות של אזור הקבצים",
-      "version": "1.1",
-      "users": 166,
+      "version": "1.2",
+      "users": 188,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-list-status-indent-fix.wh.cpp"
@@ -10776,8 +10776,8 @@
       "name": "Floating Taskbar",
       "category": "שורת המשימות",
       "description_he": "הופך את שורת המשימות של Windows 11 לסרגל מעוגל צף עם רוחב, גובה, מרווחים, פינות, צבעים ושיפועים הניתנים להגדרה. אזורים ריקים לחיצה; תפריטי מגש והגדרות מהירות עוקבים אחר הסרגל.",
-      "version": "2.1.17",
-      "users": 132,
+      "version": "2.1.18",
+      "users": 176,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/floating-taskbar.wh.cpp"
