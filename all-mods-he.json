@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:53:45Z",
+  "updatedAt": "2026-12-22T09:41:29Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -2900,8 +2900,8 @@
       "name": "Windows 7/8.1 Action Center Restorer",
       "category": "שורת המשימות",
       "description_he": "מוד זה יוצר מחדש את מגש/החלפה של Windows 7/8.1 Action Center ומשחזר את קישורי CPL של אבטחה ותחזוקה הקלאסיים",
-      "version": "3.0.0",
-      "users": 574,
+      "version": "3.1.0",
+      "users": 586,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win7-action-center-recreation.wh.cpp"
@@ -3010,8 +3010,8 @@
       "name": "Windows 7/8/8.1/10 Taskbar Recreation",
       "category": "שורת המשימות",
       "description_he": "מוד זה יוצר מחדש שורת משימות בהשראת Windows 7/8/8.1 ב-Windows 10 ו-Windows 11",
-      "version": "1.4.0",
-      "users": 328,
+      "version": "1.5.0",
+      "users": 413,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win81-taskbar-recreation.wh.cpp"
@@ -3956,8 +3956,8 @@
       "name": "Mawaqit Prayer Clock",
       "category": "שורת המשימות",
       "description_he": "שעון תפילה Mawaqit עם ספירה לאחור בזמן אמת, תמיכה בשורת המשימות מרובת צגים, חלון קופץ של לוח זמנים לתפילה ונושאים הניתנים להתאמה אישית.",
-      "version": "0.9.0",
-      "users": 118,
+      "version": "0.9.2",
+      "users": 108,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/windhawk-mawaqit.wh.cpp"
@@ -6574,8 +6574,8 @@
       "name": "Dynamic Island for Windows",
       "category": "מדיה וווידג'טים",
       "description_he": "תצוגת Dynamic Island בסגנון אייפון למדיה, הורדות, סוללה ועוד",
-      "version": "1.5.0",
-      "users": 111970,
+      "version": "1.5.1",
+      "users": 113351,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/dynamic-island-for-windows.wh.cpp"
@@ -6695,8 +6695,8 @@
       "name": "Desktop Icons Proximity Reveal",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הסתר סמלי שולחן העבודה עד שתרחף מעליהם או לאזור מותאם אישית, עם דהייה חלקה וקבוצות אייקונים נפרדות.",
-      "version": "1.0.3",
-      "users": 101,
+      "version": "1.0.4",
+      "users": 146,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/desktop-icons-proximity.wh.cpp"
@@ -8015,8 +8015,8 @@
       "name": "CEF/Spotify Tweaks",
       "category": "דפדפנים ואפליקציות",
       "description_he": "שינויים שונים עבור Spotify, כולל מסגרות מקוריות, חלונות שקופים ועוד",
-      "version": "2.0",
-      "users": 12758,
+      "version": "2.1",
+      "users": 12541,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/cef-titlebar-enabler-universal.wh.cpp"
@@ -8290,8 +8290,8 @@
       "name": "Charging Animation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מנגן אנימציה וכרטיס סוללה, עם צליל אופציונלי, כאשר המטען מחובר או מנותק. אחד עשר אפקטים ואחד עשר סגנונות קלפים.",
-      "version": "1.1.0",
-      "users": 1945,
+      "version": "1.2.0",
+      "users": 4170,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/charging-animation.wh.cpp"
@@ -10930,8 +10930,8 @@
       "name": "Explorer Translucent Menus",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "חומרים שקופים ותפריטי הקשר קלאסיים אופציונליים ללא גבולות עבור סייר הקבצים",
-      "version": "1.4.0",
-      "users": 1719,
+      "version": "1.4.1",
+      "users": 1927,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-translucent-menus.wh.cpp"
