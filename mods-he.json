@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:41:28Z",
+  "updatedAt": "2026-12-23T09:22:00Z",
   "totalMods": 70,
   "mods": [
     {
@@ -421,8 +421,8 @@
       "name": "MacOS Minimize Animation",
       "category": "חלונות ועיצוב מערכת",
       "description_he": "אנימציית מזעור ופתיחה בסגנון Genie של macOS",
-      "version": "3.3.0",
-      "users": 108664,
+      "version": "3.3.1",
+      "users": 115599,
       "sourceUrl": "https://mods.windhawk.net/mods/macos-minimize-animation.wh.cpp"
     },
     {
