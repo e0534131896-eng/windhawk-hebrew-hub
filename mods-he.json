@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:22:00Z",
+  "updatedAt": "2026-12-24T09:37:39Z",
   "totalMods": 70,
   "mods": [
     {
@@ -538,8 +538,8 @@
       "name": "Island Media Controls",
       "category": "מדיה וווידג'טים",
       "description_he": "פקדי מדיה קומפקטיים בסגנון Dynamic Island לשורת המשימות",
-      "version": "1.0.15",
-      "users": 36446,
+      "version": "1.0.50",
+      "users": 38495,
       "sourceUrl": "https://mods.windhawk.net/mods/island-media-controls.wh.cpp"
     },
     {
