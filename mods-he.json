@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:37:39Z",
+  "updatedAt": "2026-12-25T09:41:08Z",
   "totalMods": 70,
   "mods": [
     {
@@ -592,8 +592,8 @@
       "name": "Win+D per monitor(show desktop)",
       "category": "פרודוקטיביות ואפליקציות",
       "description_he": "קיצור Win+D ממזער רק את החלונות במסך שבו נמצא העכבר",
-      "version": "1.5.260416",
-      "users": 10753,
+      "version": "1.6.261223",
+      "users": 10848,
       "sourceUrl": "https://mods.windhawk.net/mods/win-d-per-monitor.wh.cpp"
     },
     {
