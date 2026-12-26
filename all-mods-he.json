@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:41:09Z",
+  "updatedAt": "2026-12-26T09:14:18Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -5595,8 +5595,8 @@
       "name": "Crazy Time",
       "category": "שורת המשימות",
       "description_he": "תזמן כיבוי, שינה או שינה מסמל מגש, עם אזהרות וחזרות שבועיות.",
-      "version": "0.7.0",
-      "users": 69,
+      "version": "0.7.1",
+      "users": 83,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/crazy-time.wh.cpp"
@@ -7099,11 +7099,11 @@
     },
     {
       "id": "audio-hardware-volume-preset",
-      "name": "Safe Device Volume Presets",
+      "name": "Safe Audio & Headphone Volume Guard",
       "category": "שורת המשימות",
       "description_he": "מגדיר התקני השמעת שמע לעוצמת קול מוגדרת בכל פעם שהם מתחברים",
-      "version": "1.5.0",
-      "users": 55,
+      "version": "1.6.0",
+      "users": 58,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/audio-hardware-volume-preset.wh.cpp"
@@ -8411,8 +8411,8 @@
       "name": "Language Cursor",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מציג את פריסת המקלדת הנוכחית כתג קטן ליד מצביע העכבר, עם צבע, תמונה או מצביע מותאם אישית לכל שפה.",
-      "version": "1.0.0",
-      "users": 72,
+      "version": "1.1.0",
+      "users": 97,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/language-cursor.wh.cpp"
@@ -9401,8 +9401,8 @@
       "name": "Mac Island & Dock",
       "category": "מדיה וווידג'טים",
       "description_he": "בר עליון ודוק תחתון בסגנון macOS / Dynamic Island",
-      "version": "3.5.0",
-      "users": 37693,
+      "version": "4.0.0",
+      "users": 46762,
       "recommended": true,
       "rtlWarning": true,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-island-dock.wh.cpp"
