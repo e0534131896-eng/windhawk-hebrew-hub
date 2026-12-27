@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T09:14:18Z",
+  "updatedAt": "2026-12-27T09:38:49Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -590,8 +590,8 @@
       "name": "Siri Plus Launchpad",
       "category": "תפריט התחלה והתראות",
       "description_he": "מחליף את תפריט התחל במפעיל בסגנון macOS 27 Siri: שורת חיפוש עם קטגוריות, כרטיסיות אפליקציות, קבצים, לוח, פעולות וזכוכית חיה",
-      "version": "2.1.0",
-      "users": 3093,
+      "version": "2.2.0",
+      "users": 3172,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/siri-plus-launchpad.wh.cpp"
@@ -1118,8 +1118,8 @@
       "name": "Taskbar AI Usage",
       "category": "שורת המשימות",
       "description_he": "מציג את מגבלות השימוש שלך ב-Claude, Codex, Antigravity ו-GitHub Copilot כאריחי צלצול בשורת המשימות של Windows 11, עם יציאה שוטפת לפרטים",
-      "version": "1.0.4",
-      "users": 180,
+      "version": "1.0.5",
+      "users": 192,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-ai-usage.wh.cpp"
@@ -1184,8 +1184,8 @@
       "name": "Ookla Speed Test for Network Menu",
       "category": "שורת המשימות",
       "description_he": "מחליף את מבחן מהירות האינטרנט של תפריט הרשת ביציאה מקורית המופעלת על ידי Ookla Speedtest CLI: מד חי, פינג, ריצוד, הורדה, העלאה והיסטוריית בדיקות.",
-      "version": "1.1",
-      "users": 212,
+      "version": "1.1.1",
+      "users": 362,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/system-tray-network-speedtest.wh.cpp"
@@ -1657,8 +1657,8 @@
       "name": "Outlook Refined",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "עיצוב מחדש של Outlook חדש: קבוצות מועדפות, לחצני חיבור לכל חשבון, צבעי תיקיות, חלונית תיקיות הניתנת לשינוי גודל, סדר יום עם רשת חודש, תיבת הדואר הנכנס האחר תחת ממוקד, לוח שנה וחלונית קריאה מסודרים יותר ופריסה להדפסה",
-      "version": "0.12.4",
-      "users": 68,
+      "version": "0.13.1",
+      "users": 74,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/outlook-refined.wh.cpp"
@@ -2996,11 +2996,11 @@
     },
     {
       "id": "win8-network-flyout-restorer",
-      "name": "Windows 8 Network Flyout Restorer",
+      "name": "Windows 8/8.1 Network Flyout Recreation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה משחזר את Windows 8 Network Flyout ב-Windows 10 ו-Windows 11 (24H2+ כלול)",
-      "version": "1.0.0",
-      "users": 28,
+      "version": "2.0.0",
+      "users": 45,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win8-network-flyout-restorer.wh.cpp"
@@ -3549,8 +3549,8 @@
       "name": "Win+V Panel Tweaks",
       "category": "כלים ושונות",
       "description_he": "שנה את גודל הלוח Win+V / Win+. חלונית אימוג'י, הסתר את הכרטיסיות שאינך משתמש בהן והצג רק פריטי לוח מוצמדים באמצעות כפתור או Win+Alt+V",
-      "version": "1.6.0",
-      "users": 887,
+      "version": "1.7.0",
+      "users": 915,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/winv-panel-tweaks.wh.cpp"
@@ -3978,8 +3978,8 @@
       "name": "Windhawk UI Translator",
       "category": "כלים ושונות",
       "description_he": "מתרגם שמות מודדים, סיכומים, READMEs, הגדרות ויומני שינויים במקומם בתוך ממשק המשתמש של Windhawk.",
-      "version": "0.1",
-      "users": 192,
+      "version": "0.2",
+      "users": 599,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/windhawk-ui-translator.wh.cpp"
@@ -4264,8 +4264,8 @@
       "name": "Taskbar System Info",
       "category": "שורת המשימות",
       "description_he": "CPU, GPU, RAM ו-VRAM בשורת המשימות של Windows 11, עם טמפרטורות, גרפי היסטוריה, פריסות אדפטיביות וגרירה חיה.",
-      "version": "1.9.0",
-      "users": 3211,
+      "version": "1.9.2",
+      "users": 3600,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-system-info.wh.cpp"
@@ -4616,8 +4616,8 @@
       "name": "Taskbar Live HUD",
       "category": "שורת המשימות",
       "description_he": "ווידג'ט קומפקטי לניטור מערכת עבור שורת המשימות: CPU, RAM, GPU, טמפרטורות, מהירות דיסק, מהירות רשת, פינג אופציונלי וגוזם סט עובד",
-      "version": "1.2.5",
-      "users": 698,
+      "version": "1.2.6",
+      "users": 821,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-live-hud-radar.wh.cpp"
@@ -7102,8 +7102,8 @@
       "name": "Safe Audio & Headphone Volume Guard",
       "category": "שורת המשימות",
       "description_he": "מגדיר התקני השמעת שמע לעוצמת קול מוגדרת בכל פעם שהם מתחברים",
-      "version": "1.6.0",
-      "users": 58,
+      "version": "1.7.0",
+      "users": 61,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/audio-hardware-volume-preset.wh.cpp"
@@ -9005,8 +9005,8 @@
       "name": "Hide Taskbar Tooltips",
       "category": "שורת המשימות",
       "description_he": "מדכא טיפים לריחוף מקורי של Windows 11 XAML בסייר, עם סינון אזורים סלקטיבי וכוונון השהיית ריחוף אופציונלי.",
-      "version": "1.4.1",
-      "users": 278,
+      "version": "1.5.0",
+      "users": 363,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/hide-taskbar-tooltips.wh.cpp"
@@ -9148,8 +9148,8 @@
       "name": "Minimize to tray",
       "category": "שורת המשימות",
       "description_he": "לחץ באמצעות לחצן העכבר הימני על לחצן המזעור של חלון כדי להסתיר אותו במגש המערכת.",
-      "version": "1.2.1",
-      "users": 889,
+      "version": "1.3.0",
+      "users": 920,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/minimize-to-tray.wh.cpp"
@@ -9467,8 +9467,8 @@
       "name": "Mac OS 27 Finder Bar",
       "category": "שורת המשימות",
       "description_he": "שורת תפריטים בסגנון macOS 27 עבור Windows 11: תפריטי אפליקציות גלובליים, מצב מערכת, מרכז בקרה, שעון וזכוכית חיה",
-      "version": "1.3.0",
-      "users": 4024,
+      "version": "1.4.0",
+      "users": 4330,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-os-27-finder-bar.wh.cpp"
@@ -9896,8 +9896,8 @@
       "name": "Explorer Item Pins",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "הצמד קבצים ותיקיות בתוך תיקיית האב שלהם בסייר הקבצים",
-      "version": "1.3.25",
-      "users": 195,
+      "version": "1.3.35",
+      "users": 374,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-item-pins.wh.cpp"
@@ -10314,8 +10314,8 @@
       "name": "Explorer Folder Bookmarks Bar",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מוסיף סרגל סימניות של תיקיות מתחת לשורת הכתובת של סייר הקבצים של Windows 11.",
-      "version": "0.8.35",
-      "users": 317,
+      "version": "0.8.40",
+      "users": 310,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-folder-bookmarks-bar.wh.cpp"
