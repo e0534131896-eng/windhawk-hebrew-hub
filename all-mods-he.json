@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:38:49Z",
+  "updatedAt": "2026-12-28T10:37:10Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -2636,8 +2636,8 @@
       "name": "Quick Link Menu",
       "category": "מערכת וסייר",
       "description_he": "התאם אישית את תפריט Win+X והוסף פקודות נוספות (לחץ לחיצה ימנית על כפתור התחל)",
-      "version": "1.2.2",
-      "users": 219,
+      "version": "2.5.9",
+      "users": 771,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/quick-link-menu.wh.cpp"
@@ -8125,8 +8125,8 @@
       "name": "Borderless Fullscreen",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מסיר את גבול החלון של אפליקציות/משחקים נבחרים ומשנה את גודלם כך שימלא את הצג שעליו הם פועלים (או בגודל קבוע)",
-      "version": "1.3.0",
-      "users": 651,
+      "version": "2.0.0",
+      "users": 641,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/borderless-fullscreen.wh.cpp"
@@ -9522,8 +9522,8 @@
       "name": "Lock Screen Clock Styler",
       "category": "תפריט התחלה והתראות",
       "description_he": "עיצוב השעון, התאריך והווידג'טים במסך הנעילה",
-      "version": "3.1.0",
-      "users": 18443,
+      "version": "3.2.0",
+      "users": 33310,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/lock-screen-clock-styler.wh.cpp"
@@ -9929,8 +9929,8 @@
       "name": "Explorer Tab Router",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "השתמש מחדש והפעל בלשוניות תיקיית Explorer, שמור את בחירת הקבצים וחלונות חדשים מפורשים",
-      "version": "1.1.5",
-      "users": 160,
+      "version": "1.1.6",
+      "users": 176,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-tab-router.wh.cpp"
@@ -10776,8 +10776,8 @@
       "name": "Floating Taskbar",
       "category": "שורת המשימות",
       "description_he": "הופך את שורת המשימות של Windows 11 לסרגל מעוגל צף עם רוחב, גובה, מרווחים, פינות, צבעים ושיפועים הניתנים להגדרה. אזורים ריקים לחיצה; תפריטי מגש והגדרות מהירות עוקבים אחר הסרגל.",
-      "version": "2.2.2",
-      "users": 190,
+      "version": "2.3.0",
+      "users": 256,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/floating-taskbar.wh.cpp"
