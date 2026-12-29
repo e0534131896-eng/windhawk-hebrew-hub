@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:37:10Z",
+  "updatedAt": "2026-12-29T10:14:44Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -1965,8 +1965,8 @@
       "name": "Notepad Pro",
       "category": "דפדפנים ואפליקציות",
       "description_he": "אוסף של שינויים, כלים ושדרוגים שימושיים עבור Windows 11 Notepad",
-      "version": "1.5.1",
-      "users": 882,
+      "version": "1.6.0",
+      "users": 1224,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/notepad-pro.wh.cpp"
@@ -4264,8 +4264,8 @@
       "name": "Taskbar System Info",
       "category": "שורת המשימות",
       "description_he": "CPU, GPU, RAM ו-VRAM בשורת המשימות של Windows 11, עם טמפרטורות, גרפי היסטוריה, פריסות אדפטיביות וגרירה חיה.",
-      "version": "1.9.2",
-      "users": 3600,
+      "version": "1.12.2",
+      "users": 3643,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-system-info.wh.cpp"
@@ -4539,8 +4539,8 @@
       "name": "Taskbar Mini Folders",
       "category": "שורת המשימות",
       "description_he": "מוסיף מיני תיקיות עם תצוגה מקדימה של סמל 2x2 לשורת המשימות של Windows 11. לחץ על אחד כדי לפתוח חלונית עם כל האפליקציות, הקבצים וקיצורי הדרך שלה.",
-      "version": "1.2.1",
-      "users": 85,
+      "version": "1.4.0",
+      "users": 141,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-mini-folders.wh.cpp"
@@ -4792,8 +4792,8 @@
       "name": "Left Taskbar Quick Pin Dock",
       "category": "שורת המשימות",
       "description_he": "מעגן אייקונים מתמשך המעוגן משמאל לכפתור התחל, בתוספת גלולת סביבת עבודה בקצה המסך. הצמד אפליקציות או סביבות עבודה של סייר הקבצים, סדר מחדש או בטל את ההצמדה באמצעות גרירה, ולכד/שחזר פריסות חלונות.",
-      "version": "3.2026.1811",
-      "users": 56,
+      "version": "3.2026.2812",
+      "users": 61,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-quick-pin.wh.cpp"
@@ -7157,8 +7157,8 @@
       "name": "Better Volume Mixer",
       "category": "שורת המשימות",
       "description_he": "מערבל נפח הניתן להתאמה אישית עבור נפח מאסטר ולכל אפליקציה, ישירות ממגש המערכת",
-      "version": "1.7.0",
-      "users": 5533,
+      "version": "1.7.1",
+      "users": 5621,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/better-volume-mixer.wh.cpp"
@@ -8983,8 +8983,8 @@
       "name": "Hide Start Button",
       "category": "תפריט התחלה והתראות",
       "description_he": "מסתיר את כפתור ההתחל משורת המשימות",
-      "version": "1.0",
-      "users": 7225,
+      "version": "1.0.1",
+      "users": 7946,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/hide-start-button.wh.cpp"
@@ -9302,8 +9302,8 @@
       "name": "MultiWM Companion",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "פותח חלונות חדשים ישירות בחריץ MultiWM ייתן להם, כך שהם לא יופיעו במקום אחר קודם וקופצו.",
-      "version": "0.5.1",
-      "users": 39,
+      "version": "0.6.0",
+      "users": 56,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/multiwm-companion.wh.cpp"
@@ -9335,8 +9335,8 @@
       "name": "Move Window to Monitor",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מעביר את החלון הפעיל לצג מסוים באמצעות מקשי קיצור הניתנים להגדרה (ברירת מחדל: Ctrl+Alt+חצים)",
-      "version": "1.1.1",
-      "users": 185,
+      "version": "1.2.0",
+      "users": 195,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/move-window-to-monitor.wh.cpp"
@@ -9357,8 +9357,8 @@
       "name": "MultiWM",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מנהל חלונות קל משקל ודל קורטיזול עם פריסות אמיתיות לכל וירטואלי-שולחן עבודה.",
-      "version": "1.18.2",
-      "users": 119,
+      "version": "1.18.3",
+      "users": 127,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/multiwm.wh.cpp"
@@ -11018,8 +11018,8 @@
       "name": "File Operation Styler",
       "category": "סייר הקבצים",
       "description_he": "מעצב ומשדרג את חלון העתקת/העברת הקבצים",
-      "version": "1.5.0",
-      "users": 21245,
+      "version": "1.6.0",
+      "users": 25740,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/file-operation-styler.wh.cpp"

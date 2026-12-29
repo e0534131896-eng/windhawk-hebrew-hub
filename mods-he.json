@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:37:09Z",
+  "updatedAt": "2026-12-29T10:14:43Z",
   "totalMods": 70,
   "mods": [
     {
@@ -277,8 +277,8 @@
       "name": "Hide Start Button",
       "category": "תפריט התחלה והתראות",
       "description_he": "מסתיר את כפתור ההתחל משורת המשימות",
-      "version": "1.0",
-      "users": 7225,
+      "version": "1.0.1",
+      "users": 7946,
       "sourceUrl": "https://mods.windhawk.net/mods/hide-start-button.wh.cpp"
     },
     {
@@ -367,8 +367,8 @@
       "name": "File Operation Styler",
       "category": "סייר הקבצים",
       "description_he": "מעצב ומשדרג את חלון העתקת/העברת הקבצים",
-      "version": "1.5.0",
-      "users": 21245,
+      "version": "1.6.0",
+      "users": 25740,
       "sourceUrl": "https://mods.windhawk.net/mods/file-operation-styler.wh.cpp"
     },
     {
