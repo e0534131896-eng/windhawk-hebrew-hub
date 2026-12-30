@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T10:14:44Z",
+  "updatedAt": "2026-12-30T10:06:06Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -9456,8 +9456,8 @@
       "name": "Mac-style Text Navigation",
       "category": "כלים ושונות",
       "description_he": "Ctrl+חצים קופצים להתחלה/סיום של שורה ו-Alt+חצים קופצים לפי מילה, כמו Cmd/Option ב-macOS",
-      "version": "0.1",
-      "users": 80,
+      "version": "0.3",
+      "users": 138,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/mac-text-keys.wh.cpp"
@@ -10292,8 +10292,8 @@
       "name": "Explorer Extras",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "תוספות לסייר הקבצים, מתג אחד לכל תכונה: עמודות (עמודות מילר), חלונית פרטים ותצוגה מקדימה (PDF, טקסט, Markdown, תמונות, וידאו, סאונד), ותוויות צבע (תגיות) בקבצים ובתיקיות.",
-      "version": "1.0.24",
-      "users": 327,
+      "version": "1.1.11",
+      "users": 465,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/explorer-extras.wh.cpp"
@@ -10776,8 +10776,8 @@
       "name": "Floating Taskbar",
       "category": "שורת המשימות",
       "description_he": "הופך את שורת המשימות של Windows 11 לסרגל מעוגל צף עם רוחב, גובה, מרווחים, פינות, צבעים ושיפועים הניתנים להגדרה. אזורים ריקים לחיצה; תפריטי מגש והגדרות מהירות עוקבים אחר הסרגל.",
-      "version": "2.3.0",
-      "users": 256,
+      "version": "2.3.1",
+      "users": 286,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/floating-taskbar.wh.cpp"
@@ -10985,8 +10985,8 @@
       "name": "File Explorer WinUI-Like Content Animation",
       "category": "סייר הקבצים",
       "description_he": "מוסיף אנימציות מעבר חלקות בסייר הקבצים",
-      "version": "1.0.4",
-      "users": 31526,
+      "version": "1.0.5",
+      "users": 32132,
       "recommended": true,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/file-explorer-content-animation.wh.cpp"

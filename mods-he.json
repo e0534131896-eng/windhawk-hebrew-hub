@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T10:14:43Z",
+  "updatedAt": "2026-12-30T10:06:05Z",
   "totalMods": 70,
   "mods": [
     {
@@ -358,8 +358,8 @@
       "name": "File Explorer WinUI-Like Content Animation",
       "category": "סייר הקבצים",
       "description_he": "מוסיף אנימציות מעבר חלקות בסייר הקבצים",
-      "version": "1.0.4",
-      "users": 31526,
+      "version": "1.0.5",
+      "users": 32132,
       "sourceUrl": "https://mods.windhawk.net/mods/file-explorer-content-animation.wh.cpp"
     },
     {
