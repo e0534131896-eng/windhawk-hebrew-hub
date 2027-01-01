@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:58:17Z",
+  "updatedAt": "2027-01-01T10:28:18Z",
   "totalMods": 1012,
   "mods": [
     {
@@ -106,8 +106,8 @@
       "name": "Smart Process Priority & RAM Optimizer",
       "category": "כלים ושונות",
       "description_he": "מגביר את תגובתיות החזית, מגן על עומסי שמע, רשת ובינה מלאכותית, מצער את מעבד הרקע הבורח ומחזיר בבטחה זיכרון סרק.",
-      "version": "1.1.3",
-      "users": 3622,
+      "version": "1.1.4",
+      "users": 4262,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/smart-process-priority-ram-optimizer.wh.cpp"
@@ -1602,8 +1602,8 @@
       "name": "OverhauldedWin Alt+Tab",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מחליף את Windows Alt+Tab המשעמם במחליף חלונות מודרני ואלגנטי.",
-      "version": "1.3.3",
-      "users": 9294,
+      "version": "1.4.0",
+      "users": 10059,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/overhaulded-alt-tab.wh.cpp"
@@ -3021,8 +3021,8 @@
       "name": "Windows 8/8.1 Start Screen Recreation",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מוד זה יוצר מחדש את מסך ההתחלה של Windows 8.1 ב-Windows 10 ו-Windows 11",
-      "version": "1.5.0",
-      "users": 204,
+      "version": "1.6.0",
+      "users": 222,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/win81-start-screen-recreation.wh.cpp"
@@ -4308,8 +4308,8 @@
       "name": "Taskbar Split: Running Left, Pinned Right",
       "category": "שורת המשימות",
       "description_he": "ממקם אפליקציות פועלות משמאל ואפליקציות מוצמדות סגורות מימין, עם חלל ריק גמיש ביניהן (Windows 11).",
-      "version": "0.3.22",
-      "users": 63,
+      "version": "0.3.24",
+      "users": 68,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-split.wh.cpp"
@@ -4495,8 +4495,8 @@
       "name": "Taskbar Volume Percentage Indicator",
       "category": "שורת המשימות",
       "description_he": "התאמה אישית של מחוון עוצמת הקול של שורת המשימות של Windows 11 עם אחוז בזמן אמת, צבעים וסגנונות מותאמים אישית",
-      "version": "1.12.0",
-      "users": 703,
+      "version": "1.12.1",
+      "users": 809,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-volume-percentage.wh.cpp"
@@ -4539,8 +4539,8 @@
       "name": "Taskbar Mini Folders",
       "category": "שורת המשימות",
       "description_he": "מוסיף מיני תיקיות עם תצוגה מקדימה של סמל 2x2 לשורת המשימות של Windows 11. לחץ על אחד כדי לפתוח חלונית עם כל האפליקציות, הקבצים וקיצורי הדרך שלה.",
-      "version": "1.4.0",
-      "users": 141,
+      "version": "1.6.0",
+      "users": 148,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-mini-folders.wh.cpp"
@@ -4814,8 +4814,8 @@
       "name": "Taskbar Numberer for Windows 11",
       "category": "שורת המשימות",
       "description_he": "מציג מספרי מקשי קיצור (1-9, 0) בפריטים בשורת המשימות כמו מספר 7+ שורת המשימות",
-      "version": "1.0.0",
-      "users": 307,
+      "version": "1.0.1",
+      "users": 282,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-numberer.wh.cpp"
@@ -4869,8 +4869,8 @@
       "name": "Per-monitor taskbar icon alignment",
       "category": "שורת המשימות",
       "description_he": "בחר יישור סמלים (שמאל, מרכז, ימין) ומיקום לחצן התחל (שמאל, ימין) באופן עצמאי עבור כל צג (Windows 11).",
-      "version": "1.0.1",
-      "users": 65,
+      "version": "1.1.0",
+      "users": 125,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/taskbar-per-monitor-alignment.wh.cpp"
@@ -6497,8 +6497,8 @@
       "name": "Edge No Bleed",
       "category": "סייר הקבצים ושולחן העבודה",
       "description_he": "מבטל פערים של 1-2 פיקסלים בקצוות המסך שבהם טפט שולחן העבודה מדמם מאחורי חלונות מקסימליים.",
-      "version": "1.0.0",
-      "users": 157,
+      "version": "1.1",
+      "users": 220,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/edge-no-bleed.wh.cpp"
@@ -7102,8 +7102,8 @@
       "name": "Safe Audio & Headphone Volume Guard",
       "category": "שורת המשימות",
       "description_he": "מגדיר התקני השמעת שמע לעוצמת קול מוגדרת בכל פעם שהם מתחברים",
-      "version": "1.7.0",
-      "users": 61,
+      "version": "1.8.0",
+      "users": 69,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/audio-hardware-volume-preset.wh.cpp"
@@ -8895,8 +8895,8 @@
       "name": "Hover Text Magnifier (macOS-style)",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "בועת ריחוף על הסמן עם טקסט גדול באמצעות אוטומציה של ממשק משתמש; אופציונלי של זכוכית מגדלת פיקסלים.",
-      "version": "1.3.4",
-      "users": 789,
+      "version": "1.3.5",
+      "users": 676,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/hover-text-magnifier.wh.cpp"
@@ -9093,8 +9093,8 @@
       "name": "Mouse Trail",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "אפקט שביל עכבר הניתן להתאמה אישית.",
-      "version": "3.4.5.9",
-      "users": 921,
+      "version": "3.5.7",
+      "users": 927,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/mouse-trail.wh.cpp"
@@ -9335,8 +9335,8 @@
       "name": "Move Window to Monitor",
       "category": "חלונות, אנימציות ועיצוב",
       "description_he": "מעביר את החלון הפעיל לצג מסוים באמצעות מקשי קיצור הניתנים להגדרה (ברירת מחדל: Ctrl+Alt+חצים)",
-      "version": "1.2.0",
-      "users": 195,
+      "version": "1.3.0",
+      "users": 196,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/move-window-to-monitor.wh.cpp"
@@ -10787,8 +10787,8 @@
       "name": "File Type Properties Customization",
       "category": "מערכת וסייר",
       "description_he": "התאם אישית סמלי קבצים והקלד תיאורים לפי סיומת תוך שמירה על תמונות ממוזערות של המערכת",
-      "version": "1.0.0",
-      "users": 149,
+      "version": "1.0.1",
+      "users": 183,
       "recommended": false,
       "rtlWarning": false,
       "sourceUrl": "https://mods.windhawk.net/mods/file-type-properties-customization.wh.cpp"
